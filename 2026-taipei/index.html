@@ -597,6 +597,13 @@
     .ctrl-body {
       padding: 14px 18px;
     }
+    .ctrl-row.is-simple .ctrl-body {
+      padding: 12px 18px;
+    }
+  }
+  .ctrl-row.is-simple .ctrl-body {
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
   .ctrl-content-wrap {
@@ -747,7 +754,8 @@
       gap: 4px 16px;
     }
     .ctrl-content-wrap.has-thumb .ctrl-desc,
-    .ctrl-content-wrap.has-thumb .ctrl-rich {
+    .ctrl-content-wrap.has-thumb .ctrl-rich,
+    .ctrl-content-wrap.has-thumb .simple-maps {
       grid-column: 1;
       grid-row: 2;
       margin-top: 4px;
@@ -1153,6 +1161,52 @@
   }
   .bag-tag.carry { border-color: var(--forest); color: var(--forest); background: var(--forest-tint); }
   .bag-tag.check { border-color: var(--lake); color: var(--lake); background: var(--lake-tint); }
+
+  /* Route View Mode Toggle (อ่านง่าย / ละเอียด) */
+  .route-mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 14px;
+  }
+
+  .route-mode-hint {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    line-height: 1.35;
+  }
+
+  .simple-maps {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .map-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 11px;
+    border: 1.5px solid var(--lake);
+    background: var(--lake-tint);
+    color: var(--lake);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+  }
+  .map-pill-btn:hover {
+    background: var(--lake);
+    color: #FFFFFF;
+  }
+  .map-pill-btn svg { flex-shrink: 0; }
 
   /* Shopping Tab Overhaul */
   .shop-controls {
@@ -2068,7 +2122,7 @@
           stopTitle: "จุดแวะตามเส้นทาง",
           isOrdered: true,
           places: [
-            { name: "ศูนย์บริการนักท่องเที่ยวเซี่ยงซาน · Xiangshan Visitor Center", zh: "向山遊客中心", role: "คาเฟ่ & ชมวิว", driver: false },
+            { name: "ศูนย์บริการนักท่องเที่ยวเซี่ยงซาน · Xiangshan Visitor Center", short: "Xiangshan", zh: "向山遊客中心", role: "คาเฟ่ & ชมวิว", driver: false },
             { name: "เขื่อนสุ่ยเซ่อ · Shuishe Dam", zh: "水社壩", role: "แสงเย็น", isSub: true, driver: false }
           ]
         },
@@ -2142,8 +2196,8 @@
           isOrdered: false,
           places: [
             { name: "ถนนตี๋ฮว่า · Dihua Street", zh: "迪化街", role: "ย่านหลัก", driver: true },
-            { name: "ร้านกระเป๋า Gaji Bag · Gao Jian", zh: "高建桶店", addr: "台北市大同區迪化街一段204號", role: "งานสาน/กระเป๋าตาข่าย", isSub: true, driver: false },
-            { name: "ร้านกระเป๋าผ้า · In Blooom", zh: "印花樂 迪化街", addr: "台北市大同區迪化街一段248號", role: "กระเป๋าผ้าลายไต้หวัน", isSub: true, driver: false }
+            { name: "ร้านกระเป๋า Gaji Bag · Gao Jian", short: "Gao Jian (Gaji Bag)", zh: "高建桶店", addr: "台北市大同區迪化街一段204號", role: "งานสาน/กระเป๋าตาข่าย", isSub: true, driver: false },
+            { name: "ร้านกระเป๋าผ้า · In Blooom", short: "In Blooom", zh: "印花樂 迪化街", addr: "台北市大同區迪化街一段248號", role: "กระเป๋าผ้าลายไต้หวัน", isSub: true, driver: false }
           ]
         },
         {
@@ -2171,7 +2225,7 @@
           isOrdered: false,
           places: [
             { name: "ซีเหมินติง · Ximending", zh: "西門町", role: "ย่านหลัก", driver: true },
-            { name: "นูกัตรสกาแฟ · Jiavin Bakery", zh: "佳賓餅家 西門店", addr: "台北市萬華區西寧南路76之3號", role: "แวะชิม · ปิด 19:30", isSub: true, driver: false }
+            { name: "นูกัตรสกาแฟ · Jiavin Bakery", short: "Jiavin Bakery", zh: "佳賓餅家 西門店", addr: "台北市萬華區西寧南路76之3號", role: "แวะชิม · ปิด 19:30", isSub: true, driver: false }
           ]
         },
         {
@@ -2246,8 +2300,8 @@
           isOrdered: true,
           places: [
             { name: "ท่าเรือตั้นสุ่ย · Tamsui Ferryboat Wharf", zh: "淡水渡船頭", role: "จุดลงเรือ", driver: false },
-            { name: "ท่าเรือประมง · Fisherman's Wharf", zh: "淡水漁人碼頭", role: "จุดขึ้นฝั่ง", isSub: true, driver: true },
-            { name: "สะพานคนรัก · Lover's Bridge", zh: "淡水情人橋", role: "ถ่ายรูปช่วงบ่าย", isSub: true, driver: false }
+            { name: "ท่าเรือประมง · Fisherman's Wharf", short: "Fisherman's Wharf", zh: "淡水漁人碼頭", role: "จุดขึ้นฝั่ง", isSub: true, driver: true },
+            { name: "สะพานคนรัก · Lover's Bridge", short: "Lover's Bridge", zh: "淡水情人橋", role: "ถ่ายรูปช่วงบ่าย", isSub: true, driver: false }
           ]
         },
         {
@@ -2262,7 +2316,7 @@
           stopTitle: "เดินตามลำดับ",
           isOrdered: true,
           places: [
-            { name: "ริมน้ำตั้นสุ่ย · Golden Riverside", zh: "淡水金色水岸", role: "ชมพระอาทิตย์ตก ~17:05", driver: false },
+            { name: "ริมน้ำตั้นสุ่ย · Golden Riverside", short: "Golden Riverside", zh: "淡水金色水岸", role: "ชมพระอาทิตย์ตก ~17:05", driver: false },
             { name: "โบสถ์ตั้นสุ่ย · Tamsui Presbyterian Church", zh: "淡水禮拜堂", role: "ชมด้านนอกก่อนมืด", isSub: true, driver: false },
             { name: "ถนนเก่าตั้นสุ่ย · Tamsui Old Street", zh: "淡水老街", role: "มื้อเย็น", isSub: true, driver: false }
           ],
@@ -2450,10 +2504,10 @@
           stopTitle: "เดินลงเนินตามลำดับ",
           isOrdered: true,
           places: [
-            { name: "หุบเขาน้ำพุร้อน · Thermal Valley", zh: "北投地熱谷", role: "ลงรถตรงนี้ · เปิด 09:00", driver: true },
-            { name: "พิพิธภัณฑ์น้ำพุร้อน · Hot Spring Museum", zh: "北投溫泉博物館", isSub: true, driver: false },
+            { name: "หุบเขาน้ำพุร้อน · Thermal Valley", short: "Thermal Valley", zh: "北投地熱谷", role: "ลงรถตรงนี้ · เปิด 09:00", driver: true },
+            { name: "พิพิธภัณฑ์น้ำพุร้อน · Hot Spring Museum", short: "Hot Spring Museum", zh: "北投溫泉博物館", isSub: true, driver: false },
             { name: "ห้องสมุดไม้เป่ยโถว · Beitou Library", zh: "台北市立圖書館北投分館", isSub: true, driver: false },
-            { name: "บ่อแช่เท้าอุ่น · Fuxing Park", zh: "北投復興公園泡腳池", role: "11:00–11:45 · ฟรี", isSub: true, driver: false }
+            { name: "บ่อแช่เท้าอุ่น · Fuxing Park", short: "แช่เท้า Fuxing Park", zh: "北投復興公園泡腳池", role: "11:00–11:45 · ฟรี", isSub: true, driver: false }
           ]
         },
         {
@@ -2476,7 +2530,7 @@
           isOrdered: false,
           places: [
             { name: "ย่านจงซาน–ฉือเฟิง", zh: "捷運中山站 赤峰街", role: "ย่านหลัก", driver: false },
-            { name: "คุกกี้เนย · Cookie886", zh: "曲奇886 台北門市", role: "ของฝาก", isSub: true, driver: false }
+            { name: "คุกกี้เนย · Cookie886", short: "Cookie886", zh: "曲奇886 台北門市", role: "ของฝาก", isSub: true, driver: false }
           ]
         },
         {
@@ -2485,11 +2539,11 @@
           mode: { label: "Uber XL → A1 + Airport MRT", cls: "t-bus" },
           routeStrip: {
             legs: "Uber XL ไป A1 (~15 น.) → Airport MRT Express สีม่วง (39 น.)",
-            meta: "NT$160/คน · ถึง T2 ~17:15 (ก่อนบิน 3.5 ชม.)"
+            meta: 'NT$160/คน · ถึง T2 ~17:15 · ดูขั้นตอนโหลดกระเป๋าในปุ่ม "วิธีเดิน"'
           },
           bullets: [
             { bold: "15:30 รับกระเป๋า & แพ็กของเพิ่ม", rest: "ที่โรงแรม Dahshin (เผื่อ 30 น.)" },
-            { bold: "16:00 ออกเดินทางไปสนามบิน T2", rest: 'ดูขั้นตอนโหลดกระเป๋าในปุ่ม "วิธีเดิน"' }
+            { bold: "16:00 ออกเดินทางไปสนามบิน T2", rest: "ถึงราว 17:15 (ก่อนบิน 3.5 ชม.)" }
           ],
           guideId: "d7-airport",
           stopTitle: "เส้นทางไปสนามบิน",
@@ -2570,14 +2624,6 @@
       bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
       img: "assets/shop-lotus.webp",
       note: "เปิด 09:00–19:30 (ขายจนหมดแล้วปิด) รับเฉพาะเงินสดเท่านั้น (จำกัดจำนวนต่อคน)"
-    },
-    {
-      id: "sweedom", highlight: true, cat: "แจกเพื่อน",
-      title: "แครกเกอร์นูกัตต้นหอม / งาดำ / กาแฟ (สำรอง)",
-      brand: "Sweedom", zh: "甜境", addr: "台北市大安區永康街13巷2號",
-      day: "D6 หย่งคัง", price: "NT$210–280",
-      bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
-      note: "ร้านสำรองบนถนนหย่งคัง เปิดทุกวัน ~09:00–21:00 (ต้นหอม ~240 / งาดำ ~210–220 / กาแฟ ~280) มีชิมฟรีในร้าน"
     },
     {
       id: "tea", highlight: true, cat: "ฝากผู้ใหญ่",
@@ -2722,6 +2768,17 @@
   ];
 
   const STORAGE_KEY = "taipei-2026-checklist-v1";
+  const ROUTE_MODE_KEY = "taipei-2026-route-mode-v1";
+
+  function getInitialRouteMode() {
+    try {
+      const q = new URLSearchParams(location.search).get("mode");
+      if (q === "full" || q === "simple") return q;
+      const saved = localStorage.getItem(ROUTE_MODE_KEY);
+      if (saved === "full" || saved === "simple") return saved;
+    } catch { /* ignore storage errors */ }
+    return "simple";
+  }
 
   function getTaipeiToday() {
     try {
@@ -2742,6 +2799,7 @@
 
   let state = {
     tab: "route",
+    routeMode: getInitialRouteMode(),
     viewMode: isDuringTrip ? "focus" : "all",
     activeDay: isDuringTrip ? todayDayObj.id : null,
     shopMode: "highlight",
@@ -2859,12 +2917,12 @@
     `;
   }
 
-  function renderItemBodyCopy(item) {
+  function renderItemBodyCopy(item, isSimple) {
     if (item.returnText) {
-      return `<p class="return-line"><strong>${esc(item.returnText.bold)}</strong> ${esc(item.returnText.rest)}</p>`;
+      return isSimple ? "" : `<p class="return-line"><strong>${esc(item.returnText.bold)}</strong> ${esc(item.returnText.rest)}</p>`;
     }
     if (item.routeStrip || item.bullets) {
-      const strip = item.routeStrip ? `
+      const strip = !isSimple && item.routeStrip ? `
         <div class="route-strip ${item.routeStrip.red ? "is-mrt-red" : ""}">
           <div class="route-legs">${esc(item.routeStrip.legs)}</div>
           ${item.routeStrip.meta ? `<div class="route-meta">${esc(item.routeStrip.meta)}</div>` : ""}
@@ -2880,14 +2938,43 @@
           `).join("")}
         </ul>
       ` : "";
-      return `<div class="ctrl-rich">${strip}${bullets}</div>`;
+      return (strip || bullets) ? `<div class="ctrl-rich">${strip}${bullets}</div>` : "";
     }
     return item.desc ? `<p class="ctrl-desc">${esc(item.desc)}</p>` : "";
   }
 
+  function renderSimpleMaps(places) {
+    if (!places.length) return "";
+    if (places.length === 1) {
+      const p = places[0];
+      return `
+        <div class="simple-maps">
+          <a class="map-pill-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}">${ICONS.map}<span>แผนที่</span></a>
+        </div>
+      `;
+    }
+    return `
+      <div class="simple-maps">
+        ${places.map(p => `<a class="map-pill-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}">${ICONS.map}<span>${esc(p.short || p.name.split(" · ")[0])}</span></a>`).join("")}
+      </div>
+    `;
+  }
+
   function renderRoute() {
     const panel = document.getElementById("panel-route");
-    panel.innerHTML = DAYS.map(day => {
+    const isSimple = state.routeMode !== "full";
+
+    const modeBarHtml = `
+      <div class="route-mode-bar">
+        <div class="mode-group" role="group" aria-label="เลือกรูปแบบการแสดงเส้นทาง">
+          <button class="mode-btn" type="button" data-rmode="simple" aria-pressed="${isSimple}">อ่านง่าย</button>
+          <button class="mode-btn" type="button" data-rmode="full" aria-pressed="${!isSimple}">ละเอียด</button>
+        </div>
+        <span class="route-mode-hint">${isSimple ? "แสดงเฉพาะเวลา สถานที่ รูป วิธีเดินทาง และหมุดแผนที่" : "แสดงครบทุกขั้นตอนต่อรถ จุดแวะย่อย วิธีเดิน และแผนสำรอง"}</span>
+      </div>
+    `;
+
+    const daysHtml = DAYS.map(day => {
       const isHidden = state.viewMode === "focus" && state.activeDay !== day.id;
       const isToday = todayDayObj && todayDayObj.id === day.id;
       const effortHtml = day.effort ? `<span class="cond-item effort" data-lv="${day.effort}" role="img" aria-label="ระดับความเหนื่อย ${day.effort} จาก 5: ${EFFORT_WORD[day.effort]}"><span class="effort-dot" aria-hidden="true"></span><span aria-hidden="true">เหนื่อย <span class="effort-word">${EFFORT_WORD[day.effort]}</span></span></span>` : "";
@@ -2900,42 +2987,44 @@
         const titleHtml = esc(item.titlePrefix);
         let actionsHtml = "";
 
-        const hasGuide = Boolean(item.guideId && GUIDES[item.guideId]);
-        const guideBtnHtml = hasGuide
-          ? `<button type="button" class="guide-btn" data-guide="${esc(item.guideId)}">${ICONS.guide}<span>วิธีเดิน / จุดสังเกต</span></button>`
-          : "";
-        const fallbackHtml = renderFallbackBox(item.fallback);
+        if (!isSimple) {
+          const hasGuide = Boolean(item.guideId && GUIDES[item.guideId]);
+          const guideBtnHtml = hasGuide
+            ? `<button type="button" class="guide-btn" data-guide="${esc(item.guideId)}">${ICONS.guide}<span>วิธีเดิน / จุดสังเกต</span></button>`
+            : "";
+          const fallbackHtml = renderFallbackBox(item.fallback);
 
-        if (places.length === 1) {
-          const p = places[0];
-          const addrHtml = p.addr ? `<div class="addr-note" lang="zh-Hant">${esc(p.addr)}</div>` : "";
-          const chipHtml = `<button type="button" class="zh-chip driver-btn" data-zh="${esc(p.zh)}" data-addr="${esc(p.addr || "")}" data-sub="${esc(p.name)}" aria-label="ดูชื่อภาษาจีน ${esc(p.name)} (${esc(p.zh)})"><span lang="zh-Hant">${esc(p.zh)}</span></button>`;
-          actionsHtml = `
-            ${addrHtml}
-            <div class="place-bar">
-              ${chipHtml}
-              <a class="map-icon-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}" title="เปิด Google Maps">${ICONS.map}</a>
-              ${guideBtnHtml}
-            </div>
-            ${fallbackHtml}
-          `;
-        } else if (places.length > 1) {
-          actionsHtml = `
-            <div class="stop-list ${item.isOrdered ? "is-ordered" : ""}">
-              <div class="stop-list-head">
-                <span>${esc(item.stopTitle || "จุดแวะ")}</span>
-                <span>แตะชื่อจีนดูจอใหญ่</span>
+          if (places.length === 1) {
+            const p = places[0];
+            const addrHtml = p.addr ? `<div class="addr-note" lang="zh-Hant">${esc(p.addr)}</div>` : "";
+            const chipHtml = `<button type="button" class="zh-chip driver-btn" data-zh="${esc(p.zh)}" data-addr="${esc(p.addr || "")}" data-sub="${esc(p.name)}" aria-label="ดูชื่อภาษาจีน ${esc(p.name)} (${esc(p.zh)})"><span lang="zh-Hant">${esc(p.zh)}</span></button>`;
+            actionsHtml = `
+              ${addrHtml}
+              <div class="place-bar">
+                ${chipHtml}
+                <a class="map-icon-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}" title="เปิด Google Maps">${ICONS.map}</a>
+                ${guideBtnHtml}
               </div>
-              ${places.map((p, idx) => renderStopItem(p, idx, item.isOrdered)).join("")}
-            </div>
-            ${fallbackHtml}
-            ${hasGuide ? `<div class="guide-row">${guideBtnHtml}</div>` : ""}
-          `;
-        } else {
-          actionsHtml = `
-            ${fallbackHtml}
-            ${hasGuide ? `<div class="guide-row">${guideBtnHtml}</div>` : ""}
-          `;
+              ${fallbackHtml}
+            `;
+          } else if (places.length > 1) {
+            actionsHtml = `
+              <div class="stop-list ${item.isOrdered ? "is-ordered" : ""}">
+                <div class="stop-list-head">
+                  <span>${esc(item.stopTitle || "จุดแวะ")}</span>
+                  <span>แตะชื่อจีนดูจอใหญ่</span>
+                </div>
+                ${places.map((p, idx) => renderStopItem(p, idx, item.isOrdered)).join("")}
+              </div>
+              ${fallbackHtml}
+              ${hasGuide ? `<div class="guide-row">${guideBtnHtml}</div>` : ""}
+            `;
+          } else {
+            actionsHtml = `
+              ${fallbackHtml}
+              ${hasGuide ? `<div class="guide-row">${guideBtnHtml}</div>` : ""}
+            `;
+          }
         }
 
         const thumbHtml = item.img ? `
@@ -2944,8 +3033,10 @@
           </button>
         ` : "";
 
+        const bodyHtml = isSimple ? renderSimpleMaps(places) : renderItemBodyCopy(item, false);
+
         return `
-          <div class="ctrl-row ${item.optional ? "is-optional" : ""} ${item.isReturn ? "is-return" : ""}">
+          <div class="ctrl-row ${item.optional ? "is-optional" : ""} ${item.isReturn ? "is-return" : ""} ${isSimple ? "is-simple" : ""}">
             <div class="ctrl-time">${formatTimeHtml(item.time)}</div>
             <div class="ctrl-body">
               <div class="ctrl-content-wrap ${item.img ? "has-thumb" : ""}">
@@ -2957,10 +3048,10 @@
                   </div>
                 </div>
                 ${thumbHtml}
-                ${renderItemBodyCopy(item)}
+                ${bodyHtml}
               </div>
               ${actionsHtml}
-              ${item.warn ? `<div class="warn-banner">${ICONS.warn}<span>${esc(item.warn)}</span></div>` : ""}
+              ${!isSimple && item.warn ? `<div class="warn-banner">${ICONS.warn}<span>${esc(item.warn)}</span></div>` : ""}
             </div>
           </div>
         `;
@@ -2977,6 +3068,8 @@
         </article>
       `;
     }).join("");
+
+    panel.innerHTML = modeBarHtml + daysHtml;
   }
 
   function renderStay() {
@@ -3385,6 +3478,18 @@
       slot.innerHTML = `<img class="dlg-photo" src="${esc(thumbBtn.dataset.photo)}" alt="${esc(altText)}">`;
       document.getElementById("photo-dlg-cap").textContent = altText;
       photoDialog.showModal();
+      return;
+    }
+
+    const rmodeBtn = e.target.closest("[data-rmode]");
+    if (rmodeBtn) {
+      const next = rmodeBtn.dataset.rmode;
+      if (next === "simple" || next === "full") {
+        state.routeMode = next;
+        try { localStorage.setItem(ROUTE_MODE_KEY, next); } catch { /* ignore storage errors */ }
+        renderRoute();
+        refreshNow();
+      }
       return;
     }
 
