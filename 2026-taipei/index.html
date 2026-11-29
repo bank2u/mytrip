@@ -691,7 +691,7 @@
     align-items: center;
     gap: 6px;
     margin-top: 8px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
 
   .zh-chip {
@@ -797,6 +797,34 @@
   .map-icon-btn:hover {
     background: var(--lake);
     color: #FFFFFF;
+  }
+
+  .guide-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1.5px solid var(--rule);
+    background: var(--margin);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+  }
+  .guide-btn:hover,
+  .guide-btn:focus-visible {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: var(--navy-tint);
+  }
+
+  .guide-row {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .action-btn {
@@ -1348,6 +1376,87 @@
     background: var(--margin);
   }
 
+  #guide-dialog {
+    max-height: 85vh;
+  }
+  #guide-dialog .dlg-body {
+    overflow-y: auto;
+    gap: 14px;
+  }
+  @media (max-width: 679px) {
+    #guide-dialog {
+      margin: auto 0 0 0;
+      width: 100%;
+      max-width: 100%;
+      max-height: 86dvh;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+    }
+  }
+
+  .guide-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .guide-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+  .g-num {
+    min-width: 24px;
+    height: 24px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .g-key {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .g-zh {
+    font-family: var(--font-tc);
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-tint);
+    padding: 0 5px;
+    border: 1px solid #C8D6E5;
+    display: inline-block;
+  }
+  .guide-section {
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+    display: grid;
+    gap: 6px;
+  }
+  .guide-sec-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
   .site-footer {
     padding: 16px 14px 24px;
     border-top: 3px solid var(--vermilion);
@@ -1458,6 +1567,16 @@
   </div>
 </dialog>
 
+<dialog id="guide-dialog" closedby="any" aria-labelledby="guide-dlg-title">
+  <div class="dlg-head">
+    <h2 id="guide-dlg-title">วิธีเดิน / จุดสังเกต</h2>
+    <form method="dialog">
+      <button class="action-btn" type="submit" autofocus>ปิด</button>
+    </form>
+  </div>
+  <div class="dlg-body" id="guide-dlg-body"></div>
+</dialog>
+
 <script>
 (() => {
   const ICONS = {
@@ -1471,7 +1590,116 @@
     bag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>',
     clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     towel: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v12H6V7a2 2 0 0 0-2-2z"/><path d="M9 15h6"/></svg>',
-    shoe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16v2H4z"/><path d="M5 17l2-7 4 1 3 3h4a2 2 0 0 1 2 2v1"/></svg>'
+    shoe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16v2H4z"/><path d="M5 17l2-7 4 1 3 3h4a2 2 0 0 1 2 2v1"/></svg>',
+    guide: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 14 14 10 15.5 8.5 14 14 10 14" fill="currentColor" stroke="none"/><path d="M9.5 14.5l1.5-4.5 4.5-1.5-1.5 4.5z"/></svg>'
+  };
+
+  const GUIDES = {
+    "d1-hsr": {
+      title: "TPE (T2) → Airport MRT A13 → A18 → HSR",
+      steps: [
+        [{ t: "ลงชั้น " }, { k: "B2" }, { t: " ตามป้าย " }, { zh: "桃園機場捷運 / Airport MRT" }, { t: " เข้าสถานี " }, { k: "A13" }, { t: " (ซื้อและเติม EasyCard ก่อนแตะเข้า)" }],
+        [{ t: "ขึ้น " }, { k: "ขบวนสีน้ำเงิน (Commuter / " }, { zh: "普通車" }, { k: ")" }, { t: " ทิศใต้ไป " }, { zh: "老街溪 / Huanbei" }, { t: " (5 สถานี ~15–20 น.) ลง " }, { k: "A18" }],
+        [{ t: "เดินทางเชื่อมในอาคารเข้า " }, { k: "HSR Taoyuan (" }, { zh: "高鐵桃園站" }, { k: ")" }, { t: " ไปเคาน์เตอร์พนักงาน " }, { k: "ชั้น 1 (" }, { zh: "1F 售票處" }, { k: ")" }, { t: " ยื่นพาสปอร์ต 4 เล่ม + รหัสจองรับตั๋วกระดาษ" }],
+        [{ t: "เข้าช่องตรวจตั๋วที่มีพนักงาน → ลงชานชาลา " }, { k: "B2 ชานชาลา 1" }, { t: " ฝั่ง " }, { k: "Southbound (" }, { zh: "南下 往左營" }, { k: ")" }]
+      ],
+      warn: "ห้ามขึ้นขบวนสีม่วง Express ที่มุ่งหน้าเข้าไทเป (ดูป้ายทิศใต้ไป A18 เท่านั้น)"
+    },
+    "d1-bus6670": {
+      title: "HSR ไทจง → บัส 6670 ไปสุริยันจันทรา",
+      steps: [
+        [{ t: "ลงรถไฟ HSR ไทจงแล้วใช้ลิฟต์ลง " }, { k: "ชั้น 1" }, { t: " เดินไป " }, { k: "ประตู 5 (" }, { zh: "1F 5號出口" }, { k: ")" }],
+        [{ t: "เดินออกประตู 5 ไปรอที่ " }, { k: "ชานชาลา 3 (" }, { zh: "第3月台" }, { k: ")" }, { t: " ป้ายบัสสาย " }, { k: "6670" }, { t: " (เคาน์เตอร์ Nantou Bus อยู่ข้างประตู 5)" }],
+        [{ t: "แตะ " }, { k: "EasyCard" }, { t: " ทั้งตอนขึ้นและตอนลงรถ (นั่ง ~60–75 น. ลงป้าย Shuishe Visitor Center)" }]
+      ]
+    },
+    "d1-shuishe": {
+      title: "เช็กลิสต์หน้าเคาน์เตอร์ Shuishe (ทำทันทีที่ลงรถ)",
+      steps: [
+        [{ t: "ติดต่อเคาน์เตอร์ใน " }, { k: "Shuishe Visitor Center (" }, { zh: "水社遊客中心" }, { k: ")" }, { t: " ยื่นพาสปอร์ต + รหัสจองรับตั๋วกระดาษ " }, { k: "บัส 1833" }, { t: " สำหรับวัน D3" }],
+        [{ t: "ขอตารางรอบ " }, { k: "บัส 6669" }, { t: " สำหรับเช้า D2 ไปวัดเหวินหวู่" }],
+        [{ t: "สอบถามจุดขึ้นเรือตามตั๋วและ " }, { k: "เวลาเรือเที่ยวสุดท้าย" }, { t: " ของวัน D2" }]
+      ]
+    },
+    "d2-boat": {
+      title: "วิธีนั่งเรือวนรอบ Sun Moon Lake",
+      steps: [
+        [{ t: "เรือวิ่ง " }, { k: "ทวนเข็มนาฬิกาทางเดียว" }, { t: " ตามลำดับ " }, { zh: "水社 (Shuishe)" }, { t: " → " }, { zh: "玄光寺 (Xuanguang)" }, { t: " → " }, { zh: "伊達邵 (Ita Thao)" }, { t: " → " }, { zh: "水社" }],
+        [{ t: "สังเกตชื่อ/สีธง " }, { k: "บริษัทเรือให้ตรงกับตั๋วที่ซื้อ" }, { t: " ทุกท่าที่ขึ้น" }],
+        [{ t: "ที่ท่าเรือ " }, { k: "วัดเสวียนกวง (" }, { zh: "玄光寺" }, { k: ")" }, { t: " ชิมไข่ต้มใบชาอาม่าและชมวิวทะเลสาบในระดับท่าเรือได้โดยไม่ต้องเดินขึ้นบันไดชัน" }]
+      ]
+    },
+    "d3-qsquare": {
+      title: "Bus Station → Q Square (พร้อมกระเป๋าเดินทาง)",
+      steps: [
+        [{ t: "ลงบัส 1833 (ชานชาลาชั้น 3–4) → ขึ้น " }, { k: "ลิฟต์สถานีขนส่ง" }, { t: " ลง " }, { k: "ชั้น 1 โถงใหญ่ (" }, { zh: "1F 大廳" }, { k: ")" }],
+        [{ t: "มองหาป้าย " }, { zh: "京站時尚廣場 / Q Square" }, { t: " เดินผ่านทางเชื่อมในอาคารเข้าฝั่งห้าง (~1–2 น.)" }],
+        [{ t: "ขึ้น " }, { k: "ลิฟต์ฝั่งห้าง Q Square" }, { t: " กดลง " }, { k: "ชั้น B2 (" }, { zh: "21Plus · 21風味館" }, { k: ")" }, { t: " หรือ " }, { k: "ชั้น B3 (" }, { zh: "食樂大道" }, { k: " ฟู้ดคอร์ตใหญ่)" }]
+      ],
+      sections: [
+        {
+          title: "ร้านทำเวลา ชั้น B3 (ที่นั่งกว้าง วางกระเป๋าง่าย · ≤ NT$300/คน)",
+          bullets: [
+            [{ zh: "段純貞" }, { t: " — ก๋วยเตี๋ยวเนื้อ / บะหมี่ไก่ตุ๋น / ข้าวผัด (~NT$200–250)" }],
+            [{ zh: "雞湯桑" }, { t: " — ราเมนซุปไก่ / เซ็ตข้าวไก่ย่างถ่าน (~NT$248–298)" }],
+            [{ zh: "心開冰室" }, { t: " — เซ็ตอาหารฮ่องกงจานด่วน (เริ่ม ~NT$238)" }],
+            [{ zh: "牛角次男坊" }, { t: " — ข้าวหน้าเนื้อ/หมูย่างถ่าน (~NT$220–290)" }],
+            [{ zh: "咖哩樹" }, { t: " — ข้าวแกงกะหรี่ญี่ปุ่นไก่ทอด/ไก่ย่าง (~NT$260–280)" }],
+            [{ t: "ชั้น B2: " }, { zh: "21Plus · 21風味館" }, { t: " — ไก่ย่าง/ข้าว/ซุป (เปิด 11:00–21:30)" }]
+          ]
+        },
+        {
+          title: "ล็อกเกอร์ & จุดเรียก Uber XL",
+          bullets: [
+            [{ t: "ตู้ล็อกเกอร์ขนาดใหญ่: " }, { k: "1F / 2F (ใกล้ห้องน้ำหญิง) / B1" }],
+            [{ t: "กินเสร็จขึ้นลิฟต์ " }, { k: "1F" }, { t: " ออกประตูฝั่ง " }, { zh: "市民大道" }, { t: " (Civic Blvd) หรือ " }, { zh: "承德路" }, { t: " (Chengde Rd) ปักหมุดเรียก Uber XL" }]
+          ]
+        }
+      ]
+    },
+    "d4-tamsui": {
+      title: "ทางออก MRT & เส้นทาง หัวซาน → ตั้นสุ่ย",
+      steps: [
+        [{ t: "จาก Huashan 1914 เดินไป MRT สายน้ำเงิน " }, { k: "Zhongxiao Xinsheng ทางออก 1" }, { t: " (~3–5 น., ทางออก 2 มีบันไดเลื่อน) หรือ " }, { k: "Shandao Temple ทางออก 6" }, { t: " (~5–10 น.)" }],
+        [{ t: "นั่งไป " }, { k: "Taipei Main" }, { t: " เปลี่ยนเป็น " }, { k: "MRT สายสีแดง" }, { t: " ขบวนปลายทาง " }, { zh: "淡水 (Tamsui)" }, { t: " (~40–45 น.)" }],
+        [{ t: "ถึงสถานี Tamsui ออก " }, { k: "ทางออก 1" }, { t: " เดินตรงลงทางเดินริมน้ำ " }, { zh: "金色水岸" }, { t: " และถนนเก่าได้เลย" }],
+        [{ t: "ขากลับนั่ง MRT สายสีแดงตรงลง " }, { k: "Zhongshan ออกทางออก 3" }, { t: " เดิน ~4–5 น. ถึงโรงแรม Dahshin" }]
+      ],
+      warn: "ดูป้ายปลายทางขบวนสายแดงให้เป็น 淡水 (Tamsui) เท่านั้น (ไม่ขึ้นขบวนปลายทาง 北投 / Beitou)"
+    },
+    "d6-maokong": {
+      title: "ฝากของล็อกเกอร์ & แผนสำรองกระเช้าเมาคง",
+      steps: [
+        [{ t: "ลงรถที่สถานีกระเช้า " }, { zh: "貓空纜車動物園站" }, { t: " ฝากถุงขนมไว้ที่ " }, { k: "ตู้ล็อกเกอร์หน้าสถานีกระเช้า / MRT Taipei Zoo ทางออก 2" }, { t: " (~NT$10–20/ชม.)" }],
+        [{ t: "แตะ " }, { k: "EasyCard" }, { t: " ขึ้นลงกระเช้าได้เลย (วันธรรมดาเปิด 09:00–21:00)" }]
+      ],
+      sections: [
+        {
+          title: "กรณีกระเช้าปิดชั่วคราว (ลมแรง/ฝนตก)",
+          bullets: [
+            [{ t: "เปลี่ยนไปขึ้น " }, { k: "บัสสาย Brown 15 (" }, { zh: "棕15" }, { k: ")" }, { t: " หรือ " }, { k: "S10 (" }, { zh: "小10" }, { k: ")" }, { t: " ขึ้นเขาแทนได้" }]
+          ]
+        }
+      ]
+    },
+    "d6-101": {
+      title: "ทางเข้าหอชมวิว Taipei 101 (จุดเปลี่ยนใหม่ปี 2026)",
+      steps: [
+        [{ t: "เดินไปที่ " }, { k: "ชั้น 1 อาคารสำนักงาน (Office Tower 1F)" }, { t: " — ตั้งแต่ 1 ก.ค. 2026 ย้ายทางเข้าและจุดขาย/ตรวจตั๋วชั่วคราว (รวม QR จาก OTA) มาไว้จุดนี้" }],
+        [{ t: "หากมีถุงช้อปปิ้ง ฝากได้ที่ " }, { k: "ตู้ล็อกเกอร์ชั้น B1 / ชั้น 1 / MRT Taipei 101 ทางออก 4" }, { t: " (~NT$10–20/ชม.)" }]
+      ],
+      warn: "ไม่ต้องขึ้นไปชั้น 5 ห้าง — ไปที่ ชั้น 1 อาคารสำนักงาน (Office Tower 1F) โดยตรง"
+    },
+    "d7-airport": {
+      title: "A1 → สนามบิน T2 → ซื้อ SunnyHills ก่อนผ่าน ตม.",
+      steps: [
+        [{ t: "จากสถานี " }, { k: "Airport MRT A1" }, { t: " ขึ้น " }, { k: "ขบวนสีม่วง Express (" }, { zh: "直達車" }, { k: ")" }, { t: " ออกทุก 15 น. (38–39 น., NT$160/คน) ลง " }, { k: "A13 อาคารผู้โดยสาร T2" }],
+        [{ t: "ขึ้นลิฟต์ไป " }, { k: "ชั้น 3F (ขาออก)" }, { t: " โหลดกระเป๋าที่เคาน์เตอร์/Bag Drop ของ EVA Air" }],
+        [{ k: "ก่อนผ่าน ตม." }, { t: " ลงลิฟต์มา " }, { k: "ชั้น 2F โซนสาธารณะ (" }, { zh: "誠盟伴手禮大街" }, { k: ")" }, { t: " แวะซื้อพายสับปะรด " }, { k: "SunnyHills (" }, { zh: "微熱山丘" }, { k: ")" }, { t: " เปิด 07:00–20:00 (ราคาเท่าในเมือง)" }],
+        [{ t: "กลับขึ้น " }, { k: "ชั้น 3F" }, { t: " ผ่าน ตม. และตรวจสัมภาระขึ้นเครื่อง BR 205" }]
+      ],
+      warn: "ซื้อ SunnyHills ที่ชั้น 2F ให้เรียบร้อยก่อนผ่าน ตม. (ผ่าน ตม. แล้วจะย้อนออกมาไม่ได้) · หากใช้ A1 Self Bag Drop ปิดก่อนบิน 3 ชม. (17:45)"
+    }
   };
 
   const EFFORT_WORD = { 1: "สบาย", 2: "สบาย", 3: "ปานกลาง", 4: "ค่อนข้างหนัก", 5: "หนักสุด" };
@@ -1520,6 +1748,7 @@
           imgAlt: "รถไฟความเร็วสูงไต้หวัน (HSR) ที่สถานีเถาหยวน",
           mode: { label: "Airport MRT สีน้ำเงิน", cls: "t-bus" },
           desc: "นั่ง Airport MRT สายสีน้ำเงินไปสถานี A18 (~20 น.) · รับตั๋วกระดาษ HSR ที่เคาน์เตอร์ (ใช้พาสปอร์ต) และทานมื้อเช้าเบาๆ (MOS Burger / 7-11)",
+          guideId: "d1-hsr",
           places: [{ name: "HSR Taoyuan Station (A18)", zh: "高鐵桃園站", driver: false }]
         },
         {
@@ -1527,6 +1756,7 @@
           titlePrefix: "สถานีรถไฟความเร็วสูงไทจง · HSR Taichung",
           mode: { label: "HSR ขบวน 0813", cls: "t-bus" },
           desc: "รถไฟความเร็วสูงขบวน 0813 (จองแล้ว · ใช้เวลา 41 น.) ถึงไทจงแล้วลงชั้น 1 ประตู 5 ชานชาลา 3",
+          guideId: "d1-bus6670",
           places: [{ name: "HSR Taichung Station", zh: "高鐵台中站", driver: false }]
         },
         {
@@ -1544,6 +1774,7 @@
           mode: { label: "เดิน", cls: "t-walk" },
           desc: "แวะรับตั๋วจริงบัสสาย 1833 รอบ 09:45 (D3) + ขอตารางบัส 6669 + เช็กจุดแลกตั๋วเรือ แล้วเดินฝากกระเป๋าที่โรงแรม Island Hearth",
           warn: "นำรหัสจองและพาสปอร์ตไปออกตั๋วกระดาษบัส 1833 ล่วงหน้า จุดขึ้นรถอยู่หน้า Shuishe Visitor Center (水社村中山路163號)",
+          guideId: "d1-shuishe",
           places: [
             { name: "Shuishe Bus Station", zh: "水社遊客中心車站", driver: false },
             { name: "Island Hearth Sun Moon Lake", zh: "日月潭島宇居飯店", addr: "555 南投縣魚池鄉水社村中山路105號", driver: true }
@@ -1588,11 +1819,10 @@
         {
           time: "09:00–10:20",
           titlePrefix: "วัดเหวินหวู่ · Wenwu Temple",
-          optional: true,
           img: "assets/spot-wenwu.webp?v=2",
           imgAlt: "วัดเหวินหวู่ริมทะเลสาบสุริยันจันทรา",
           mode: { label: "บัส 6669 (~10 น.)", cls: "t-bus" },
-          desc: "ขึ้นบัส 6669 รอบ 09:00 จอดหน้าวัด ไม่ต้องขึ้นบันได 366 ขั้น (กลับรอบ ~10:05) · หากไม่แวะวัด สามารถลงเรือตั้งแต่ 09:30 ได้เลย",
+          desc: "ขึ้นบัส 6669 รอบ 09:00 (~10 น.) จอดหน้าวัดไม่ต้องขึ้นบันได 366 ขั้น · นั่งรถกลับรอบ ~10:05",
           places: [{ name: "Wenwu Temple", zh: "日月潭文武廟", driver: true }]
         },
         {
@@ -1602,6 +1832,7 @@
           imgAlt: "ท่าเรือวัดเสวียนกวง (Xuanguang Pier) ทะเลสาบสุริยันจันทรา",
           mode: { label: "เรือ 12–15 น.", cls: "t-bus" },
           desc: "ลงเรือที่ท่าเรือสุ่ยเซ่อ (วนทวนเข็มนาฬิกา) แวะชิมไข่ต้มใบชาอาม่า ชมวิวระดับท่าเรือได้",
+          guideId: "d2-boat",
           places: [
             { name: "ท่าเรือสุ่ยเซ่อ · Shuishe Pier", zh: "水社碼頭", driver: false },
             { name: "วัดเสวียนกวง · Xuanguang Temple", zh: "日月潭玄光寺", driver: false }
@@ -1644,10 +1875,11 @@
     },
     {
       id: "D3", effort: 3, zone: "old", date: "2026-12-08", shortDate: "8 ธ.ค.",
-      title: "อ. 8 ธ.ค. · บัสเข้าไทเป + ถนนตี๋ฮว่า + ซีเหมินติง",
+      title: "อ. 8 ธ.ค. · บัสเข้าไทเป + ตี๋ฮว่า + หย่งคัง + ซีเหมินติง",
       conditions: [
         { icon: "clock", text: "ถึงไทเปบ่ายไม่มีพักห้องระหว่างวัน" },
-        { icon: "bag", text: "เตรียมเสบียงขึ้นบัส 1833 · เรียก Uber XL ขนกระเป๋า" }
+        { icon: "bag", text: "เตรียมเสบียงขึ้นบัส 1833 · เรียก Uber XL ขนกระเป๋า" },
+        { icon: "cash", text: "พกเงินสดสำหรับ L'Atelier Lotus ย่านหย่งคัง" }
       ],
       items: [
         {
@@ -1676,7 +1908,8 @@
           time: "13:45–15:15",
           titlePrefix: "มื้อเที่ยงห้าง Q Square",
           mode: { label: "เดินเชื่อมสถานี", cls: "t-walk" },
-          desc: "ทานมื้อเที่ยง (~1.5 ชม.) เลือกร้านนั่งสบายหรือฟู้ดคอร์ตภายในห้างที่เชื่อมตรงกับสถานีขนส่ง",
+          desc: "ทานมื้อเที่ยง (~1.5 ชม.) ในห้างที่เชื่อมตรงกับสถานีขนส่ง แนะนำชั้น B2 (21Plus) หรือฟู้ดคอร์ตใหญ่ชั้น B3",
+          guideId: "d3-qsquare",
           places: [{ name: "Q Square", zh: "京站時尚廣場", driver: false }]
         },
         {
@@ -1685,7 +1918,7 @@
           img: "assets/spot-dahshin.webp",
           imgAlt: "ทางเข้า Dahshin Hotel 大欣飯店 ย่านจงซาน ไทเป",
           mode: { label: "Uber XL", cls: "t-taxi" },
-          desc: "ฝากกระเป๋าที่ล็อบบี้โรงแรมย่านจงซาน (ห่าง MRT Zhongshan ราว 5 นาที)",
+          desc: "ฝากกระเป๋าที่ล็อบบี้โรงแรมย่านจงซาน (ห่าง MRT Zhongshan ทางออก 3 ราว 5 นาที)",
           places: [{ name: "Dahshin Hotel", zh: "大欣大飯店", addr: "台北市中山區中山北路二段27巷2-2號", driver: true }]
         },
         {
@@ -1710,12 +1943,23 @@
           places: [{ name: "Dadaocheng Wharf", zh: "大稻埕碼頭", driver: false }]
         },
         {
-          time: "17:30–20:00",
+          time: "17:40–18:00",
+          titlePrefix: "ย่านหย่งคัง · Yongkang Street (L'Atelier Lotus · 甜滿)",
+          mode: { label: "แท็กซี่ (~15–25 น.)", cls: "t-taxi" },
+          desc: "แวะซื้อชิมแครกเกอร์นูกัตต้นหอม 1–2 กล่อง (ใกล้ MRT Dongmen ทางออก 5 · ตัวสำรอง Jiavin Bakery ปิด 19:00 อยู่ปากซอย)",
+          warn: "รับเฉพาะเงินสดเท่านั้น (NT$220/กล่อง) และขายจนหมดแล้วปิด",
+          places: [
+            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: true },
+            { name: "Jiavin Bakery (สำรอง)", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號", driver: false }
+          ]
+        },
+        {
+          time: "18:15–20:30",
           titlePrefix: "ซีเหมินติง · Ximending",
           img: "assets/spot-ximending.webp?v=2",
           imgAlt: "ย่านช้อปปิ้งซีเหมินติง ไทเป",
-          mode: { label: "แท็กซี่ (~8–10 น.)", cls: "t-taxi" },
-          desc: "มื้อเย็นแบบนั่ง (~1.5 ชม.) เดินชมไฟกลางคืนและช้อปปิ้ง · 20:00 นั่ง MRT สายเขียว 2 สถานี (~4 นาที) หรือแท็กซี่กลับโรงแรมเช็กอิน ~20:15",
+          mode: { label: "แท็กซี่ (~10–15 น.)", cls: "t-taxi" },
+          desc: "มื้อเย็นแบบนั่ง (~1.5 ชม.) เดินชมไฟกลางคืนและช้อปปิ้งโซน MRT Ximen ทางออก 6 · 20:30 นั่ง MRT สายเขียว Ximen → Zhongshan (2 สถานี ~4 น. · ออกทางออก 3) กลับโรงแรมเช็กอิน ~20:45",
           places: [
             { name: "ซีเหมินติง · Ximending", zh: "西門町", driver: true }
           ]
@@ -1728,25 +1972,16 @@
       conditions: [
         { icon: "temp", text: "15–20°C" },
         { icon: "wind", text: "พกเสื้อกันลมสำหรับริมน้ำตั้นสุ่ย" },
-        { icon: "cash", text: "พกเงินสดสำหรับ L'Atelier Lotus" },
         { icon: "clock", text: "ไม่กลับโรงแรมจน ~20:00 (เลี่ยงแบกของหนัก)" }
       ],
       items: [
-        {
-          time: "07:50–08:55",
-          titlePrefix: "L'Atelier Lotus (ย่านหย่งคัง · Yongkang Street)",
-          mode: { label: "MRT สายแดง (ออก 07:35)", cls: "t-mrt-red" },
-          desc: "ต่อคิวซื้อชิมแครกเกอร์นูกัตต้นหอม 1–2 กล่อง (เปิดขาย 09:00 ขายจนหมด) ใกล้ MRT Dongmen เดิน 3–5 นาที",
-          warn: "รับเฉพาะเงินสดเท่านั้น (NT$220/กล่อง) และจำกัดจำนวนซื้อต่อคน",
-          places: [{ name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false }]
-        },
         {
           time: "09:15–10:25",
           titlePrefix: "อนุสรณ์สถานเจียงไคเช็ก · Chiang Kai-shek Memorial Hall",
           img: "assets/spot-cks.webp",
           imgAlt: "อนุสรณ์สถานเจียงไคเช็ก ไทเป",
-          mode: { label: "MRT สายแดง 1 สถานี", cls: "t-mrt-red" },
-          desc: "ชมพิธีเปลี่ยนเวรทหารกลางแจ้งรอบ 10:00 (งดเมื่อฝนตก)",
+          mode: { label: "MRT สายแดง (~6 น.)", cls: "t-mrt-red" },
+          desc: "ช่วงเช้าไม่รีบ · นั่ง MRT สายแดงตรง Zhongshan → CKS Memorial Hall (ออก ~08:55, 3 สถานี · ทางออก 5) ชมพิธีเปลี่ยนเวรทหารกลางแจ้งรอบ 10:00 (งดเมื่อฝนตก)",
           places: [{ name: "Chiang Kai-shek Memorial Hall", zh: "中正紀念堂", driver: false }]
         },
         {
@@ -1786,6 +2021,7 @@
           mode: { label: "MRT สายแดง (ออก 15:00)", cls: "t-mrt-red" },
           desc: "MRT ปลายทาง Tamsui (~40–45 น.) เดินทางราบชมริมน้ำ ~1.5 กม. ผ่านถนนเก่าและด้านนอกโบสถ์ 淡水禮拜堂 ชมพระอาทิตย์ตก (~17:05) + มื้อเย็น 17:30–19:00 · [ทางเลือกฝนตก] เดินย่านฉือเฟิงแทน · 19:15 นั่ง MRT สายแดงกลับโรงแรม (~20:00)",
           warn: "เลือกขบวน MRT สายแดงที่มีป้ายปลายทาง Tamsui · 淡水 (ไม่ใช่ Beitou)",
+          guideId: "d4-tamsui",
           places: [
             { name: "ริมน้ำตั้นสุ่ย · Golden Riverside", zh: "淡水金色水岸", driver: false },
             { name: "ถนนเก่าตั้นสุ่ย · Tamsui Old Street", zh: "淡水老街", driver: false },
@@ -1874,6 +2110,7 @@
           titlePrefix: "สถานีกระเช้าเมาคง สวนสัตว์ไทเป · Maokong Gondola Taipei Zoo",
           mode: { label: "แท็กซี่ / Uber (~25 น.)", cls: "t-taxi" },
           desc: "นั่งรถตรงจากหย่งคังไปสถานีกระเช้า (~NT$300–400) · ฝากถุงนูกัตไว้ตู้ล็อกเกอร์หน้าสถานีได้ (~NT$20/ชม.)",
+          guideId: "d6-maokong",
           places: [{ name: "Maokong Gondola Taipei Zoo Station", zh: "貓空纜車動物園站", driver: true }]
         },
         {
@@ -1901,6 +2138,7 @@
           imgAlt: "มุมสูงตึกไทเป 101 และเมืองไทเป",
           mode: { label: "เดินในอาคาร", cls: "t-walk" },
           desc: "ขึ้นชมวิวตึกไทเป 101 ช่วงกลางวันต่อพระอาทิตย์ตกและไฟเมือง (ทางเข้าและจุดขายตั๋วชั่วคราวอยู่ที่ชั้น 1 อาคารสำนักงาน)",
+          guideId: "d6-101",
           places: [{ name: "Taipei 101", zh: "台北101", driver: false }]
         },
         {
@@ -1968,6 +2206,7 @@
           titlePrefix: "รับกระเป๋าโรงแรม → สถานี A1 → สนามบินเถาหยวน T2",
           mode: { label: "Uber XL → A1 + Airport MRT", cls: "t-bus" },
           desc: "15:45 รับกระเป๋าและแพ็กของเพิ่มที่ Dahshin · 16:00 เรียก Uber XL ไปสถานี A1 (~10–15 น.) → ต่อ Airport MRT Express สีม่วง (~38–39 น., NT$160/คน) ถึง T2 ราว 17:15 (ก่อนบิน 3.5 ชม.)",
+          guideId: "d7-airport",
           places: [
             { name: "Airport MRT Taipei Main (A1)", zh: "機場捷運台北車站 A1", driver: true },
             { name: "Taoyuan Airport T2", zh: "桃園機場第二航廈", driver: false }
@@ -2031,7 +2270,7 @@
       id: "lotus", highlight: true, cat: "แจกเพื่อน",
       title: "แครกเกอร์นูกัตต้นหอม",
       brand: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號",
-      day: "D4 เช้า (ชิม) · D6 เช้า (ซื้อฝาก)", price: "NT$220 / กล่อง",
+      day: "D3 เย็น (ชิม) · D6 เช้า (ซื้อฝาก)", price: "NT$220 / กล่อง",
       bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
       img: "assets/shop-lotus.webp",
       note: "เปิดขาย 09:00 ขายจนหมด รับเฉพาะเงินสดเท่านั้น (จำกัดจำนวนต่อคน)"
@@ -2058,10 +2297,10 @@
       id: "nougat", highlight: true, cat: "แจกเพื่อน",
       title: "นูกัตรสกาแฟ",
       brand: "Jiavin Bakery", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號",
-      day: "D3 ซีเหมิน · D4 / D6 หย่งคัง", price: "NT$200–580",
+      day: "D3 เย็น / D6 หย่งคัง · D3 ซีเหมิน", price: "NT$200–580",
       bag: "carry", bagLabel: "ถือขึ้นเครื่องได้",
       img: "assets/shop-nougat.webp",
-      note: "มีสาขาที่ถนนหย่งคัง (MRT Dongmen ทางออก 5 เดิน 1 นาที · 09:00–19:00) และซีเหมินติง (12:00–19:30)"
+      note: "มีสาขาที่ถนนหย่งคัง (MRT Dongmen ทางออก 5 เดิน 1 นาที · อ.–อา. 09:00–19:00) และซีเหมินติง (12:00–19:30)"
     },
     {
       id: "eggroll", highlight: true, cat: "แจกเพื่อน",
@@ -2132,7 +2371,7 @@
       id: "gaji", highlight: false, cat: "แจกเพื่อน",
       title: "ถุงตาข่าย Gaji Bag, ผ้าลาย In Blooom & กล่องดนตรีไม้",
       brand: "LAIHAO / In Blooom / Wooderful Life", zh: "來好 永康街",
-      day: "D3 ตี๋ฮว่า · D4 หย่งคัง/หัวซาน", price: "NT$50–2,200",
+      day: "D3 ตี๋ฮว่า/หย่งคัง · D4 หัวซาน", price: "NT$50–2,200",
       bag: "carry", bagLabel: "โหลด / ถือขึ้นเครื่อง",
       img: "assets/shop-gaji.webp",
       note: "ของฝากดีไซน์น้ำหนักเบา พับแบนในกระเป๋าได้ (กล่องดนตรีไม้ให้ห่อกันกระแทก)"
@@ -2168,7 +2407,7 @@
     { id: "c-jacket", text: "เสื้อคลุมกันหนาวและเสื้อกันลม (สุริยันจันทราเช้า 12–15°C · เย่หลิ่วและตั้นสุ่ยลมแรง)" },
     { id: "c-shoes", text: "รองเท้าเดินสบายพื้นกันลื่น + ร่มพับ / เสื้อกันฝน (ไทเป-จิ่วเฟิ่นฝนปรอยบ่อย)" },
     { id: "c-towel", text: "ผ้าขนหนูผืนเล็ก (สำหรับเช็ดเท้าหลังแช่เท้าอุ่นที่ Fuxing Park เป่ยโถว เช้า D7)" },
-    { id: "c-cash", text: "เงินสด TWD (ร้าน L'Atelier Lotus D4/D6 และร้านค้าริมทางรับเฉพาะเงินสด)" },
+    { id: "c-cash", text: "เงินสด TWD (ร้าน L'Atelier Lotus D3/D6 และร้านค้าริมทางรับเฉพาะเงินสด)" },
     { id: "c-easycard", text: "บัตร EasyCard (ซื้อและเติมเงินที่สนามบิน ใช้ขึ้น MRT บัส แท็กซี่ส่วนใหญ่ และร้านสะดวกซื้อ)" },
     { id: "c-bagsize", text: "เช็กอินออนไลน์ EVA Air ล่วงหน้าเช้า D7 (เพื่อใช้ช่อง Bag Drop ที่สนามบิน T2 ได้เร็วขึ้น)" },
     { id: "c-esim", text: "eSIM / โรมมิ่ง และแอป Google Maps + Uber พร้อมใช้งาน" },
@@ -2301,6 +2540,11 @@
         const titleHtml = esc(item.titlePrefix);
         let actionsHtml = "";
 
+        const hasGuide = Boolean(item.guideId && GUIDES[item.guideId]);
+        const guideBtnHtml = hasGuide
+          ? `<button type="button" class="guide-btn" data-guide="${esc(item.guideId)}">${ICONS.guide}<span>วิธีเดิน / จุดสังเกต</span></button>`
+          : "";
+
         if (places.length === 1) {
           const p = places[0];
           const addrHtml = p.addr ? `<div class="addr-note" lang="zh-Hant">${esc(p.addr)}</div>` : "";
@@ -2310,6 +2554,7 @@
             <div class="place-bar">
               ${chipHtml}
               <a class="map-icon-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}" title="เปิด Google Maps">${ICONS.map}</a>
+              ${guideBtnHtml}
             </div>
           `;
         } else if (places.length > 1) {
@@ -2325,7 +2570,10 @@
                 `;
               }).join("")}
             </div>
+            ${hasGuide ? `<div class="guide-row">${guideBtnHtml}</div>` : ""}
           `;
+        } else if (hasGuide) {
+          actionsHtml = `<div class="guide-row">${guideBtnHtml}</div>`;
         }
 
         const thumbHtml = item.img ? `
@@ -2713,8 +2961,46 @@
 
   const driverDialog = document.getElementById("driver-dialog");
   const photoDialog = document.getElementById("photo-dialog");
+  const guideDialog = document.getElementById("guide-dialog");
+
+  function renderGuideParts(parts) {
+    return parts.map(part => {
+      if (part.zh) return `<span class="g-zh" lang="zh-Hant">${esc(part.zh)}</span>`;
+      if (part.k) return `<strong class="g-key">${esc(part.k)}</strong>`;
+      return esc(part.t || "");
+    }).join("");
+  }
+
+  function renderGuideBody(guide) {
+    const stepsHtml = (guide.steps || []).map((parts, idx) => `
+      <li><span class="g-num">${idx + 1}</span><span>${renderGuideParts(parts)}</span></li>
+    `).join("");
+    const sectionsHtml = (guide.sections || []).map(sec => `
+      <div class="guide-section">
+        <h3 class="guide-sec-title">${esc(sec.title)}</h3>
+        <ul class="guide-list">
+          ${(sec.bullets || []).map(parts => `<li>${renderGuideParts(parts)}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+    const warnHtml = guide.warn
+      ? `<div class="warn-banner">${ICONS.warn}<span>${esc(guide.warn)}</span></div>`
+      : "";
+    return `<ol class="guide-steps">${stepsHtml}</ol>${sectionsHtml}${warnHtml}`;
+  }
 
   document.getElementById("main-content").addEventListener("click", async e => {
+    const guideBtn = e.target.closest(".guide-btn");
+    if (guideBtn) {
+      const guide = GUIDES[guideBtn.dataset.guide];
+      if (!guide) return;
+      document.getElementById("guide-dlg-title").textContent = guide.title;
+      const body = document.getElementById("guide-dlg-body");
+      body.innerHTML = renderGuideBody(guide);
+      body.scrollTop = 0;
+      guideDialog.showModal();
+      return;
+    }
     const driverBtn = e.target.closest(".driver-btn");
     if (driverBtn) {
       const zh = driverBtn.dataset.zh;
@@ -2804,7 +3090,7 @@
       const r = dlg.getBoundingClientRect();
       return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     };
-    [driverDialog, photoDialog].forEach(dlg => {
+    [driverDialog, photoDialog, guideDialog].forEach(dlg => {
       let pressedOutside = false;
       dlg.addEventListener("pointerdown", e => { pressedOutside = outside(e, dlg); });
       dlg.addEventListener("pointerup", e => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
