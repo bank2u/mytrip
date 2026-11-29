@@ -505,6 +505,13 @@
     color: var(--day-accent, var(--navy));
     flex-shrink: 0;
   }
+  .cond-item.meet {
+    background: var(--navy-tint);
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 2px 8px;
+  }
 
   /* Effort level: traffic-light dot + word, first item of the condition ribbon */
   .effort { gap: 8px; }
@@ -1805,6 +1812,7 @@
       id: "D2", effort: 3, zone: "lake", date: "2026-12-07", shortDate: "7 ธ.ค.",
       title: "จ. 7 ธ.ค. · เที่ยววนรอบทะเลสาบสุริยันจันทรา",
       conditions: [
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:45" },
         { icon: "temp", text: "12–15°C · ลมริมน้ำเย็น พกเสื้อกันลม" },
         { icon: "bag", text: "ซื้อชาดำ Ruby #18 ช่วงเย็น" }
       ],
@@ -1877,6 +1885,7 @@
       id: "D3", effort: 3, zone: "old", date: "2026-12-08", shortDate: "8 ธ.ค.",
       title: "อ. 8 ธ.ค. · บัสเข้าไทเป + ตี๋ฮว่า + หย่งคัง + ซีเหมินติง",
       conditions: [
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้พร้อมกระเป๋า 09:00" },
         { icon: "clock", text: "ถึงไทเปบ่ายไม่มีพักห้องระหว่างวัน" },
         { icon: "bag", text: "เตรียมเสบียงขึ้นบัส 1833 · เรียก Uber XL ขนกระเป๋า" },
         { icon: "cash", text: "พกเงินสดสำหรับ L'Atelier Lotus ย่านหย่งคัง" }
@@ -1946,10 +1955,11 @@
           time: "17:40–18:00",
           titlePrefix: "ย่านหย่งคัง · Yongkang Street (L'Atelier Lotus · 甜滿)",
           mode: { label: "แท็กซี่ (~15–25 น.)", cls: "t-taxi" },
-          desc: "แวะซื้อชิมแครกเกอร์นูกัตต้นหอม 1–2 กล่อง (ใกล้ MRT Dongmen ทางออก 5 · ตัวสำรอง Jiavin Bakery ปิด 19:00 อยู่ปากซอย)",
+          desc: "แวะซื้อชิมแครกเกอร์นูกัตต้นหอม 1–2 กล่อง (ใกล้ MRT Dongmen ทางออก 5 · ตัวสำรอง Sweedom เปิดถึง 21:00 และ Jiavin Bakery ปิด 19:00)",
           warn: "รับเฉพาะเงินสดเท่านั้น (NT$220/กล่อง) และขายจนหมดแล้วปิด",
           places: [
             { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: true },
+            { name: "Sweedom (สำรอง)", zh: "甜境", addr: "台北市大安區永康街13巷2號", driver: false },
             { name: "Jiavin Bakery (สำรอง)", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號", driver: false }
           ]
         },
@@ -1970,6 +1980,7 @@
       id: "D4", effort: 4, zone: "old", date: "2026-12-09", shortDate: "9 ธ.ค.",
       title: "พ. 9 ธ.ค. · ย่านเก่าไทเป + พระอาทิตย์ตกตั้นสุ่ย",
       conditions: [
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:50" },
         { icon: "temp", text: "15–20°C" },
         { icon: "wind", text: "พกเสื้อกันลมสำหรับริมน้ำตั้นสุ่ย" },
         { icon: "clock", text: "ไม่กลับโรงแรมจน ~20:00 (เลี่ยงแบกของหนัก)" }
@@ -2034,6 +2045,7 @@
       id: "D5", effort: 5, zone: "coast", date: "2026-12-10", shortDate: "10 ธ.ค.",
       title: "พฤ. 10 ธ.ค. · รถเหมา เย่หลิ่ว → สือเฟิ่น → จิ่วเฟิ่น",
       conditions: [
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 07:50 (รถรับ 08:00 ตรง)" },
         { icon: "clock", text: "รถเหมา 10 ชม. (08:00–18:00)" },
         { icon: "wind", text: "ชายฝั่งเย่หลิ่วลมแรง · พกร่ม/เสื้อกันลม" },
         { icon: "shoe", text: "ใส่รองเท้าพื้นกันลื่น" }
@@ -2093,6 +2105,7 @@
       id: "D6", effort: 3, zone: "city", date: "2026-12-11", shortDate: "11 ธ.ค.",
       title: "ศ. 11 ธ.ค. · หย่งคัง → เมาคง → ย่านซิ่นอี้ → ไทเป 101",
       conditions: [
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:05 (ไม่แวะหย่งคังนัด 09:00)" },
         { icon: "cash", text: "พกเงินสดสำหรับ L'Atelier Lotus (รอบซื้อฝาก)" },
         { icon: "bag", text: "ฝากถุงนูกัตไว้ตู้ล็อกเกอร์หน้ากระเช้าเมาคง / 101 ได้ (~NT$20/ชม.)" }
       ],
@@ -2103,7 +2116,10 @@
           optional: true,
           mode: { label: "MRT สายแดง (~7 น.)", cls: "t-mrt-red" },
           desc: "ออกพร้อมกันทั้งบ้าน แวะซื้อนูกัตกลับฝาก (6–8 กล่อง ~2.3–3.2 กก.) · ที่เหลือทานอาหารเช้าหรือนั่งคาเฟ่แถวหย่งคังรอได้",
-          places: [{ name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false }]
+          places: [
+            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false },
+            { name: "Sweedom (สำรอง)", zh: "甜境", addr: "台北市大安區永康街13巷2號", driver: false }
+          ]
         },
         {
           time: "09:20–09:45",
@@ -2155,6 +2171,7 @@
       id: "D7", effort: 3, zone: "city", date: "2026-12-12", shortDate: "12 ธ.ค.",
       title: "ส. 12 ธ.ค. · เป่ยโถว + ช้อปจงซาน + กลับกรุงเทพฯ",
       conditions: [
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ฝากกระเป๋า 08:35 · รับกระเป๋า 15:45" },
         { icon: "towel", text: "พกผ้าขนหนูผืนเล็กแช่เท้าเป่ยโถว" },
         { icon: "bag", text: "ฝากกระเป๋าที่โรงแรม Dahshin · กลับมารับ 15:45 ไปสนามบิน" },
         { icon: "clock", text: "ถึงสนามบิน T2 ~17:15 (ก่อนบิน 3.5 ชม. · บิน 20:45)" }
@@ -2274,6 +2291,14 @@
       bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
       img: "assets/shop-lotus.webp",
       note: "เปิดขาย 09:00 ขายจนหมด รับเฉพาะเงินสดเท่านั้น (จำกัดจำนวนต่อคน)"
+    },
+    {
+      id: "sweedom", highlight: true, cat: "แจกเพื่อน",
+      title: "แครกเกอร์นูกัตต้นหอม / งาดำ / กาแฟ (สำรอง)",
+      brand: "Sweedom", zh: "甜境", addr: "台北市大安區永康街13巷2號",
+      day: "D3 เย็น / D6 หย่งคัง", price: "NT$210–280",
+      bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
+      note: "ร้านสำรองบนถนนหย่งคัง เปิดทุกวัน ~09:00–21:00 (ต้นหอม ~240 / งาดำ ~210–220 / กาแฟ ~280) มีชิมฟรีในร้าน"
     },
     {
       id: "tea", highlight: true, cat: "ฝากผู้ใหญ่",
@@ -2532,7 +2557,7 @@
       const isToday = todayDayObj && todayDayObj.id === day.id;
       const effortHtml = day.effort ? `<span class="cond-item effort" data-lv="${day.effort}" role="img" aria-label="ระดับความเหนื่อย ${day.effort} จาก 5: ${EFFORT_WORD[day.effort]}"><span class="effort-dot" aria-hidden="true"></span><span aria-hidden="true">เหนื่อย <span class="effort-word">${EFFORT_WORD[day.effort]}</span></span></span>` : "";
       const condHtml = effortHtml + day.conditions.map(c => `
-        <span class="cond-item">${ICONS[c.icon] || ICONS.clock}<span>${esc(c.text)}</span></span>
+        <span class="cond-item${c.meet ? " meet" : ""}">${ICONS[c.icon] || ICONS.clock}<span>${esc(c.text)}</span></span>
       `).join("");
 
       const rowsHtml = day.items.map(item => {
