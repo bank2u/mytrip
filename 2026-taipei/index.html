@@ -1665,12 +1665,21 @@
       ]
     },
     "d4-tamsui": {
-      title: "ทางออก MRT & เส้นทาง หัวซาน → ตั้นสุ่ย",
+      title: "จงซาน → ท่าเรือตั้นสุ่ย → Fisherman's Wharf",
       steps: [
-        [{ t: "จาก Huashan 1914 เดินไป MRT สายน้ำเงิน " }, { k: "Zhongxiao Xinsheng ทางออก 1" }, { t: " (~3–5 น., ทางออก 2 มีบันไดเลื่อน) หรือ " }, { k: "Shandao Temple ทางออก 6" }, { t: " (~5–10 น.)" }],
-        [{ t: "นั่งไป " }, { k: "Taipei Main" }, { t: " เปลี่ยนเป็น " }, { k: "MRT สายสีแดง" }, { t: " ขบวนปลายทาง " }, { zh: "淡水 (Tamsui)" }, { t: " (~40–45 น.)" }],
-        [{ t: "ถึงสถานี Tamsui ออก " }, { k: "ทางออก 1" }, { t: " เดินตรงลงทางเดินริมน้ำ " }, { zh: "金色水岸" }, { t: " และถนนเก่าได้เลย" }],
-        [{ t: "ขากลับนั่ง MRT สายสีแดงตรงลง " }, { k: "Zhongshan ออกทางออก 3" }, { t: " เดิน ~4–5 น. ถึงโรงแรม Dahshin" }]
+        [{ t: "จากโรงแรมเดินไป " }, { k: "MRT Zhongshan ทางออก 3" }, { t: " ขึ้น " }, { k: "สายสีแดงตรง" }, { t: " ขบวนปลายทาง " }, { zh: "淡水 (Tamsui)" }, { t: " (~30–35 น.)" }],
+        [{ t: "ถึงสถานี Tamsui ออก " }, { k: "ทางออก 1" }, { t: " เดินเรียบริมน้ำไป " }, { k: "ท่าเรือตั้นสุ่ย (" }, { zh: "淡水渡船頭" }, { k: ")" }, { t: " (~10–15 น.)" }],
+        [{ t: "ลงเรือข้ามฟาก (" }, { zh: "台北航運" }, { t: " ท่า E/F หรือเจ้าที่เปิดรอบ) ไป " }, { k: "Fisherman's Wharf (" }, { zh: "漁人碼頭" }, { k: ")" }, { t: " ใช้เวลา 15–20 น. (NT$60 / 65+ NT$30)" }],
+        [{ t: "ดูพระอาทิตย์ตกที่ " }, { zh: "情人橋 (Lover's Bridge)" }, { t: " แล้วนั่ง " }, { k: "แท็กซี่ (~8–12 น.)" }, { t: " หรือ " }, { k: "บัส Red 26 (" }, { zh: "紅26" }, { k: ")" }, { t: " กลับเข้าถนนเก่าตั้นสุ่ยทานมื้อเย็น" }],
+        [{ t: "ขากลับขึ้น " }, { k: "MRT สายสีแดงตรง" }, { t: " Tamsui → Zhongshan (~30–35 น. · ทางออก 3)" }]
+      ],
+      sections: [
+        {
+          title: "กรณีเรือไม่วิ่ง หรือรอบเรือหมด (หน้าหนาวเรือขากลับหมดเร็ว ~16:00)",
+          bullets: [
+            [{ t: "จาก MRT Tamsui ทางออก 1 ข้ามถนนไปป้ายหน้าร้านน้ำมันขึ้น " }, { k: "บัสสาย Red 26 (" }, { zh: "紅26" }, { k: ")" }, { t: " (15–25 น., NT$15) หรือแท็กซี่ (~8–12 น., ~NT$130–180)" }]
+          ]
+        }
       ],
       warn: "ดูป้ายปลายทางขบวนสายแดงให้เป็น 淡水 (Tamsui) เท่านั้น (ไม่ขึ้นขบวนปลายทาง 北投 / Beitou)"
     },
@@ -1692,7 +1701,7 @@
     "d6-101": {
       title: "ทางเข้าหอชมวิว Taipei 101 (จุดเปลี่ยนใหม่ปี 2026)",
       steps: [
-        [{ t: "เดินไปที่ " }, { k: "ชั้น 1 อาคารสำนักงาน (Office Tower 1F)" }, { t: " — ตั้งแต่ 1 ก.ค. 2026 ย้ายทางเข้าและจุดขาย/ตรวจตั๋วชั่วคราว (รวม QR จาก OTA) มาไว้จุดนี้" }],
+        [{ t: "เผื่อเวลาเดินมาถึง " }, { k: "ชั้น 1 อาคารสำนักงาน (Office Tower 1F)" }, { t: " ตั้งแต่ " }, { k: "15:45–16:00" }, { t: " ก่อนรอบขึ้น 16:15 (ตั้งแต่ 1 ก.ค. 2026 ย้ายทางเข้าและจุดขาย/ตรวจตั๋วชั่วคราวรวม QR จาก OTA มาไว้จุดนี้)" }],
         [{ t: "หากมีถุงช้อปปิ้ง ฝากได้ที่ " }, { k: "ตู้ล็อกเกอร์ชั้น B1 / ชั้น 1 / MRT Taipei 101 ทางออก 4" }, { t: " (~NT$10–20/ชม.)" }]
       ],
       warn: "ไม่ต้องขึ้นไปชั้น 5 ห้าง — ไปที่ ชั้น 1 อาคารสำนักงาน (Office Tower 1F) โดยตรง"
@@ -1825,16 +1834,16 @@
           places: [{ name: "Shuishe", zh: "水社", driver: false }]
         },
         {
-          time: "09:00–10:20",
+          time: "09:00–10:26",
           titlePrefix: "วัดเหวินหวู่ · Wenwu Temple",
           img: "assets/spot-wenwu.webp?v=2",
           imgAlt: "วัดเหวินหวู่ริมทะเลสาบสุริยันจันทรา",
           mode: { label: "บัส 6669 (~10 น.)", cls: "t-bus" },
-          desc: "ขึ้นบัส 6669 รอบ 09:00 (~10 น.) จอดหน้าวัดไม่ต้องขึ้นบันได 366 ขั้น · นั่งรถกลับรอบ ~10:05",
+          desc: "ขึ้นบัส 6669 รอบ 09:00 (~09:07 ถึงหน้าวัดไม่ต้องขึ้นบันได 366 ขั้น) · ขากลับผ่านวัด ~10:17 ถึงสุ่ยเซ่อ ~10:26",
           places: [{ name: "Wenwu Temple", zh: "日月潭文武廟", driver: true }]
         },
         {
-          time: "10:30–11:25",
+          time: "10:45–11:40",
           titlePrefix: "ล่องเรือ → วัดเสวียนกวง · Xuanguang Temple",
           img: "assets/spot-xuanguang.webp?v=2",
           imgAlt: "ท่าเรือวัดเสวียนกวง (Xuanguang Pier) ทะเลสาบสุริยันจันทรา",
@@ -1847,7 +1856,7 @@
           ]
         },
         {
-          time: "11:30–13:50",
+          time: "11:45–14:00",
           titlePrefix: "หมู่บ้านอิต๋าเช่า · Ita Thao",
           img: "assets/spot-itathao.webp?v=2",
           imgAlt: "ถนนคนเดินและร้านอาหารในหมู่บ้านอิต๋าเช่า",
@@ -1856,7 +1865,7 @@
           places: [{ name: "Ita Thao", zh: "伊達邵", driver: false }]
         },
         {
-          time: "14:00–14:30",
+          time: "14:10–14:35",
           titlePrefix: "ล่องเรือกลับท่าเรือสุ่ยเซ่อ · Shuishe Pier",
           mode: { label: "เรือ 12–15 น.", cls: "t-bus" },
           desc: "นั่งเรือจบลูปทวนเข็มนาฬิกากลับหมู่บ้านสุ่ยเซ่อ"
@@ -1867,7 +1876,7 @@
           img: "assets/spot-shuishe.webp?v=2",
           imgAlt: "ทางไม้เลียบเขื่อนสุ่ยเซ่อ (Shuishe Dam) ทะเลสาบสุริยันจันทรา",
           mode: { label: "จักรยาน / คาเฟ่", cls: "t-walk" },
-          desc: "ปั่นจักรยานทางราบ ~3.4 กม. ชมศูนย์บริการนักท่องเที่ยวเซี่ยงซาน จิบกาแฟ และแสงเย็นที่เขื่อน Shuishe Dam · [ทางเลือก] นั่งคาเฟ่ริมน้ำสุ่ยเซ่อแทน",
+          desc: "ปั่นจักรยานทางราบ ~3.4 กม. ชมศูนย์บริการนักท่องเที่ยวเซี่ยงซาน จิบกาแฟ และแสงเย็นที่เขื่อน Shuishe Dam · [ตัวเลือกเสริม] นั่งคาเฟ่ริมน้ำสุ่ยเซ่อแทน",
           places: [
             { name: "ศูนย์บริการนักท่องเที่ยวเซี่ยงซาน · Xiangshan Visitor Center", zh: "向山遊客中心", driver: false },
             { name: "เขื่อนสุ่ยเซ่อ · Shuishe Dam", zh: "水社壩", driver: false }
@@ -1883,12 +1892,11 @@
     },
     {
       id: "D3", effort: 3, zone: "old", date: "2026-12-08", shortDate: "8 ธ.ค.",
-      title: "อ. 8 ธ.ค. · บัสเข้าไทเป + ตี๋ฮว่า + หย่งคัง + ซีเหมินติง",
+      title: "อ. 8 ธ.ค. · บัสเข้าไทเป + ถนนตี๋ฮว่า + ซีเหมินติง",
       conditions: [
         { icon: "clock", meet: true, text: "นัดเจอล็อบบี้พร้อมกระเป๋า 09:00" },
         { icon: "clock", text: "ถึงไทเปบ่ายไม่มีพักห้องระหว่างวัน" },
-        { icon: "bag", text: "เตรียมเสบียงขึ้นบัส 1833 · เรียก Uber XL ขนกระเป๋า" },
-        { icon: "cash", text: "พกเงินสดสำหรับ L'Atelier Lotus ย่านหย่งคัง" }
+        { icon: "bag", text: "เตรียมเสบียงขึ้นบัส 1833 · เรียก Uber XL ขนกระเป๋า" }
       ],
       items: [
         {
@@ -1914,15 +1922,15 @@
           places: [{ name: "Taipei Bus Station", zh: "台北轉運站", driver: false }]
         },
         {
-          time: "13:45–15:15",
+          time: "13:45–15:00",
           titlePrefix: "มื้อเที่ยงห้าง Q Square",
           mode: { label: "เดินเชื่อมสถานี", cls: "t-walk" },
-          desc: "ทานมื้อเที่ยง (~1.5 ชม.) ในห้างที่เชื่อมตรงกับสถานีขนส่ง แนะนำชั้น B2 (21Plus) หรือฟู้ดคอร์ตใหญ่ชั้น B3",
+          desc: "ทานมื้อเที่ยงในห้างที่เชื่อมตรงกับสถานีขนส่ง แนะนำชั้น B2 (21Plus) หรือฟู้ดคอร์ตใหญ่ชั้น B3",
           guideId: "d3-qsquare",
           places: [{ name: "Q Square", zh: "京站時尚廣場", driver: false }]
         },
         {
-          time: "15:15–15:45",
+          time: "15:00–15:30",
           titlePrefix: "ฝากกระเป๋าที่ Dahshin Hotel",
           img: "assets/spot-dahshin.webp",
           imgAlt: "ทางเข้า Dahshin Hotel 大欣飯店 ย่านจงซาน ไทเป",
@@ -1931,11 +1939,11 @@
           places: [{ name: "Dahshin Hotel", zh: "大欣大飯店", addr: "台北市中山區中山北路二段27巷2-2號", driver: true }]
         },
         {
-          time: "16:00–16:55",
+          time: "15:45–17:00",
           titlePrefix: "ถนนตี๋ฮว่า · Dihua Street",
           img: "assets/spot-dihua.webp?v=2",
           imgAlt: "อาคารอิฐแดงโบราณบนถนนตี๋ฮว่า ไทเป",
-          mode: { label: "แท็กซี่", cls: "t-taxi" },
+          mode: { label: "แท็กซี่ (~8–10 น.)", cls: "t-taxi" },
           desc: "เดินชมตึกเก่า เลือกซื้อขนมมงคลโบราณ ชา และผลไม้อบแห้ง (มีมุมนั่งจิบชาพักขา)",
           places: [
             { name: "ถนนตี๋ฮว่า · Dihua Street", zh: "迪化街", driver: true },
@@ -1945,45 +1953,35 @@
         {
           time: "17:00–17:15",
           titlePrefix: "ท่าเรือต้าเต้าเฉิง · Dadaocheng Wharf",
+          optional: true,
           img: "assets/spot-dadaocheng.webp?v=2",
           imgAlt: "ท่าเรือต้าเต้าเฉิงริมแม่น้ำยามเย็น",
           mode: { label: "เดิน 5–10 นาที", cls: "t-walk" },
-          desc: "เดินต่อจากถนนตี๋ฮว่ามาชมพระอาทิตย์ตกริมแม่น้ำตั้นสุ่ย",
+          desc: "เดินต่อจากถนนตี๋ฮว่ามาชมพระอาทิตย์ตกริมแม่น้ำตั้นสุ่ย (~17:05)",
           places: [{ name: "Dadaocheng Wharf", zh: "大稻埕碼頭", driver: false }]
         },
         {
-          time: "17:40–18:00",
-          titlePrefix: "ย่านหย่งคัง · Yongkang Street (L'Atelier Lotus · 甜滿)",
-          mode: { label: "แท็กซี่ (~15–25 น.)", cls: "t-taxi" },
-          desc: "แวะซื้อชิมแครกเกอร์นูกัตต้นหอม 1–2 กล่อง (ใกล้ MRT Dongmen ทางออก 5 · ตัวสำรอง Sweedom เปิดถึง 21:00 และ Jiavin Bakery ปิด 19:00)",
-          warn: "รับเฉพาะเงินสดเท่านั้น (NT$220/กล่อง) และขายจนหมดแล้วปิด",
-          places: [
-            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: true },
-            { name: "Sweedom (สำรอง)", zh: "甜境", addr: "台北市大安區永康街13巷2號", driver: false },
-            { name: "Jiavin Bakery (สำรอง)", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號", driver: false }
-          ]
-        },
-        {
-          time: "18:15–20:30",
+          time: "17:20–19:45",
           titlePrefix: "ซีเหมินติง · Ximending",
           img: "assets/spot-ximending.webp?v=2",
           imgAlt: "ย่านช้อปปิ้งซีเหมินติง ไทเป",
-          mode: { label: "แท็กซี่ (~10–15 น.)", cls: "t-taxi" },
-          desc: "มื้อเย็นแบบนั่ง (~1.5 ชม.) เดินชมไฟกลางคืนและช้อปปิ้งโซน MRT Ximen ทางออก 6 · 20:30 นั่ง MRT สายเขียว Ximen → Zhongshan (2 สถานี ~4 น. · ออกทางออก 3) กลับโรงแรมเช็กอิน ~20:45",
+          mode: { label: "แท็กซี่ (~8–10 น.)", cls: "t-taxi" },
+          desc: "มื้อเย็นแบบนั่ง (~1.5 ชม.) เดินชมไฟกลางคืนโซน MRT Ximen ทางออก 6 และแวะซื้อชิมนูกัต Jiavin Bakery (เปิด 12:00–19:30) · 19:45 นั่ง MRT สายเขียว Ximen → Zhongshan (2 สถานี ~4 น. · ทางออก 3) กลับโรงแรมเช็กอิน ~20:00",
           places: [
-            { name: "ซีเหมินติง · Ximending", zh: "西門町", driver: true }
+            { name: "ซีเหมินติง · Ximending", zh: "西門町", driver: true },
+            { name: "นูกัตรสกาแฟ · Jiavin Bakery", zh: "佳賓餅家 西門店", addr: "台北市萬華區西寧南路76之3號", driver: false }
           ]
         }
       ]
     },
     {
-      id: "D4", effort: 4, zone: "old", date: "2026-12-09", shortDate: "9 ธ.ค.",
-      title: "พ. 9 ธ.ค. · ย่านเก่าไทเป + พระอาทิตย์ตกตั้นสุ่ย",
+      id: "D4", effort: 3, zone: "old", date: "2026-12-09", shortDate: "9 ธ.ค.",
+      title: "พ. 9 ธ.ค. · ย่านเก่าไทเป + ตั้นสุ่ย & Fisherman's Wharf",
       conditions: [
         { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:50" },
         { icon: "temp", text: "15–20°C" },
         { icon: "wind", text: "พกเสื้อกันลมสำหรับริมน้ำตั้นสุ่ย" },
-        { icon: "clock", text: "ไม่กลับโรงแรมจน ~20:00 (เลี่ยงแบกของหนัก)" }
+        { icon: "clock", text: "กลับโรงแรม ~19:45 พักผ่อนเร็ว" }
       ],
       items: [
         {
@@ -1992,49 +1990,54 @@
           img: "assets/spot-cks.webp",
           imgAlt: "อนุสรณ์สถานเจียงไคเช็ก ไทเป",
           mode: { label: "MRT สายแดง (~6 น.)", cls: "t-mrt-red" },
-          desc: "ช่วงเช้าไม่รีบ · นั่ง MRT สายแดงตรง Zhongshan → CKS Memorial Hall (ออก ~08:55, 3 สถานี · ทางออก 5) ชมพิธีเปลี่ยนเวรทหารกลางแจ้งรอบ 10:00 (งดเมื่อฝนตก)",
+          desc: "นั่ง MRT สายแดงตรง Zhongshan → CKS Memorial Hall (3 สถานี · ทางออก 5) ชมพิธีเปลี่ยนเวรทหารกลางแจ้งรอบ 10:00 (งดเมื่อฝนตก)",
           places: [{ name: "Chiang Kai-shek Memorial Hall", zh: "中正紀念堂", driver: false }]
         },
         {
-          time: "10:40–11:25",
+          time: "10:40–11:30",
           titlePrefix: "วัดหลงซาน · Longshan Temple",
           img: "assets/spot-longshan.webp",
           imgAlt: "หลังคาวัดหลงซาน ไทเป",
-          mode: { label: "แท็กซี่", cls: "t-taxi" },
+          mode: { label: "แท็กซี่ (~8–10 น.)", cls: "t-taxi" },
           desc: "สักการะขอพรและเช่าบูชาเครื่องรางภายในวัด",
           places: [{ name: "Longshan Temple", zh: "艋舺龍山寺", driver: true }]
         },
         {
           time: "11:45–13:15",
-          titlePrefix: "มื้อเที่ยงแถวหัวซาน 1914 · Zhongxiao Xinsheng",
-          mode: { label: "แท็กซี่ ~10–15 นาที", cls: "t-taxi" },
-          desc: "ทานมื้อเที่ยงร้านนั่งสบาย (~1.5 ชม.) ใกล้โซนหัวซาน",
-          places: [{ name: "ย่านจงเซี่ยวซินเซิง · Zhongxiao Xinsheng", zh: "忠孝新生", driver: true }]
+          titlePrefix: "มื้อเที่ยงย่านจงซาน · Zhongshan",
+          mode: { label: "แท็กซี่ (~10–12 น.)", cls: "t-taxi" },
+          desc: "ทานมื้อเที่ยงร้านนั่งสบายใกล้โรงแรม (~1.5 ชม.)",
+          places: [{ name: "ย่านจงซาน · Zhongshan", zh: "捷運中山站", driver: true }]
         },
         {
-          time: "13:15–14:50",
-          titlePrefix: "Simple Kaffa & สวนศิลปะหัวซาน 1914 · Huashan 1914",
-          img: "assets/spot-huashan.webp",
-          imgAlt: "สวนสร้างสรรค์หัวซาน 1914 ไทเป",
+          time: "13:15–14:25",
+          titlePrefix: "พักผ่อนคาเฟ่ย่านจงซาน / แวะพักที่โรงแรม",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "จิบกาแฟร้านแชมป์โลกและเดินชมโซนศิลปะที่ Huashan 1914",
+          desc: "นั่งพักคาเฟ่แถวจงซานหรือแวะพักที่โรงแรมก่อนเดินทางไปตั้นสุ่ย"
+        },
+        {
+          time: "14:30–17:20",
+          titlePrefix: "ตั้นสุ่ย & ท่าเรือประมง · Tamsui Fisherman's Wharf",
+          optional: true,
+          img: "assets/spot-tamsui.webp?v=2",
+          imgAlt: "ทางเดินริมแม่น้ำและท่าเรือตั้นสุ่ย",
+          mode: { label: "MRT สายแดงตรง + เรือ", cls: "t-mrt-red" },
+          desc: "14:30 นั่ง MRT สายแดงตรง Zhongshan → Tamsui (~30–35 น. · ทางออก 1) เดินไปท่าเรือตั้นสุ่ย (~10–15 น.) นั่งเรือข้ามไป Fisherman's Wharf (15–20 น., NT$60 / 65+ NT$30 · สำรองบัส Red 26 หรือแท็กซี่) เดินเล่นสะพาน Lover's Bridge และชมพระอาทิตย์ตก ~17:05",
+          warn: "เลือกขบวน MRT สายแดงที่มีป้ายปลายทาง Tamsui · 淡水 เท่านั้น (ไม่ขึ้นขบวน Beitou)",
+          guideId: "d4-tamsui",
           places: [
-            { name: "Simple Kaffa Flagship", zh: "興波咖啡", addr: "台北市中正區忠孝東路二段27號", driver: true },
-            { name: "สวนศิลปะหัวซาน 1914 · Huashan 1914", zh: "華山1914文化創意產業園區", driver: false }
+            { name: "ท่าเรือตั้นสุ่ย · Tamsui Ferryboat Wharf", zh: "淡水渡船頭", driver: false },
+            { name: "ท่าเรือประมง · Tamsui Fisherman's Wharf", zh: "淡水漁人碼頭", driver: true },
+            { name: "สะพานคนรัก · Lover's Bridge", zh: "淡水情人橋", driver: false }
           ]
         },
         {
-          time: "15:45–19:00",
-          titlePrefix: "ตั้นสุ่ย · Tamsui",
+          time: "17:25–19:45",
+          titlePrefix: "ถนนเก่าตั้นสุ่ย · Tamsui Old Street → กลับโรงแรม",
           optional: true,
-          img: "assets/spot-tamsui.webp?v=2",
-          imgAlt: "ทางเดินริมแม่น้ำ Golden Riverside ตั้นสุ่ย",
-          mode: { label: "MRT สายแดง (ออก 15:00)", cls: "t-mrt-red" },
-          desc: "MRT ปลายทาง Tamsui (~40–45 น.) เดินทางราบชมริมน้ำ ~1.5 กม. ผ่านถนนเก่าและด้านนอกโบสถ์ 淡水禮拜堂 ชมพระอาทิตย์ตก (~17:05) + มื้อเย็น 17:30–19:00 · [ทางเลือกฝนตก] เดินย่านฉือเฟิงแทน · 19:15 นั่ง MRT สายแดงกลับโรงแรม (~20:00)",
-          warn: "เลือกขบวน MRT สายแดงที่มีป้ายปลายทาง Tamsui · 淡水 (ไม่ใช่ Beitou)",
-          guideId: "d4-tamsui",
+          mode: { label: "แท็กซี่ / Red 26 + MRT", cls: "t-mrt-red" },
+          desc: "นั่งแท็กซี่ (~8–12 น.) หรือบัส Red 26 กลับถนนเก่าตั้นสุ่ย ทานมื้อเย็นแบบนั่ง (~1.5 ชม.) · 19:05 นั่ง MRT สายแดงตรง Tamsui → Zhongshan (~30–35 น.) ถึงโรงแรม ~19:45 · [ตัวเลือกเสริมวันฝนตก] เดินย่านฉือเฟิงแทน",
           places: [
-            { name: "ริมน้ำตั้นสุ่ย · Golden Riverside", zh: "淡水金色水岸", driver: false },
             { name: "ถนนเก่าตั้นสุ่ย · Tamsui Old Street", zh: "淡水老街", driver: false },
             { name: "ย่านฉือเฟิง (แผนสำรองฝนตก)", zh: "赤峰街", driver: false }
           ]
@@ -2067,16 +2070,16 @@
           places: [{ name: "Yehliu Geopark", zh: "野柳地質公園", driver: false }]
         },
         {
-          time: "11:00–13:15",
+          time: "11:00–13:00",
           titlePrefix: "ถนนเก่าสือเฟิ่น · Shifen Old Street",
           img: "assets/spot-shifen.webp?v=2",
           imgAlt: "รถไฟสายผิงซีและโคมลอยที่ถนนเก่าสือเฟิ่น",
           mode: { label: "รถเหมา (ขับ ~55 น.)", cls: "t-bus" },
-          desc: "เขียนคำอธิษฐานลงโคมลอย 1 ลูก 4 ด้านร่วมกันริมทางรถไฟ + มื้อเที่ยง (11:45–13:15)",
+          desc: "เขียนคำอธิษฐานลงโคมลอย 1 ลูก 4 ด้านร่วมกันริมทางรถไฟ + มื้อเที่ยง",
           places: [{ name: "Shifen Old Street", zh: "十分老街", driver: false }]
         },
         {
-          time: "14:00–15:00",
+          time: "13:45–14:45",
           titlePrefix: "ถนนเก่าจิ่วเฟิ่น · Jiufen Old Street",
           img: "assets/spot-jiufen.webp?v=2",
           imgAlt: "โคมแดงในหมู่บ้านโบราณจิ่วเฟิ่น",
@@ -2087,10 +2090,10 @@
           ]
         },
         {
-          time: "15:00–17:00",
+          time: "14:45–16:30",
           titlePrefix: "นั่งร้านน้ำชาชมวิวจิ่วเฟิ่น → กลับไทเป",
-          mode: { label: "พักยาว & ชมไฟโคม", cls: "t-walk" },
-          desc: "นั่งจิบชาและทานของว่างเบาๆ ชมแสงเย็นและไฟโคมเริ่มเปิด (พระอาทิตย์ตก ~17:05) · 17:00 ขึ้นรถกลับถึงโรงแรม ~18:00"
+          mode: { label: "พักยาว & กลับเร็วขึ้น", cls: "t-walk" },
+          desc: "นั่งจิบชาและทานของว่างเบาๆ ชมวิวภูเขาและทะเล · 16:30 ขึ้นรถกลับถึงโรงแรม ~17:45–18:00 (เลี่ยงรถติดหนักหลัง 17:00)"
         },
         {
           time: "18:00–19:30",
@@ -2135,11 +2138,11 @@
           img: "assets/spot-maokong.webp",
           imgAlt: "กระเช้าเมาคงเหนือเนินเขาและป่าไม้",
           mode: { label: "กระเช้าเมาคง", cls: "t-bus" },
-          desc: "นั่งกระเช้าขึ้นเขา จิบชาอู่หลง/เถี่ยกวนอินชมวิว + มื้อเที่ยงบนเขา 11:30–13:00 · [ทางเลือก] ลงมากินเที่ยงย่านซิ่นอี้ได้",
+          desc: "นั่งกระเช้าขึ้นเขา จิบชาอู่หลง/เถี่ยกวนอินชมวิว + มื้อเที่ยงบนเขา 11:30–13:00 · [ตัวเลือกเสริม] ลงมากินเที่ยงย่านซิ่นอี้ได้",
           places: [{ name: "Maokong", zh: "貓空", driver: false }]
         },
         {
-          time: "14:15–15:45",
+          time: "14:15–15:40",
           titlePrefix: "ย่านซิ่นอี้ · Xinyi Shopping District",
           img: "assets/spot-xinyi.webp?v=2",
           imgAlt: "ย่านซิ่นอี้และตึก Tao Zhu Yin Yuan ไทเป",
@@ -2148,12 +2151,12 @@
           places: [{ name: "Xinyi District", zh: "台北信義商圈", driver: true }]
         },
         {
-          time: "16:15–17:30",
+          time: "15:45–17:30",
           titlePrefix: "หอชมวิว ไทเป 101 · Taipei 101",
           img: "assets/spot-taipei101.webp?v=2",
           imgAlt: "มุมสูงตึกไทเป 101 และเมืองไทเป",
           mode: { label: "เดินในอาคาร", cls: "t-walk" },
-          desc: "ขึ้นชมวิวตึกไทเป 101 ช่วงกลางวันต่อพระอาทิตย์ตกและไฟเมือง (ทางเข้าและจุดขายตั๋วชั่วคราวอยู่ที่ชั้น 1 อาคารสำนักงาน)",
+          desc: "เดินถึงชั้น 1 อาคารสำนักงาน (Office Tower 1F) ตั้งแต่ 15:45–16:00 เผื่อคิวก่อนขึ้นรอบ 16:15 ชมวิวกลางวันต่อพระอาทิตย์ตกและไฟเมือง",
           guideId: "d6-101",
           places: [{ name: "Taipei 101", zh: "台北101", driver: false }]
         },
@@ -2171,14 +2174,14 @@
       id: "D7", effort: 3, zone: "city", date: "2026-12-12", shortDate: "12 ธ.ค.",
       title: "ส. 12 ธ.ค. · เป่ยโถว + ช้อปจงซาน + กลับกรุงเทพฯ",
       conditions: [
-        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ฝากกระเป๋า 08:35 · รับกระเป๋า 15:45" },
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ฝากกระเป๋า 08:35 · รับกระเป๋า 15:30" },
         { icon: "towel", text: "พกผ้าขนหนูผืนเล็กแช่เท้าเป่ยโถว" },
-        { icon: "bag", text: "ฝากกระเป๋าที่โรงแรม Dahshin · กลับมารับ 15:45 ไปสนามบิน" },
+        { icon: "bag", text: "ฝากกระเป๋าที่โรงแรม Dahshin · กลับมารับและแพ็ก 15:30" },
         { icon: "clock", text: "ถึงสนามบิน T2 ~17:15 (ก่อนบิน 3.5 ชม. · บิน 20:45)" }
       ],
       items: [
         {
-          time: "07:30–08:30",
+          time: "07:30–08:35",
           titlePrefix: "อาหารเช้า + เช็กอินออนไลน์ EVA Air + ฝากกระเป๋าโรงแรม",
           mode: { label: "เตรียมเช็กเอาต์", cls: "t-walk" },
           desc: "เช็กอินออนไลน์ล่วงหน้า เช็กเอาต์ฝากกระเป๋าไว้ที่ล็อบบี้โรงแรม Dahshin และพกผ้าขนหนูเล็กติดตัว"
@@ -2207,7 +2210,7 @@
           ]
         },
         {
-          time: "13:50–15:45",
+          time: "13:50–15:30",
           titlePrefix: "ช้อปย่าน จงซาน–ฉือเฟิง · Zhongshan–Chifeng",
           img: "assets/spot-chifeng.webp",
           imgAlt: "สวนทางเดินและย่านจงซาน–ฉือเฟิง ไทเป",
@@ -2219,10 +2222,10 @@
           ]
         },
         {
-          time: "15:45–17:15",
+          time: "15:30–17:15",
           titlePrefix: "รับกระเป๋าโรงแรม → สถานี A1 → สนามบินเถาหยวน T2",
           mode: { label: "Uber XL → A1 + Airport MRT", cls: "t-bus" },
-          desc: "15:45 รับกระเป๋าและแพ็กของเพิ่มที่ Dahshin · 16:00 เรียก Uber XL ไปสถานี A1 (~10–15 น.) → ต่อ Airport MRT Express สีม่วง (~38–39 น., NT$160/คน) ถึง T2 ราว 17:15 (ก่อนบิน 3.5 ชม.)",
+          desc: "15:30 รับกระเป๋าและแพ็กของเพิ่มที่ Dahshin · 16:00 เรียก Uber XL ไปสถานี A1 (~10–15 น.) → ต่อ Airport MRT Express สีม่วง (~38–39 น., NT$160/คน) ถึง T2 ราว 17:15 (ก่อนบิน 3.5 ชม.)",
           guideId: "d7-airport",
           places: [
             { name: "Airport MRT Taipei Main (A1)", zh: "機場捷運台北車站 A1", driver: true },
@@ -2287,16 +2290,16 @@
       id: "lotus", highlight: true, cat: "แจกเพื่อน",
       title: "แครกเกอร์นูกัตต้นหอม",
       brand: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號",
-      day: "D3 เย็น (ชิม) · D6 เช้า (ซื้อฝาก)", price: "NT$220 / กล่อง",
+      day: "D6 เช้า (ซื้อฝาก)", price: "NT$220 / กล่อง",
       bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
       img: "assets/shop-lotus.webp",
-      note: "เปิดขาย 09:00 ขายจนหมด รับเฉพาะเงินสดเท่านั้น (จำกัดจำนวนต่อคน)"
+      note: "เปิด 09:00–19:30 (ขายจนหมดแล้วปิด) รับเฉพาะเงินสดเท่านั้น (จำกัดจำนวนต่อคน)"
     },
     {
       id: "sweedom", highlight: true, cat: "แจกเพื่อน",
       title: "แครกเกอร์นูกัตต้นหอม / งาดำ / กาแฟ (สำรอง)",
       brand: "Sweedom", zh: "甜境", addr: "台北市大安區永康街13巷2號",
-      day: "D3 เย็น / D6 หย่งคัง", price: "NT$210–280",
+      day: "D6 หย่งคัง", price: "NT$210–280",
       bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
       note: "ร้านสำรองบนถนนหย่งคัง เปิดทุกวัน ~09:00–21:00 (ต้นหอม ~240 / งาดำ ~210–220 / กาแฟ ~280) มีชิมฟรีในร้าน"
     },
@@ -2322,10 +2325,10 @@
       id: "nougat", highlight: true, cat: "แจกเพื่อน",
       title: "นูกัตรสกาแฟ",
       brand: "Jiavin Bakery", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號",
-      day: "D3 เย็น / D6 หย่งคัง · D3 ซีเหมิน", price: "NT$200–580",
+      day: "D3 ซีเหมิน (ชิม) · D6 หย่งคัง", price: "NT$200–580",
       bag: "carry", bagLabel: "ถือขึ้นเครื่องได้",
       img: "assets/shop-nougat.webp",
-      note: "มีสาขาที่ถนนหย่งคัง (MRT Dongmen ทางออก 5 เดิน 1 นาที · อ.–อา. 09:00–19:00) และซีเหมินติง (12:00–19:30)"
+      note: "มีสาขาที่ซีเหมินติง (西寧南路76之3號 · ทุกวัน 12:00–19:30) และถนนหย่งคัง (MRT Dongmen ทางออก 5 · อ.–อา. 09:00–19:00)"
     },
     {
       id: "eggroll", highlight: true, cat: "แจกเพื่อน",
@@ -2396,7 +2399,7 @@
       id: "gaji", highlight: false, cat: "แจกเพื่อน",
       title: "ถุงตาข่าย Gaji Bag, ผ้าลาย In Blooom & กล่องดนตรีไม้",
       brand: "LAIHAO / In Blooom / Wooderful Life", zh: "來好 永康街",
-      day: "D3 ตี๋ฮว่า/หย่งคัง · D4 หัวซาน", price: "NT$50–2,200",
+      day: "D3 ตี๋ฮว่า · D6 หย่งคัง", price: "NT$50–2,200",
       bag: "carry", bagLabel: "โหลด / ถือขึ้นเครื่อง",
       img: "assets/shop-gaji.webp",
       note: "ของฝากดีไซน์น้ำหนักเบา พับแบนในกระเป๋าได้ (กล่องดนตรีไม้ให้ห่อกันกระแทก)"
@@ -2432,7 +2435,7 @@
     { id: "c-jacket", text: "เสื้อคลุมกันหนาวและเสื้อกันลม (สุริยันจันทราเช้า 12–15°C · เย่หลิ่วและตั้นสุ่ยลมแรง)" },
     { id: "c-shoes", text: "รองเท้าเดินสบายพื้นกันลื่น + ร่มพับ / เสื้อกันฝน (ไทเป-จิ่วเฟิ่นฝนปรอยบ่อย)" },
     { id: "c-towel", text: "ผ้าขนหนูผืนเล็ก (สำหรับเช็ดเท้าหลังแช่เท้าอุ่นที่ Fuxing Park เป่ยโถว เช้า D7)" },
-    { id: "c-cash", text: "เงินสด TWD (ร้าน L'Atelier Lotus D3/D6 และร้านค้าริมทางรับเฉพาะเงินสด)" },
+    { id: "c-cash", text: "เงินสด TWD (ร้าน L'Atelier Lotus D6 และร้านค้าริมทางรับเฉพาะเงินสด)" },
     { id: "c-easycard", text: "บัตร EasyCard (ซื้อและเติมเงินที่สนามบิน ใช้ขึ้น MRT บัส แท็กซี่ส่วนใหญ่ และร้านสะดวกซื้อ)" },
     { id: "c-bagsize", text: "เช็กอินออนไลน์ EVA Air ล่วงหน้าเช้า D7 (เพื่อใช้ช่อง Bag Drop ที่สนามบิน T2 ได้เร็วขึ้น)" },
     { id: "c-esim", text: "eSIM / โรมมิ่ง และแอป Google Maps + Uber พร้อมใช้งาน" },
@@ -2615,7 +2618,7 @@
                 <div class="ctrl-head-line">
                   <h3 class="place-title">${titleHtml}</h3>
                   <div class="badge-group">
-                    ${item.optional ? `<span class="optional-mark">ทางเลือกหน้างาน</span>` : ""}
+                    ${item.optional ? `<span class="optional-mark">ตัวเลือกเสริม</span>` : ""}
                     <span class="transit-badge ${item.mode.cls}">${esc(item.mode.label)}</span>
                   </div>
                 </div>
@@ -2693,7 +2696,7 @@
         </div>
         <div class="data-row cols-2">
           <div class="data-label">วันกลับสนามบิน T2 (D7)</div>
-          <div>ฝากกระเป๋าที่ล็อบบี้ Dahshin ช่วงเช้า กลับมารับ 15:45 → 16:00 Uber XL ไปสถานี A1 (~10–15 น.) → Airport MRT Express สีม่วง (~38–39 น., NT$160/คน) ถึง T2 ~17:15 ก่อนบิน 3.5 ชม. แล้วโหลดกระเป๋าที่ช่อง Bag Drop ของ EVA Air</div>
+          <div>ฝากกระเป๋าที่ล็อบบี้ Dahshin ช่วงเช้า กลับมารับและแพ็ก 15:30 → 16:00 Uber XL ไปสถานี A1 (~10–15 น.) → Airport MRT Express สีม่วง (~38–39 น., NT$160/คน) ถึง T2 ~17:15 ก่อนบิน 3.5 ชม. แล้วโหลดกระเป๋าที่ช่อง Bag Drop ของ EVA Air</div>
         </div>
       </div>
     `;
