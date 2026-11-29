@@ -549,7 +549,8 @@
     }
   }
 
-  .ctrl-row.is-optional {
+  .ctrl-row.is-optional,
+  .ctrl-row.is-return {
     background: #FAFBFD;
   }
 
@@ -677,11 +678,76 @@
     max-width: 68ch;
   }
 
+  .ctrl-rich {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 2px 0 0;
+    max-width: 68ch;
+  }
+
+  .route-strip {
+    background: var(--margin);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--navy);
+    padding: 7px 10px;
+    margin: 4px 0 8px;
+  }
+  .route-strip.is-mrt-red { border-left-color: var(--mrt-red); }
+  .route-legs {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .route-meta {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    line-height: 1.38;
+  }
+
+  .act-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .act-list li {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 1rem;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  .act-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--navy);
+    margin-top: 9px;
+  }
+  .act-meta {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .return-line {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 2px 0 0;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .return-line strong { color: var(--ink); }
+
   @media (min-width: 680px) {
     .ctrl-content-wrap.has-thumb {
       gap: 4px 16px;
     }
-    .ctrl-content-wrap.has-thumb .ctrl-desc {
+    .ctrl-content-wrap.has-thumb .ctrl-desc,
+    .ctrl-content-wrap.has-thumb .ctrl-rich {
       grid-column: 1;
       grid-row: 2;
       margin-top: 4px;
@@ -730,60 +796,156 @@
     margin-top: 4px;
   }
 
-  .sub-places {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--rule);
+  .stop-list {
+    margin-top: 10px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
   }
 
-  .sub-row {
+  .stop-list-head {
+    padding: 5px 10px;
+    background: var(--margin);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-soft);
     display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+
+  .stop-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 44px;
+    gap: 6px;
     align-items: center;
-    gap: 6px;
-    flex-wrap: nowrap;
+    padding: 6px 6px 6px 10px;
+    border-bottom: 1px solid var(--rule);
   }
+  .stop-item:last-child { border-bottom: none; }
 
-  .sub-chip {
-    flex: 1 1 auto;
-    min-width: 0;
+  .stop-marker {
+    position: relative;
+    width: 28px;
+    height: 100%;
     min-height: 44px;
-    padding: 6px 12px;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    text-align: left;
-    background: var(--navy-tint);
-    border: 1.5px solid var(--navy);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--navy);
-    transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    justify-content: center;
   }
-  .sub-chip:hover {
+
+  .stop-list.is-ordered .stop-marker::before,
+  .stop-list.is-ordered .stop-marker::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.5px;
+    background: var(--navy);
+    opacity: 0.3;
+    z-index: 0;
+  }
+  .stop-list.is-ordered .stop-marker::before { top: -6px; bottom: 50%; }
+  .stop-list.is-ordered .stop-marker::after { top: 50%; bottom: -6px; }
+  .stop-list.is-ordered .stop-item:first-child .stop-marker::before { display: none; }
+  .stop-list.is-ordered .stop-item:last-child .stop-marker::after { display: none; }
+
+  .stop-num {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
     background: var(--navy);
     color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .sub-chip:hover .sub-zh, .sub-chip:hover .sub-name { color: #FFFFFF; }
 
-  .sub-chip-label {
+  .stop-sq {
+    width: 8px;
+    height: 8px;
+    background: var(--navy);
+  }
+  .stop-sq.is-sub {
+    background: var(--paper);
+    border: 2px solid var(--navy);
+  }
+
+  .stop-info-btn {
+    min-height: 44px;
+    width: 100%;
+    padding: 4px 6px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: background-color 140ms var(--ease-out);
+  }
+  .stop-info-btn:hover { background: var(--navy-tint); }
+
+  .stop-line1 {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 2px 6px;
-    min-width: 0;
+    gap: 4px 6px;
   }
 
-  .sub-zh {
+  .stop-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .stop-role {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--margin);
+    border: 1px solid var(--rule);
+    padding: 0 5px;
+    line-height: 1.35;
+  }
+
+  .stop-zh {
     font-family: var(--font-tc);
+    font-size: 0.9375rem;
     font-weight: 700;
     color: var(--navy);
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-color: rgba(20, 54, 93, 0.35);
+    text-underline-offset: 3px;
   }
-  .sub-name {
-    color: var(--ink);
-    font-weight: 500;
+
+  .fallback-box {
+    margin-top: 8px;
+    padding: 6px 6px 6px 10px;
+    background: #FAFBFD;
+    border: 1.5px dashed var(--rule-strong);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .fallback-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--navy);
+    border: 1px solid var(--navy);
+    background: var(--navy-tint);
+    padding: 0 6px;
+    line-height: 1.4;
+    width: fit-content;
   }
 
   .map-icon-btn {
@@ -1670,7 +1832,7 @@
         [{ t: "จากโรงแรมเดินไป " }, { k: "MRT Zhongshan ทางออก 3" }, { t: " ขึ้น " }, { k: "สายสีแดงตรง" }, { t: " ขบวนปลายทาง " }, { zh: "淡水 (Tamsui)" }, { t: " (~30–35 น.)" }],
         [{ t: "ถึงสถานี Tamsui ออก " }, { k: "ทางออก 1" }, { t: " เดินเรียบริมน้ำไป " }, { k: "ท่าเรือตั้นสุ่ย (" }, { zh: "淡水渡船頭" }, { k: ")" }, { t: " (~10–15 น.)" }],
         [{ t: "ลงเรือข้ามฟาก (" }, { zh: "台北航運" }, { t: " ท่า E/F หรือเจ้าที่เปิดรอบ) ไป " }, { k: "Fisherman's Wharf (" }, { zh: "漁人碼頭" }, { k: ")" }, { t: " ใช้เวลา 15–20 น. (NT$60 / 65+ NT$30)" }],
-        [{ t: "ดูพระอาทิตย์ตกที่ " }, { zh: "情人橋 (Lover's Bridge)" }, { t: " หรือนั่ง " }, { k: "แท็กซี่ (~8–12 น.)" }, { t: " / " }, { k: "บัส Red 26 (" }, { zh: "紅26" }, { k: ")" }, { t: " กลับไปชมริมน้ำ " }, { zh: "金色水岸" }, { t: " + โบสถ์ " }, { zh: "淡水禮拜堂" }, { t: " และทานมื้อเย็นถนนเก่า" }],
+        [{ t: "ถ่ายรูปสะพาน " }, { zh: "情人橋 (Lover's Bridge)" }, { t: " ช่วงแดดบ่าย (~45 น.) → 16:30 นั่ง " }, { k: "แท็กซี่ (~8–12 น.)" }, { t: " / " }, { k: "บัส Red 26 (" }, { zh: "紅26" }, { t: ")" }, { t: " กลับฝั่งตั้นสุ่ยชมพระอาทิตย์ตก (~17:05) ที่ริมน้ำ " }, { zh: "金色水岸" }, { t: " + โบสถ์ " }, { zh: "淡水禮拜堂" }, { t: " และทานมื้อเย็นถนนเก่า" }],
         [{ t: "ขากลับขึ้น " }, { k: "MRT สายสีแดงตรง" }, { t: " Tamsui → Zhongshan (~30–35 น. · ทางออก 3)" }]
       ],
       sections: [
@@ -1763,7 +1925,14 @@
           img: "assets/spot-hsr.webp",
           imgAlt: "รถไฟความเร็วสูงไต้หวัน (HSR) ที่สถานีเถาหยวน",
           mode: { label: "Airport MRT สีน้ำเงิน", cls: "t-bus" },
-          desc: "นั่ง Airport MRT สายสีน้ำเงินไปสถานี A18 (~20 น.) · รับตั๋วกระดาษ HSR ที่เคาน์เตอร์ (ใช้พาสปอร์ต) และทานมื้อเช้าเบาๆ (MOS Burger / 7-11)",
+          routeStrip: {
+            legs: "Airport MRT สีน้ำเงิน A13 → A18 (~20 น.)",
+            meta: 'ดูขั้นตอนรับตั๋ว HSR ในปุ่ม "วิธีเดิน"'
+          },
+          bullets: [
+            { bold: "รับตั๋วกระดาษ HSR", rest: "ที่เคาน์เตอร์ (ใช้พาสปอร์ต 4 เล่ม)" },
+            { bold: "ทานมื้อเช้าเบาๆ", rest: "(MOS Burger / 7-11)" }
+          ],
           guideId: "d1-hsr",
           places: [{ name: "HSR Taoyuan Station (A18)", zh: "高鐵桃園站", driver: false }]
         },
@@ -1771,7 +1940,7 @@
           time: "09:34–10:15",
           titlePrefix: "สถานีรถไฟความเร็วสูงไทจง · HSR Taichung",
           mode: { label: "HSR ขบวน 0813", cls: "t-bus" },
-          desc: "รถไฟความเร็วสูงขบวน 0813 (จองแล้ว · ใช้เวลา 41 น.) ถึงไทจงแล้วลงชั้น 1 ประตู 5 ชานชาลา 3",
+          desc: "รถไฟความเร็วสูงขบวน 0813 (จองแล้ว · 41 น.) ถึงแล้วลงชั้น 1 ประตู 5 ชานชาลา 3",
           guideId: "d1-bus6670",
           places: [{ name: "HSR Taichung Station", zh: "高鐵台中站", driver: false }]
         },
@@ -1788,25 +1957,36 @@
           time: "~12:00–12:45",
           titlePrefix: "ศูนย์บริการนักท่องเที่ยวสุ่ยเซ่อ · Shuishe — Island Hearth Sun Moon Lake",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "แวะรับตั๋วจริงบัสสาย 1833 รอบ 09:45 (D3) + ขอตารางบัส 6669 + เช็กจุดแลกตั๋วเรือ แล้วเดินฝากกระเป๋าที่โรงแรม Island Hearth",
+          bullets: [
+            { bold: "เคาน์เตอร์ Shuishe:", rest: "รับตั๋วจริงบัส 1833 (D3) · ขอตาราง 6669 · เช็กจุดแลกตั๋วเรือ" },
+            { bold: "เดินฝากกระเป๋า", rest: "ที่โรงแรม Island Hearth" }
+          ],
           warn: "นำรหัสจองและพาสปอร์ตไปออกตั๋วกระดาษบัส 1833 ล่วงหน้า จุดขึ้นรถอยู่หน้า Shuishe Visitor Center (水社村中山路163號)",
           guideId: "d1-shuishe",
+          stopTitle: "เดินตามลำดับ",
+          isOrdered: true,
           places: [
-            { name: "Shuishe Bus Station", zh: "水社遊客中心車站", driver: false },
-            { name: "Island Hearth Sun Moon Lake", zh: "日月潭島宇居飯店", addr: "555 南投縣魚池鄉水社村中山路105號", driver: true }
+            { name: "Shuishe Bus Station", zh: "水社遊客中心車站", role: "รับตั๋วบัส 1833", driver: false },
+            { name: "Island Hearth Sun Moon Lake", zh: "日月潭島宇居飯店", addr: "555 南投縣魚池鄉水社村中山路105號", role: "ฝากกระเป๋า", isSub: true, driver: true }
           ]
         },
         {
           time: "12:30–15:45",
           titlePrefix: "มื้อเที่ยง & พักผ่อนริมทะเลสาบสุ่ยเซ่อ · Shuishe",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "ทานมื้อเที่ยงร้านนั่งสบาย (12:30–14:00) จากนั้นนั่งพักคาเฟ่ริมน้ำเบาๆ รอเช็กอิน 16:00"
+          bullets: [
+            { bold: "12:30–14:00 มื้อเที่ยง", rest: "ร้านนั่งสบายในหมู่บ้าน" },
+            { bold: "14:00–15:45 พักผ่อน", rest: "นั่งคาเฟ่ริมน้ำรอเช็กอิน 16:00" }
+          ]
         },
         {
           time: "16:00–17:30",
           titlePrefix: "เช็กอินที่พัก · เดินเล่นเย็น Hanbi Trail · 涵碧步道",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "16:00 เช็กอิน อาบน้ำพักสั้นๆ · 16:30–17:30 เดินเล่นทางเดินเลียบน้ำ Hanbi Trail ช่วงเย็นและชมพระอาทิตย์ตก (~17:15)",
+          bullets: [
+            { bold: "16:00 เช็กอิน", rest: "อาบน้ำพักสั้นๆ" },
+            { bold: "16:30–17:30 Hanbi Trail", rest: "เดินเลียบน้ำและชมพระอาทิตย์ตก (~17:15)" }
+          ],
           places: [{ name: "ทางเดินเลียบน้ำ · Hanbi Trail", zh: "涵碧步道", driver: false }]
         },
         {
@@ -1839,7 +2019,10 @@
           img: "assets/spot-wenwu.webp?v=2",
           imgAlt: "วัดเหวินหวู่ริมทะเลสาบสุริยันจันทรา",
           mode: { label: "บัส 6669 (~10 น.)", cls: "t-bus" },
-          desc: "ขึ้นบัส 6669 รอบ 09:00 (~09:07 ถึงหน้าวัดไม่ต้องขึ้นบันได 366 ขั้น) · ขากลับผ่านวัด ~10:17 ถึงสุ่ยเซ่อ ~10:26",
+          bullets: [
+            { bold: "ขาไป 09:00", rest: "บัส 6669 ถึง ~09:07 หน้าวัด (ไม่ต้องขึ้นบันได 366 ขั้น)" },
+            { bold: "ขากลับ ~10:17", rest: "ผ่านหน้าวัด ถึงสุ่ยเซ่อ ~10:26" }
+          ],
           places: [{ name: "Wenwu Temple", zh: "日月潭文武廟", driver: true }]
         },
         {
@@ -1850,9 +2033,11 @@
           mode: { label: "เรือ 12–15 น.", cls: "t-bus" },
           desc: "ลงเรือที่ท่าเรือสุ่ยเซ่อ (วนทวนเข็มนาฬิกา) แวะชิมไข่ต้มใบชาอาม่า ชมวิวระดับท่าเรือได้",
           guideId: "d2-boat",
+          stopTitle: "เส้นทางเรือ",
+          isOrdered: true,
           places: [
-            { name: "ท่าเรือสุ่ยเซ่อ · Shuishe Pier", zh: "水社碼頭", driver: false },
-            { name: "วัดเสวียนกวง · Xuanguang Temple", zh: "日月潭玄光寺", driver: false }
+            { name: "ท่าเรือสุ่ยเซ่อ · Shuishe Pier", zh: "水社碼頭", role: "ลงเรือ", driver: false },
+            { name: "วัดเสวียนกวง · Xuanguang Temple", zh: "日月潭玄光寺", role: "ไข่ต้มใบชาอาม่า", isSub: true, driver: false }
           ]
         },
         {
@@ -1876,10 +2061,15 @@
           img: "assets/spot-shuishe.webp?v=2",
           imgAlt: "ทางไม้เลียบเขื่อนสุ่ยเซ่อ (Shuishe Dam) ทะเลสาบสุริยันจันทรา",
           mode: { label: "จักรยาน / คาเฟ่", cls: "t-walk" },
-          desc: "ปั่นจักรยานทางราบ ~3.4 กม. ชมศูนย์บริการนักท่องเที่ยวเซี่ยงซาน จิบกาแฟ และแสงเย็นที่เขื่อน Shuishe Dam · [ตัวเลือกเสริม] นั่งคาเฟ่ริมน้ำสุ่ยเซ่อแทน",
+          bullets: [
+            { bold: "ปั่นทางราบ ~3.4 กม.", rest: "ชมศูนย์บริการเซี่ยงซาน จิบกาแฟ และแสงเย็นเขื่อนสุ่ยเซ่อ" },
+            { bold: "ตัวเลือกเสริม:", rest: "นั่งคาเฟ่ริมน้ำสุ่ยเซ่อแทนได้" }
+          ],
+          stopTitle: "จุดแวะตามเส้นทาง",
+          isOrdered: true,
           places: [
-            { name: "ศูนย์บริการนักท่องเที่ยวเซี่ยงซาน · Xiangshan Visitor Center", zh: "向山遊客中心", driver: false },
-            { name: "เขื่อนสุ่ยเซ่อ · Shuishe Dam", zh: "水社壩", driver: false }
+            { name: "ศูนย์บริการนักท่องเที่ยวเซี่ยงซาน · Xiangshan Visitor Center", zh: "向山遊客中心", role: "คาเฟ่ & ชมวิว", driver: false },
+            { name: "เขื่อนสุ่ยเซ่อ · Shuishe Dam", zh: "水社壩", role: "แสงเย็น", isSub: true, driver: false }
           ]
         },
         {
@@ -1944,11 +2134,16 @@
           img: "assets/spot-dihua.webp?v=2",
           imgAlt: "อาคารอิฐแดงโบราณบนถนนตี๋ฮว่า ไทเป",
           mode: { label: "แท็กซี่ (~8–10 น.)", cls: "t-taxi" },
-          desc: "เดินชมตึกเก่า แวะร้านกระเป๋าตาข่าย/งานสาน กระเป๋าผ้าลายไต้หวัน ชา และผลไม้อบแห้ง",
+          bullets: [
+            { bold: "เดินชมตึกเก่าอิฐแดง", rest: "เลือกซื้อชาและผลไม้อบแห้ง" },
+            { bold: "แวะ 2 ร้านแนะนำ", rest: "กระเป๋าตาข่าย Gaji Bag · กระเป๋าผ้า In Blooom" }
+          ],
+          stopTitle: "จุดแวะในโซนนี้",
+          isOrdered: false,
           places: [
-            { name: "ถนนตี๋ฮว่า · Dihua Street", zh: "迪化街", driver: true },
-            { name: "ร้านกระเป๋า Gaji Bag · Gao Jian Bucket Shop", zh: "高建桶店", addr: "台北市大同區迪化街一段204號", driver: false },
-            { name: "ร้านกระเป๋าผ้า · In Blooom", zh: "印花樂 迪化街", addr: "台北市大同區迪化街一段248號", driver: false }
+            { name: "ถนนตี๋ฮว่า · Dihua Street", zh: "迪化街", role: "ย่านหลัก", driver: true },
+            { name: "ร้านกระเป๋า Gaji Bag · Gao Jian", zh: "高建桶店", addr: "台北市大同區迪化街一段204號", role: "งานสาน/กระเป๋าตาข่าย", isSub: true, driver: false },
+            { name: "ร้านกระเป๋าผ้า · In Blooom", zh: "印花樂 迪化街", addr: "台北市大同區迪化街一段248號", role: "กระเป๋าผ้าลายไต้หวัน", isSub: true, driver: false }
           ]
         },
         {
@@ -1967,11 +2162,24 @@
           img: "assets/spot-ximending.webp?v=2",
           imgAlt: "ย่านช้อปปิ้งซีเหมินติง ไทเป",
           mode: { label: "แท็กซี่ (~8–10 น.)", cls: "t-taxi" },
-          desc: "มื้อเย็นแบบนั่ง (~1.5 ชม.) เดินชมไฟกลางคืนโซน MRT Ximen ทางออก 6 และแวะซื้อชิมนูกัต Jiavin Bakery (เปิด 12:00–19:30) · 19:45 นั่ง MRT สายเขียว Ximen → Zhongshan (2 สถานี ~4 น. · ทางออก 3) กลับโรงแรมเช็กอิน ~20:00",
+          bullets: [
+            { bold: "มื้อเย็นแบบนั่ง", rest: "(~1.5 ชม.)" },
+            { bold: "เดินชมไฟกลางคืน", rest: "โซน MRT Ximen ทางออก 6" },
+            { bold: "แวะซื้อชิมนูกัต Jiavin Bakery", rest: "(เปิด 12:00–19:30)" }
+          ],
+          stopTitle: "จุดแวะในโซนนี้",
+          isOrdered: false,
           places: [
-            { name: "ซีเหมินติง · Ximending", zh: "西門町", driver: true },
-            { name: "นูกัตรสกาแฟ · Jiavin Bakery", zh: "佳賓餅家 西門店", addr: "台北市萬華區西寧南路76之3號", driver: false }
+            { name: "ซีเหมินติง · Ximending", zh: "西門町", role: "ย่านหลัก", driver: true },
+            { name: "นูกัตรสกาแฟ · Jiavin Bakery", zh: "佳賓餅家 西門店", addr: "台北市萬華區西寧南路76之3號", role: "แวะชิม · ปิด 19:30", isSub: true, driver: false }
           ]
+        },
+        {
+          time: "19:45–20:00",
+          titlePrefix: "กลับโรงแรม Dahshin & เช็กอิน",
+          isReturn: true,
+          mode: { label: "MRT สายเขียว ~4 น.", cls: "t-mrt-green" },
+          returnText: { bold: "Ximen → Zhongshan", rest: "(2 สถานี · ทางออก 3 เดินเข้าโรงแรม ~5 น.)" }
         }
       ]
     },
@@ -2017,33 +2225,59 @@
           desc: "นั่งพักคาเฟ่แถวจงซานหรือแวะพักที่โรงแรมก่อนเดินทางไปตั้นสุ่ย"
         },
         {
-          time: "14:30–17:20",
+          time: "14:30–16:30",
           titlePrefix: "ตั้นสุ่ย & ท่าเรือประมง · Tamsui Fisherman's Wharf",
           optional: true,
           img: "assets/spot-tamsui.webp?v=2",
           imgAlt: "ทางเดินริมแม่น้ำและท่าเรือตั้นสุ่ย",
-          mode: { label: "MRT สายแดงตรง + เรือ", cls: "t-mrt-red" },
-          desc: "14:30 นั่ง MRT สายแดงตรง Zhongshan → Tamsui (~30–35 น. · ทางออก 1) เดินไปท่าเรือตั้นสุ่ย (~10–15 น.) นั่งเรือข้ามไป Fisherman's Wharf (15–20 น., NT$60 / 65+ NT$30 · สำรองบัส Red 26 หรือแท็กซี่) ถ่ายรูปสะพาน Lover's Bridge (ชมพระอาทิตย์ตก ~17:05 ที่สะพานหรือกลับไปชมฝั่งตั้นสุ่ยได้)",
+          mode: { label: "MRT สายแดง + เรือ", cls: "t-mrt-red" },
+          routeStrip: {
+            red: true,
+            legs: "MRT สายแดงตรง (35 น.) → เดินท่าเรือ (15 น.) → เรือข้ามฟาก (20 น.)",
+            meta: 'ค่าเรือ NT$60 / 65+ NT$30 · ดูทางออกและแผนสำรองในปุ่ม "วิธีเดิน"'
+          },
+          bullets: [
+            { bold: "ล่องเรือข้ามไป Fisherman's Wharf", rest: "ถ่ายรูปสะพาน Lover's Bridge ช่วงแดดบ่าย (~45 น.)" },
+            { bold: "16:30 นั่งแท็กซี่กลับฝั่งตั้นสุ่ย", rest: "(~10 น.) ไปชมพระอาทิตย์ตกริมน้ำก่อนมืด" }
+          ],
           warn: "เลือกขบวน MRT สายแดงที่มีป้ายปลายทาง Tamsui · 淡水 เท่านั้น (ไม่ขึ้นขบวน Beitou)",
           guideId: "d4-tamsui",
+          stopTitle: "เดินตามลำดับ",
+          isOrdered: true,
           places: [
-            { name: "ท่าเรือตั้นสุ่ย · Tamsui Ferryboat Wharf", zh: "淡水渡船頭", driver: false },
-            { name: "ท่าเรือประมง · Tamsui Fisherman's Wharf", zh: "淡水漁人碼頭", driver: true },
-            { name: "สะพานคนรัก · Lover's Bridge", zh: "淡水情人橋", driver: false }
+            { name: "ท่าเรือตั้นสุ่ย · Tamsui Ferryboat Wharf", zh: "淡水渡船頭", role: "จุดลงเรือ", driver: false },
+            { name: "ท่าเรือประมง · Fisherman's Wharf", zh: "淡水漁人碼頭", role: "จุดขึ้นฝั่ง", isSub: true, driver: true },
+            { name: "สะพานคนรัก · Lover's Bridge", zh: "淡水情人橋", role: "ถ่ายรูปช่วงบ่าย", isSub: true, driver: false }
           ]
         },
         {
-          time: "17:25–19:45",
-          titlePrefix: "ถนนเก่าตั้นสุ่ย · โบสถ์ตั้นสุ่ย → กลับโรงแรม",
+          time: "16:45–19:00",
+          titlePrefix: "ชมพระอาทิตย์ตกริมน้ำ · โบสถ์ & ถนนเก่าตั้นสุ่ย",
           optional: true,
-          mode: { label: "แท็กซี่ / Red 26 + MRT", cls: "t-mrt-red" },
-          desc: "นั่งแท็กซี่ (~8–12 น.) หรือบัส Red 26 กลับถนนเก่าตั้นสุ่ย เดินริมน้ำ Golden Riverside ผ่านโบสถ์ตั้นสุ่ย (ชมด้านนอก) + มื้อเย็นแบบนั่ง (~1.5 ชม.) · 19:05 นั่ง MRT สายแดงตรงกลับโรงแรม ~19:45 · [ตัวเลือกเสริมวันฝนตก] เดินย่านฉือเฟิงแทน",
+          mode: { label: "แท็กซี่ / Red 26 (~10 น.)", cls: "t-taxi" },
+          bullets: [
+            { bold: "ชมพระอาทิตย์ตก ~17:05", rest: "ที่ริมน้ำ Golden Riverside + ถ่ายรูปโบสถ์ตั้นสุ่ยก่อนมืด (ชมด้านนอก)" },
+            { bold: "เดินถนนเก่า & มื้อเย็นแบบนั่ง", rest: "(~1.5 ชม.)" }
+          ],
+          stopTitle: "เดินตามลำดับ",
+          isOrdered: true,
           places: [
-            { name: "ริมน้ำตั้นสุ่ย · Golden Riverside", zh: "淡水金色水岸", driver: false },
-            { name: "โบสถ์ตั้นสุ่ย · Tamsui Presbyterian Church", zh: "淡水禮拜堂", driver: false },
-            { name: "ถนนเก่าตั้นสุ่ย · Tamsui Old Street", zh: "淡水老街", driver: false },
-            { name: "ย่านฉือเฟิง (แผนสำรองฝนตก)", zh: "赤峰街", driver: false }
-          ]
+            { name: "ริมน้ำตั้นสุ่ย · Golden Riverside", zh: "淡水金色水岸", role: "ชมพระอาทิตย์ตก ~17:05", driver: false },
+            { name: "โบสถ์ตั้นสุ่ย · Tamsui Presbyterian Church", zh: "淡水禮拜堂", role: "ชมด้านนอกก่อนมืด", isSub: true, driver: false },
+            { name: "ถนนเก่าตั้นสุ่ย · Tamsui Old Street", zh: "淡水老街", role: "มื้อเย็น", isSub: true, driver: false }
+          ],
+          fallback: {
+            tag: "แผนสำรองวันฝนตก / เหนื่อย",
+            name: "ย่านฉือเฟิง (ใกล้โรงแรม)",
+            zh: "赤峰街"
+          }
+        },
+        {
+          time: "19:05–19:45",
+          titlePrefix: "กลับโรงแรม Dahshin & พักผ่อนเร็ว",
+          isReturn: true,
+          mode: { label: "MRT สายแดงตรง ~35 น.", cls: "t-mrt-red" },
+          returnText: { bold: "Tamsui → Zhongshan", rest: "(ทางออก 3 · พรุ่งนี้รถเหมารับ 08:00)" }
         }
       ]
     },
@@ -2096,7 +2330,10 @@
           time: "14:45–16:30",
           titlePrefix: "นั่งร้านน้ำชาชมวิวจิ่วเฟิ่น → กลับไทเป",
           mode: { label: "พักยาว & กลับเร็วขึ้น", cls: "t-walk" },
-          desc: "นั่งจิบชาและทานของว่างเบาๆ ชมวิวภูเขาและทะเล · 16:30 ขึ้นรถกลับถึงโรงแรม ~17:45–18:00 (เลี่ยงรถติดหนักหลัง 17:00)"
+          bullets: [
+            { bold: "นั่งร้านน้ำชาชมวิว", rest: "จิบชาและของว่างเบาๆ พักยาว" },
+            { bold: "16:30 ขึ้นรถกลับโรงแรม", rest: "ถึง ~17:45–18:00 (เลี่ยงรถติดหลัง 17:00)" }
+          ]
         },
         {
           time: "18:00–19:30",
@@ -2123,9 +2360,14 @@
           mode: { label: "MRT สายแดง (~7 น.)", cls: "t-mrt-red" },
           desc: "ออกพร้อมกันทั้งบ้าน แวะซื้อนูกัตกลับฝาก (6–8 กล่อง ~2.3–3.2 กก.) · ที่เหลือทานอาหารเช้าหรือนั่งคาเฟ่แถวหย่งคังรอได้",
           places: [
-            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false },
-            { name: "Sweedom (สำรอง)", zh: "甜境", addr: "台北市大安區永康街13巷2號", driver: false }
-          ]
+            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false }
+          ],
+          fallback: {
+            tag: "ร้านสำรอง (ถ้า Lotus หมด)",
+            name: "Sweedom · ถนนหย่งคัง",
+            zh: "甜境",
+            addr: "台北市大安區永康街13巷2號"
+          }
         },
         {
           time: "09:20–09:45",
@@ -2141,7 +2383,10 @@
           img: "assets/spot-maokong.webp",
           imgAlt: "กระเช้าเมาคงเหนือเนินเขาและป่าไม้",
           mode: { label: "กระเช้าเมาคง", cls: "t-bus" },
-          desc: "นั่งกระเช้าขึ้นเขา จิบชาอู่หลง/เถี่ยกวนอินชมวิว + มื้อเที่ยงบนเขา 11:30–13:00 · [ตัวเลือกเสริม] ลงมากินเที่ยงย่านซิ่นอี้ได้",
+          bullets: [
+            { bold: "ขึ้นกระเช้า & จิบชาชมวิว", rest: "(10:00–11:30)" },
+            { bold: "มื้อเที่ยงบนเขา", rest: "(11:30–13:00 · ตัวเลือกเสริม: ลงมากินย่านซิ่นอี้ได้)" }
+          ],
           places: [{ name: "Maokong", zh: "貓空", driver: false }]
         },
         {
@@ -2167,7 +2412,10 @@
           time: "17:45–19:15",
           titlePrefix: "มื้อเย็นย่านซิ่นอี้ · Xinyi",
           mode: { label: "MRT สายแดงตรง", cls: "t-mrt-red" },
-          desc: "ทานมื้อเย็นร้านนั่งสบายย่านซิ่นอี้ / 101 (~1.5 ชม.) แล้วนั่ง MRT สายแดงตรงกลับสถานี Zhongshan ถึงโรงแรม ~19:45",
+          bullets: [
+            { bold: "มื้อเย็นร้านนั่งสบาย", rest: "ย่านซิ่นอี้ / 101 (~1.5 ชม.)" },
+            { bold: "MRT สายแดงตรงกลับ Zhongshan", rest: "ถึงโรงแรม ~19:45" }
+          ],
           warn: "เตรียมแพ็กของฝากส่วนใหญ่ใส่กระเป๋าใหญ่คืนนี้ (ของที่ซื้อเพิ่มวันพรุ่งนี้ในจงซานยังแพ็กโหลดที่โรงแรมได้ก่อน 16:00)",
           places: [{ name: "ย่านซิ่นอี้ · Xinyi District", zh: "台北信義商圈", driver: false }]
         }
@@ -2190,25 +2438,30 @@
           desc: "เช็กอินออนไลน์ล่วงหน้า เช็กเอาต์ฝากกระเป๋าไว้ที่ล็อบบี้โรงแรม Dahshin และพกผ้าขนหนูเล็กติดตัว"
         },
         {
-          time: "08:45–11:00",
-          titlePrefix: "เป่ยโถว · Beitou",
+          time: "08:45–11:45",
+          titlePrefix: "เป่ยโถว & แช่เท้าอุ่น · Beitou",
           img: "assets/spot-beitou.webp?v=2",
           imgAlt: "ไอน้ำพุร้อนสีมรกตที่ Thermal Valley เป่ยโถว",
-          mode: { label: "แท็กซี่ขึ้นบนสุด + เดินลงเนิน", cls: "t-taxi" },
-          desc: "แท็กซี่ตรงจากโรงแรม (~25–30 น.) ลงจุดบนสุด Thermal Valley (เปิด 09:00) แล้วเดินลงเนินสบายๆ ~1 กม. เข้าฟรีทุกจุด",
+          mode: { label: "แท็กซี่ + เดินลงเนิน", cls: "t-taxi" },
+          routeStrip: {
+            legs: "แท็กซี่จากโรงแรม (~25–30 น.) ลงจุดบนสุด → เดินลงเนิน (~1 กม.)",
+            meta: "เข้าชมและแช่เท้าฟรีทุกจุด · พกผ้าขนหนูผืนเล็ก"
+          },
+          stopTitle: "เดินลงเนินตามลำดับ",
+          isOrdered: true,
           places: [
-            { name: "Thermal Valley", zh: "北投地熱谷", driver: true },
-            { name: "Beitou Hot Spring Museum", zh: "北投溫泉博物館", driver: false },
-            { name: "ห้องสมุดไม้เป่ยโถว", zh: "台北市立圖書館北投分館", driver: false }
+            { name: "หุบเขาน้ำพุร้อน · Thermal Valley", zh: "北投地熱谷", role: "ลงรถตรงนี้ · เปิด 09:00", driver: true },
+            { name: "พิพิธภัณฑ์น้ำพุร้อน · Hot Spring Museum", zh: "北投溫泉博物館", isSub: true, driver: false },
+            { name: "ห้องสมุดไม้เป่ยโถว · Beitou Library", zh: "台北市立圖書館北投分館", isSub: true, driver: false },
+            { name: "บ่อแช่เท้าอุ่น · Fuxing Park", zh: "北投復興公園泡腳池", role: "11:00–11:45 · ฟรี", isSub: true, driver: false }
           ]
         },
         {
-          time: "11:00–13:15",
-          titlePrefix: "แช่เท้าอุ่น Fuxing Park & มื้อเที่ยง Xinbeitou",
+          time: "11:45–13:15",
+          titlePrefix: "มื้อเที่ยงแถวสถานี Xinbeitou",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "11:00–11:45 แช่เท้าอุ่นฟรีที่สวน Fuxing · 11:45–13:15 มื้อเที่ยงแถวสถานี Xinbeitou (~1.5 ชม.)",
+          desc: "ทานมื้อเที่ยงใกล้สถานี (~1.5 ชม.) ก่อนขึ้น MRT สายแดง 13:15 กลับจงซาน",
           places: [
-            { name: "บ่อแช่เท้าอุ่น · Fuxing Park", zh: "北投復興公園泡腳池", driver: false },
             { name: "สถานี Xinbeitou", zh: "捷運新北投站", driver: false }
           ]
         },
@@ -2219,30 +2472,47 @@
           imgAlt: "สวนทางเดินและย่านจงซาน–ฉือเฟิง ไทเป",
           mode: { label: "MRT สายแดง (~30–35 น.)", cls: "t-mrt-red" },
           desc: "ออก 13:15 กลับจงซาน ซื้อของฝากและนั่งคาเฟ่ (ของที่ซื้อแพ็กโหลดเข้ากระเป๋าใหญ่ที่โรงแรมได้)",
+          stopTitle: "จุดแวะในโซนนี้",
+          isOrdered: false,
           places: [
-            { name: "ย่านจงซาน–ฉือเฟิง", zh: "捷運中山站 赤峰街", driver: false },
-            { name: "คุกกี้เนย · Cookie886", zh: "曲奇886 台北門市", driver: false }
+            { name: "ย่านจงซาน–ฉือเฟิง", zh: "捷運中山站 赤峰街", role: "ย่านหลัก", driver: false },
+            { name: "คุกกี้เนย · Cookie886", zh: "曲奇886 台北門市", role: "ของฝาก", isSub: true, driver: false }
           ]
         },
         {
           time: "15:30–17:15",
           titlePrefix: "รับกระเป๋าโรงแรม → สถานี A1 → สนามบินเถาหยวน T2",
           mode: { label: "Uber XL → A1 + Airport MRT", cls: "t-bus" },
-          desc: "15:30 รับกระเป๋าและแพ็กของเพิ่มที่ Dahshin · 16:00 เรียก Uber XL ไปสถานี A1 (~10–15 น.) → ต่อ Airport MRT Express สีม่วง (~38–39 น., NT$160/คน) ถึง T2 ราว 17:15 (ก่อนบิน 3.5 ชม.)",
+          routeStrip: {
+            legs: "Uber XL ไป A1 (~15 น.) → Airport MRT Express สีม่วง (39 น.)",
+            meta: "NT$160/คน · ถึง T2 ~17:15 (ก่อนบิน 3.5 ชม.)"
+          },
+          bullets: [
+            { bold: "15:30 รับกระเป๋า & แพ็กของเพิ่ม", rest: "ที่โรงแรม Dahshin (เผื่อ 30 น.)" },
+            { bold: "16:00 ออกเดินทางไปสนามบิน T2", rest: 'ดูขั้นตอนโหลดกระเป๋าในปุ่ม "วิธีเดิน"' }
+          ],
           guideId: "d7-airport",
+          stopTitle: "เส้นทางไปสนามบิน",
+          isOrdered: true,
           places: [
-            { name: "Airport MRT Taipei Main (A1)", zh: "機場捷運台北車站 A1", driver: true },
-            { name: "Taoyuan Airport T2", zh: "桃園機場第二航廈", driver: false }
+            { name: "Airport MRT Taipei Main (A1)", zh: "機場捷運台北車站 A1", role: "ขึ้นขบวนสีม่วง", driver: true },
+            { name: "Taoyuan Airport T2", zh: "桃園機場第二航廈", role: "จุดหมาย", isSub: true, driver: false }
           ]
         },
         {
           time: "17:15–20:45",
           titlePrefix: "โหลดกระเป๋า T2 · SunnyHills (2F) · Simple Kaffa (4F) → บิน BR 205",
           mode: { label: "EVA Air BR 205", cls: "t-flight" },
-          desc: "โหลดกระเป๋า EVA Air → ซื้อพาย SunnyHills ชั้น 2F (ก่อน ตม.) + มื้อเย็น → ผ่าน ตม. (Everrich Duty Free · แวะ Simple Kaffa ชั้น 4F โซนเกต A/D) → 20:45 บิน BR 205 ถึงกรุงเทพฯ 23:40",
+          bullets: [
+            { bold: "โหลดกระเป๋า EVA Air (3F)", rest: "→ ลงชั้น 2F ซื้อพาย SunnyHills (ก่อน ตม.) + มื้อเย็น" },
+            { bold: "ผ่าน ตม.", rest: "→ แวะ Everrich Duty Free & เมล็ดกาแฟ Simple Kaffa (ชั้น 4F เกต A/D)" },
+            { bold: "20:45 บิน BR 205", rest: "ถึงกรุงเทพฯ 23:40" }
+          ],
+          stopTitle: "ร้านแวะในสนามบิน T2",
+          isOrdered: true,
           places: [
-            { name: "SunnyHills Taoyuan T2 (ก่อน ตม. 2F)", zh: "微熱山丘 桃園機場第二航廈", driver: false },
-            { name: "Simple Kaffa T2 (หลัง ตม. 4F)", zh: "興波咖啡超級棧 桃園機場第二航廈", driver: false }
+            { name: "SunnyHills Taoyuan T2", zh: "微熱山丘 桃園機場第二航廈", role: "ชั้น 2F ก่อน ตม.", driver: false },
+            { name: "Simple Kaffa T2", zh: "興波咖啡超級棧 桃園機場第二航廈", role: "ชั้น 4F หลัง ตม.", isSub: true, driver: false }
           ]
         }
       ]
@@ -2558,6 +2828,63 @@
     }
   }
 
+  function renderStopItem(p, idx, isOrdered) {
+    const marker = isOrdered
+      ? `<span class="stop-num">${idx + 1}</span>`
+      : `<span class="stop-sq ${p.isSub ? "is-sub" : ""}" aria-hidden="true"></span>`;
+    const roleHtml = p.role ? `<span class="stop-role">${esc(p.role)}</span>` : "";
+    return `
+      <div class="stop-item">
+        <div class="stop-marker">${marker}</div>
+        <button type="button" class="stop-info-btn driver-btn" data-zh="${esc(p.zh)}" data-addr="${esc(p.addr || "")}" data-sub="${esc(p.name)}" aria-label="ดูชื่อภาษาจีน ${esc(p.name)} (${esc(p.zh)})">
+          <span class="stop-line1"><span class="stop-name">${esc(p.name)}</span>${roleHtml}</span>
+          <span class="stop-zh" lang="zh-Hant">${esc(p.zh)}</span>
+        </button>
+        <a class="map-icon-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}" title="เปิด Google Maps">${ICONS.map}</a>
+      </div>
+    `;
+  }
+
+  function renderFallbackBox(fb) {
+    if (!fb) return "";
+    return `
+      <div class="fallback-box">
+        <button type="button" class="stop-info-btn driver-btn" data-zh="${esc(fb.zh)}" data-addr="${esc(fb.addr || "")}" data-sub="${esc(fb.name)}" aria-label="ดูชื่อภาษาจีน ${esc(fb.name)} (${esc(fb.zh)})">
+          <span class="fallback-tag">${esc(fb.tag)}</span>
+          <span class="stop-name">${esc(fb.name)}</span>
+          <span class="stop-zh" lang="zh-Hant">${esc(fb.zh)}</span>
+        </button>
+        <a class="map-icon-btn" href="${mapUrl(fb.zh, fb.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(fb.name)}" title="เปิด Google Maps">${ICONS.map}</a>
+      </div>
+    `;
+  }
+
+  function renderItemBodyCopy(item) {
+    if (item.returnText) {
+      return `<p class="return-line"><strong>${esc(item.returnText.bold)}</strong> ${esc(item.returnText.rest)}</p>`;
+    }
+    if (item.routeStrip || item.bullets) {
+      const strip = item.routeStrip ? `
+        <div class="route-strip ${item.routeStrip.red ? "is-mrt-red" : ""}">
+          <div class="route-legs">${esc(item.routeStrip.legs)}</div>
+          ${item.routeStrip.meta ? `<div class="route-meta">${esc(item.routeStrip.meta)}</div>` : ""}
+        </div>
+      ` : "";
+      const bullets = item.bullets ? `
+        <ul class="act-list">
+          ${item.bullets.map(b => `
+            <li>
+              <span class="act-dot" aria-hidden="true"></span>
+              <span><strong>${esc(b.bold)}</strong> <span class="act-meta">${esc(b.rest)}</span></span>
+            </li>
+          `).join("")}
+        </ul>
+      ` : "";
+      return `<div class="ctrl-rich">${strip}${bullets}</div>`;
+    }
+    return item.desc ? `<p class="ctrl-desc">${esc(item.desc)}</p>` : "";
+  }
+
   function renderRoute() {
     const panel = document.getElementById("panel-route");
     panel.innerHTML = DAYS.map(day => {
@@ -2577,6 +2904,7 @@
         const guideBtnHtml = hasGuide
           ? `<button type="button" class="guide-btn" data-guide="${esc(item.guideId)}">${ICONS.guide}<span>วิธีเดิน / จุดสังเกต</span></button>`
           : "";
+        const fallbackHtml = renderFallbackBox(item.fallback);
 
         if (places.length === 1) {
           const p = places[0];
@@ -2589,24 +2917,25 @@
               <a class="map-icon-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}" title="เปิด Google Maps">${ICONS.map}</a>
               ${guideBtnHtml}
             </div>
+            ${fallbackHtml}
           `;
         } else if (places.length > 1) {
           actionsHtml = `
-            <div class="sub-places">
-              ${places.map(p => {
-                const subChip = `<button type="button" class="sub-chip driver-btn" data-zh="${esc(p.zh)}" data-addr="${esc(p.addr || "")}" data-sub="${esc(p.name)}" aria-label="ดูชื่อภาษาจีน ${esc(p.name)} (${esc(p.zh)})"><span class="sub-chip-label"><span class="sub-zh" lang="zh-Hant">${esc(p.zh)}</span><span class="sub-name">· ${esc(p.name)}</span></span></button>`;
-                return `
-                  <div class="sub-row">
-                    ${subChip}
-                    <a class="map-icon-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}" title="เปิด Google Maps">${ICONS.map}</a>
-                  </div>
-                `;
-              }).join("")}
+            <div class="stop-list ${item.isOrdered ? "is-ordered" : ""}">
+              <div class="stop-list-head">
+                <span>${esc(item.stopTitle || "จุดแวะ")}</span>
+                <span>แตะชื่อจีนดูจอใหญ่</span>
+              </div>
+              ${places.map((p, idx) => renderStopItem(p, idx, item.isOrdered)).join("")}
             </div>
+            ${fallbackHtml}
             ${hasGuide ? `<div class="guide-row">${guideBtnHtml}</div>` : ""}
           `;
-        } else if (hasGuide) {
-          actionsHtml = `<div class="guide-row">${guideBtnHtml}</div>`;
+        } else {
+          actionsHtml = `
+            ${fallbackHtml}
+            ${hasGuide ? `<div class="guide-row">${guideBtnHtml}</div>` : ""}
+          `;
         }
 
         const thumbHtml = item.img ? `
@@ -2616,7 +2945,7 @@
         ` : "";
 
         return `
-          <div class="ctrl-row ${item.optional ? "is-optional" : ""}">
+          <div class="ctrl-row ${item.optional ? "is-optional" : ""} ${item.isReturn ? "is-return" : ""}">
             <div class="ctrl-time">${formatTimeHtml(item.time)}</div>
             <div class="ctrl-body">
               <div class="ctrl-content-wrap ${item.img ? "has-thumb" : ""}">
@@ -2628,7 +2957,7 @@
                   </div>
                 </div>
                 ${thumbHtml}
-                <p class="ctrl-desc">${esc(item.desc)}</p>
+                ${renderItemBodyCopy(item)}
               </div>
               ${actionsHtml}
               ${item.warn ? `<div class="warn-banner">${ICONS.warn}<span>${esc(item.warn)}</span></div>` : ""}
