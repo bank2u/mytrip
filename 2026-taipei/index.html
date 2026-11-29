@@ -1507,70 +1507,66 @@
       ],
       items: [
         {
-          time: "06:50–08:00",
+          time: "06:50–08:05",
           titlePrefix: "ท่าอากาศยานนานาชาติเถาหยวน · Taoyuan Airport (TPE)",
           mode: { label: "เข้าเมือง", cls: "t-flight" },
-          desc: "ผ่าน ตม. รับกระเป๋า ซื้อบัตร EasyCard และมื้อเช้าเบาๆ ที่ร้านสะดวกซื้อ",
+          desc: "ผ่าน ตม. รับกระเป๋า และซื้อบัตร EasyCard พร้อมเติมเงิน",
           places: [{ name: "Taoyuan International Airport", zh: "桃園國際機場", driver: false }]
         },
         {
-          time: "08:00",
+          time: "08:05–09:25",
           titlePrefix: "สถานีรถไฟความเร็วสูงเถาหยวน · HSR Taoyuan (A18)",
           img: "assets/spot-hsr.webp",
           imgAlt: "รถไฟความเร็วสูงไต้หวัน (HSR) ที่สถานีเถาหยวน",
-          mode: { label: "Airport MRT", cls: "t-bus" },
-          desc: "นั่ง Airport MRT ไปสถานี A18 (รวมรอรถราว 15–20 นาที)",
+          mode: { label: "Airport MRT สีน้ำเงิน", cls: "t-bus" },
+          desc: "นั่ง Airport MRT สายสีน้ำเงินไปสถานี A18 (~20 น.) · รับตั๋วกระดาษ HSR ที่เคาน์เตอร์ (ใช้พาสปอร์ต) และทานมื้อเช้าเบาๆ (MOS Burger / 7-11)",
           places: [{ name: "HSR Taoyuan Station (A18)", zh: "高鐵桃園站", driver: false }]
         },
         {
-          time: "~08:45",
+          time: "09:34–10:15",
           titlePrefix: "สถานีรถไฟความเร็วสูงไทจง · HSR Taichung",
-          mode: { label: "HSR ความเร็วสูง", cls: "t-bus" },
-          desc: "ทานมื้อเช้าบนรถไฟความเร็วสูงระหว่างทางไปไทจง",
+          mode: { label: "HSR ขบวน 0813", cls: "t-bus" },
+          desc: "รถไฟความเร็วสูงขบวน 0813 (จองแล้ว · ใช้เวลา 41 น.) ถึงไทจงแล้วลงชั้น 1 ประตู 5 ชานชาลา 3",
           places: [{ name: "HSR Taichung Station", zh: "高鐵台中站", driver: false }]
         },
         {
-          time: "09:50–10:20",
+          time: "~10:40–12:30",
           titlePrefix: "ทะเลสาบสุริยันจันทรา · Sun Moon Lake",
           img: "assets/spot-sml.webp",
           imgAlt: "วิวทะเลสาบสุริยันจันทราและเกาะลาลู",
-          mode: { label: "บัส 6670B", cls: "t-bus" },
-          desc: "ขึ้นบัสสาย 6670B จาก HSR ไทจงตรงเข้าหมู่บ้านสุ่ยเซ่อ (พักหลับบนรถ)",
+          mode: { label: "บัส 6670", cls: "t-bus" },
+          desc: "ขึ้นบัสสาย 6670 จาก HSR ไทจงตรงเข้าหมู่บ้านสุ่ยเซ่อ (~60–75 น., พักหลับบนรถ · รอบ ~10:40 หรือ ~11:00–11:15)",
           places: [{ name: "Sun Moon Lake Shuishe", zh: "日月潭水社遊客中心", driver: true }]
         },
         {
-          time: "~11:45",
-          titlePrefix: "ท่าเรือสุ่ยเซ่อ · Shuishe — Island Hearth Sun Moon Lake",
+          time: "~12:00–12:45",
+          titlePrefix: "ศูนย์บริการนักท่องเที่ยวสุ่ยเซ่อ · Shuishe — Island Hearth Sun Moon Lake",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "ฝากกระเป๋าที่โรงแรม (เช็กอิน 16:00) แล้วทานมื้อเที่ยงร้านนั่งสบาย 12:00–13:30",
-          places: [{ name: "Island Hearth Sun Moon Lake", zh: "日月潭島宇居飯店", addr: "555 南投縣魚池鄉水社村中山路105號", driver: true }]
-        },
-        {
-          time: "13:30",
-          titlePrefix: "เคาน์เตอร์รถบัส Shuishe",
-          mode: { label: "บัส 1833 / 6669", cls: "t-bus" },
-          desc: "รับตั๋วจริงรถบัส Kuo-Kuang สาย 1833 รอบ 09:45 (จองแล้ว · นำรหัสจองและพาสปอร์ต) + ขอตารางบัส 6669 + เช็กจุดแลกตั๋วเรือ",
-          warn: "นำรหัสจองและพาสปอร์ตไปออกตั๋วกระดาษล่วงหน้า จุดขึ้นรถอยู่หน้า Shuishe Visitor Center (水社村中山路163號)",
-          places: [{ name: "Shuishe Bus Station", zh: "水社遊客中心車站", driver: false }]
-        },
-        {
-          time: "14:00–15:30",
-          titlePrefix: "วัดเหวินหวู่ · Wenwu Temple",
-          optional: true,
-          img: "assets/spot-wenwu.webp?v=2",
-          imgAlt: "วัดเหวินหวู่ริมทะเลสาบสุริยันจันทรา",
-          mode: { label: "บัส 6669 (~10 น.)", cls: "t-bus" },
-          desc: "ลงรถระดับตัววัด ไม่ต้องขึ้นบันได 366 ขั้น หรือเดิน Hanbi Trail · 涵碧步道 ช่วงสั้น / นั่งคาเฟ่ริมทะเลสาบแทน",
+          desc: "แวะรับตั๋วจริงบัสสาย 1833 รอบ 09:45 (D3) + ขอตารางบัส 6669 + เช็กจุดแลกตั๋วเรือ แล้วเดินฝากกระเป๋าที่โรงแรม Island Hearth",
+          warn: "นำรหัสจองและพาสปอร์ตไปออกตั๋วกระดาษบัส 1833 ล่วงหน้า จุดขึ้นรถอยู่หน้า Shuishe Visitor Center (水社村中山路163號)",
           places: [
-            { name: "วัดเหวินหวู่ · Wenwu Temple", zh: "日月潭文武廟", driver: true },
-            { name: "ทางเดินเลียบน้ำ · Hanbi Trail", zh: "涵碧步道", driver: false }
+            { name: "Shuishe Bus Station", zh: "水社遊客中心車站", driver: false },
+            { name: "Island Hearth Sun Moon Lake", zh: "日月潭島宇居飯店", addr: "555 南投縣魚池鄉水社村中山路105號", driver: true }
           ]
         },
         {
-          time: "16:00–19:00",
-          titlePrefix: "เช็กอินที่พัก · พักผ่อนและมื้อเย็นในหมู่บ้านสุ่ยเซ่อ",
+          time: "12:30–15:45",
+          titlePrefix: "มื้อเที่ยง & พักผ่อนริมทะเลสาบสุ่ยเซ่อ · Shuishe",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "16:00 เช็กอินพักผ่อน · 17:00–17:30 ชมพระอาทิตย์ตกท่าเรือสุ่ยเซ่อ (~17:15) → มื้อเย็นในหมู่บ้านแล้วเข้านอนเร็ว"
+          desc: "ทานมื้อเที่ยงร้านนั่งสบาย (12:30–14:00) จากนั้นนั่งพักคาเฟ่ริมน้ำเบาๆ รอเช็กอิน 16:00"
+        },
+        {
+          time: "16:00–17:30",
+          titlePrefix: "เช็กอินที่พัก · เดินเล่นเย็น Hanbi Trail · 涵碧步道",
+          mode: { label: "เดิน", cls: "t-walk" },
+          desc: "16:00 เช็กอิน อาบน้ำพักสั้นๆ · 16:30–17:30 เดินเล่นทางเดินเลียบน้ำ Hanbi Trail ช่วงเย็นและชมพระอาทิตย์ตก (~17:15)",
+          places: [{ name: "ทางเดินเลียบน้ำ · Hanbi Trail", zh: "涵碧步道", driver: false }]
+        },
+        {
+          time: "17:30–19:00",
+          titlePrefix: "มื้อเย็นในหมู่บ้านสุ่ยเซ่อ · Shuishe",
+          mode: { label: "เดิน", cls: "t-walk" },
+          desc: "ทานมื้อเย็นในหมู่บ้านสุ่ยเซ่อแล้วกลับโรงแรมพักผ่อนเข้านอนเร็ว"
         }
       ]
     },
@@ -1596,7 +1592,7 @@
           img: "assets/spot-wenwu.webp?v=2",
           imgAlt: "วัดเหวินหวู่ริมทะเลสาบสุริยันจันทรา",
           mode: { label: "บัส 6669 (~10 น.)", cls: "t-bus" },
-          desc: "กรณี D1 ยังไม่ได้ไป ขึ้นบัส 6669 รอบ 09:00 จอดหน้าวัด (กลับรอบ ~10:05) · หาก D1 ไปแล้ว สามารถลงเรือตั้งแต่ 09:30 ได้เลย",
+          desc: "ขึ้นบัส 6669 รอบ 09:00 จอดหน้าวัด ไม่ต้องขึ้นบันได 366 ขั้น (กลับรอบ ~10:05) · หากไม่แวะวัด สามารถลงเรือตั้งแต่ 09:30 ได้เลย",
           places: [{ name: "Wenwu Temple", zh: "日月潭文武廟", driver: true }]
         },
         {
@@ -1904,7 +1900,7 @@
           img: "assets/spot-taipei101.webp?v=2",
           imgAlt: "มุมสูงตึกไทเป 101 และเมืองไทเป",
           mode: { label: "เดินในอาคาร", cls: "t-walk" },
-          desc: "ขึ้นชมวิวตึกไทเป 101 ช่วงกลางวันต่อพระอาทิตย์ตกและไฟเมือง",
+          desc: "ขึ้นชมวิวตึกไทเป 101 ช่วงกลางวันต่อพระอาทิตย์ตกและไฟเมือง (ทางเข้าและจุดขายตั๋วชั่วคราวอยู่ที่ชั้น 1 อาคารสำนักงาน)",
           places: [{ name: "Taipei 101", zh: "台北101", driver: false }]
         },
         {
