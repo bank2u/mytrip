@@ -653,9 +653,9 @@
   }
   .t-mrt-red { background: var(--mrt-red); color: #FFFFFF; }
   .t-mrt-green { background: var(--mrt-green); color: #FFFFFF; }
-  .t-taxi { background: var(--taxi); color: var(--ink); border: 1px solid var(--ink); }
+  .t-taxi { background: var(--taxi); color: var(--ink); }
   .t-bus { background: var(--transit); color: #FFFFFF; }
-  .t-walk { background: var(--margin); color: var(--ink); border: 1px solid var(--ink); }
+  .t-walk { background: var(--rule); color: var(--ink); }
   .t-flight { background: var(--ink); color: #FFFFFF; }
 
   .badge-group {
@@ -779,7 +779,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    max-width: calc(100% - 50px);
+    max-width: 100%;
     padding: 6px 12px;
     background: var(--navy-tint);
     border: 1.5px solid var(--navy);
@@ -1165,17 +1165,34 @@
   /* Route View Mode Toggle (อ่านง่าย / ละเอียด) */
   .route-mode-bar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    margin-bottom: 14px;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 10px;
   }
 
-  .route-mode-hint {
-    font-size: 0.875rem;
+  .route-mode-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--ink-soft);
-    line-height: 1.35;
+  }
+
+  /* Compact segmented control: small visually, full 44px hit area */
+  .mode-group.is-compact {
+    padding: 2px;
+    gap: 2px;
+    border-width: 1px;
+  }
+  .mode-group.is-compact .mode-btn {
+    position: relative;
+    min-height: 32px;
+    padding: 2px 12px;
+    font-size: 0.875rem;
+  }
+  .mode-group.is-compact .mode-btn::after {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
   }
 
   .simple-maps {
@@ -1207,6 +1224,30 @@
     color: #FFFFFF;
   }
   .map-pill-btn svg { flex-shrink: 0; }
+
+  /* Compact in-content buttons: 34px visual box, same text size,
+     invisible ::after keeps the 44px tap target */
+  .zh-chip,
+  .map-icon-btn,
+  .guide-btn,
+  .map-pill-btn {
+    position: relative;
+    min-height: 34px;
+  }
+  .zh-chip { padding: 3px 10px; }
+  .map-icon-btn { width: 38px; min-width: 38px; height: 34px; }
+  .guide-btn { padding: 0 10px; gap: 5px; }
+  .map-pill-btn { padding: 3px 10px 3px 8px; gap: 4px; }
+  .zh-chip::after,
+  .map-icon-btn::after,
+  .guide-btn::after,
+  .map-pill-btn::after {
+    content: "";
+    position: absolute;
+    inset: -5px -3px;
+  }
+  .place-bar { margin-top: 6px; }
+  .simple-maps { margin-top: 4px; }
 
   /* Shopping Tab Overhaul */
   .shop-controls {
@@ -2963,6 +3004,10 @@
     return item.desc ? `<p class="ctrl-desc">${esc(item.desc)}</p>` : "";
   }
 
+  function renderMapPill(p, label) {
+    return `<a class="map-pill-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}">${ICONS.map}<span>${esc(label)}</span></a>`;
+  }
+
   function renderSimpleMaps(places) {
     if (!places.length) return "";
     if (places.length === 1) {
@@ -2986,11 +3031,11 @@
 
     const modeBarHtml = `
       <div class="route-mode-bar">
-        <div class="mode-group" role="group" aria-label="เลือกรูปแบบการแสดงเส้นทาง">
-          <button class="mode-btn" type="button" data-rmode="simple" aria-pressed="${isSimple}">อ่านง่าย</button>
-          <button class="mode-btn" type="button" data-rmode="full" aria-pressed="${!isSimple}">ละเอียด</button>
+        <span class="route-mode-label" id="route-mode-label">มุมมอง</span>
+        <div class="mode-group is-compact" role="group" aria-labelledby="route-mode-label">
+          <button class="mode-btn" type="button" data-rmode="simple" aria-pressed="${isSimple}" title="เวลา สถานที่ รูป วิธีเดินทาง หมุดแผนที่">อ่านง่าย</button>
+          <button class="mode-btn" type="button" data-rmode="full" aria-pressed="${!isSimple}" title="ทุกขั้นตอนต่อรถ จุดแวะย่อย วิธีเดิน แผนสำรอง">ละเอียด</button>
         </div>
-        <span class="route-mode-hint">${isSimple ? "แสดงเฉพาะเวลา สถานที่ รูป วิธีเดินทาง และหมุดแผนที่" : "แสดงครบทุกขั้นตอนต่อรถ จุดแวะย่อย วิธีเดิน และแผนสำรอง"}</span>
       </div>
     `;
 
@@ -3022,7 +3067,7 @@
               ${addrHtml}
               <div class="place-bar">
                 ${chipHtml}
-                <a class="map-icon-btn" href="${mapUrl(p.zh, p.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(p.name)}" title="เปิด Google Maps">${ICONS.map}</a>
+                ${renderMapPill(p, "แผนที่")}
                 ${guideBtnHtml}
               </div>
               ${fallbackHtml}
@@ -3053,7 +3098,9 @@
           </button>
         ` : "";
 
-        const bodyHtml = isSimple ? renderSimpleMaps(places) : renderItemBodyCopy(item, false);
+        const inlineMap = isSimple && places.length === 1;
+        const inlineMapHtml = inlineMap ? renderMapPill(places[0], "แผนที่") : "";
+        const bodyHtml = isSimple ? (inlineMap ? "" : renderSimpleMaps(places)) : renderItemBodyCopy(item, false);
 
         return `
           <div class="ctrl-row ${item.optional ? "is-optional" : ""} ${item.isReturn ? "is-return" : ""} ${isSimple ? "is-simple" : ""}">
@@ -3065,6 +3112,7 @@
                   <div class="badge-group">
                     ${item.optional ? `<span class="optional-mark">ตัวเลือกเสริม</span>` : ""}
                     <span class="transit-badge ${item.mode.cls}">${esc(item.mode.label)}</span>
+                    ${inlineMapHtml}
                   </div>
                 </div>
                 ${thumbHtml}
