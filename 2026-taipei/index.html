@@ -1901,10 +1901,11 @@
       warn: "ดูป้ายปลายทางขบวนสายแดงให้เป็น 淡水 (Tamsui) เท่านั้น (ไม่ขึ้นขบวนปลายทาง 北投 / Beitou)"
     },
     "d6-maokong": {
-      title: "ฝากของล็อกเกอร์ & แผนสำรองกระเช้าเมาคง",
+      title: "MRT ไปกระเช้าเมาคง & แผนสำรอง",
       steps: [
-        [{ t: "ลงรถที่สถานีกระเช้า " }, { zh: "貓空纜車動物園站" }, { t: " ฝากถุงขนมไว้ที่ " }, { k: "ตู้ล็อกเกอร์หน้าสถานีกระเช้า / MRT Taipei Zoo ทางออก 2" }, { t: " (~NT$10–20/ชม.)" }],
-        [{ t: "แตะ " }, { k: "EasyCard" }, { t: " ขึ้นลงกระเช้าได้เลย (วันธรรมดาเปิด 09:00–21:00 · เที่ยวละ NT$180 แต่ใช้ EasyCard เก็บสูงสุด NT$300/วัน)" }]
+        [{ t: "MRT " }, { k: "สายแดง" }, { t: " จาก Zhongshan ไป " }, { k: "Daan (" }, { zh: "大安" }, { k: ")" }, { t: " เปลี่ยนเป็น " }, { k: "สายน้ำตาล" }, { t: " ไปสุดสาย " }, { k: "Taipei Zoo (" }, { zh: "動物園" }, { k: ")" }],
+        [{ t: "เดินไปสถานีกระเช้า " }, { zh: "貓空纜車動物園站" }, { t: " (~5 น.) แตะ " }, { k: "EasyCard" }, { t: " ขึ้นกระเช้าได้เลย" }],
+        [{ t: "ลงที่สถานี " }, { k: "วัดจื่อหนาน (" }, { zh: "指南宮站" }, { k: ")" }, { t: " ไหว้พระแล้วขึ้นต่อไปสถานีปลายทาง " }, { k: "เมาคง (" }, { zh: "貓空站" }, { k: ")" }]
       ],
       sections: [
         {
@@ -1918,7 +1919,7 @@
     "d6-101": {
       title: "ทางเข้าหอชมวิว Taipei 101 (จุดเปลี่ยนใหม่ปี 2026)",
       steps: [
-        [{ t: "เผื่อเวลาเดินมาถึง " }, { k: "ชั้น 1 อาคารสำนักงาน (Office Tower 1F)" }, { t: " ตั้งแต่ " }, { k: "15:45–16:00" }, { t: " ก่อนรอบขึ้น 16:15 (ตั้งแต่ 1 ก.ค. 2026 ย้ายทางเข้าและจุดขาย/ตรวจตั๋วชั่วคราวรวม QR จาก OTA มาไว้จุดนี้)" }],
+        [{ t: "ไปที่ " }, { k: "ชั้น 1 อาคารสำนักงาน (Office Tower 1F)" }, { t: " 15:45 (ทางเข้าและจุดตรวจตั๋วอยู่ที่นี่)" }],
         [{ t: "หากมีถุงช้อปปิ้ง ฝากได้ที่ " }, { k: "ตู้ล็อกเกอร์ชั้น B1 / ชั้น 1 / MRT Taipei 101 ทางออก 4" }, { t: " (~NT$10–20/ชม.)" }]
       ],
       warn: "ไม่ต้องขึ้นไปชั้น 5 ห้าง — ไปที่ ชั้น 1 อาคารสำนักงาน (Office Tower 1F) โดยตรง"
@@ -2409,45 +2410,36 @@
     },
     {
       id: "D6", effort: 3, zone: "city", date: "2026-12-11", shortDate: "11 ธ.ค.",
-      title: "ศ. 11 ธ.ค. · หย่งคัง → เมาคง → ย่านซิ่นอี้ → ไทเป 101",
+      title: "ศ. 11 ธ.ค. · เมาคง → ย่านซิ่นอี้ → ไทเป 101 → หย่งคัง",
       conditions: [
-        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:05 (ไม่แวะหย่งคังนัด 09:00)" },
-        { icon: "cash", text: "พกเงินสดสำหรับ L'Atelier Lotus (รอบซื้อฝาก)" },
-        { icon: "bag", text: "ฝากถุงนูกัตไว้ตู้ล็อกเกอร์หน้ากระเช้าเมาคง / 101 ได้ (~NT$20/ชม.)" }
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:10 (ออก 08:15)" },
+        { icon: "cash", text: "พกเงินสดซื้อนูกัต L'Atelier Lotus (ช่วงเย็น)" }
       ],
       items: [
         {
-          time: "08:15–09:15",
-          titlePrefix: "L'Atelier Lotus (ย่านหย่งคัง · รอบซื้อฝาก)",
-          optional: true,
-          mode: { label: "MRT สายแดง (~7 น.)", cls: "t-mrt-red" },
-          desc: "ออกพร้อมกันทั้งบ้าน แวะซื้อนูกัตกลับฝาก (6–8 กล่อง ~2.3–3.2 กก.) · ที่เหลือทานอาหารเช้าหรือนั่งคาเฟ่แถวหย่งคังรอได้",
-          places: [
-            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false }
-          ],
-          fallback: {
-            tag: "ร้านสำรอง (ถ้า Lotus หมด)",
-            name: "Sweedom · ถนนหย่งคัง",
-            zh: "甜境",
-            addr: "台北市大安區永康街13巷2號"
-          }
-        },
-        {
-          time: "09:20–09:45",
+          time: "08:15–09:00",
           titlePrefix: "สถานีกระเช้าเมาคง สวนสัตว์ไทเป · Maokong Gondola Taipei Zoo",
-          mode: { label: "แท็กซี่ / Uber (~25 น.)", cls: "t-taxi" },
-          desc: "นั่งรถตรงจากหย่งคังไปสถานีกระเช้า (~NT$300–400) · ฝากถุงนูกัตไว้ตู้ล็อกเกอร์หน้าสถานีได้ (~NT$20/ชม.)",
+          mode: { label: "MRT สายแดง → สายน้ำตาล", cls: "t-mrt-red" },
+          desc: "MRT Zhongshan สายแดงไป Daan เปลี่ยนสายน้ำตาลไป Taipei Zoo แล้วเดินไปสถานีกระเช้า",
           guideId: "d6-maokong",
-          places: [{ name: "Maokong Gondola Taipei Zoo Station", zh: "貓空纜車動物園站", driver: true }]
+          places: [{ name: "Maokong Gondola Taipei Zoo Station", zh: "貓空纜車動物園站", driver: false }]
         },
         {
-          time: "10:00–13:00",
+          time: "09:00–10:00",
+          titlePrefix: "วัดจื่อหนาน · Zhinan Temple",
+          optional: true,
+          mode: { label: "กระเช้า", cls: "t-bus" },
+          desc: "ลงกระเช้าที่สถานีวัดจื่อหนาน ไหว้พระ แล้วขึ้นกระเช้าต่อไปเมาคง",
+          places: [{ name: "Zhinan Temple", zh: "指南宮", driver: false }]
+        },
+        {
+          time: "10:15–13:00",
           titlePrefix: "เมาคง · Maokong",
           img: "assets/spot-maokong.webp",
           imgAlt: "กระเช้าเมาคงเหนือเนินเขาและป่าไม้",
           mode: { label: "กระเช้าเมาคง", cls: "t-bus" },
           bullets: [
-            { bold: "ขึ้นกระเช้า & จิบชาชมวิว", rest: "(10:00–11:30)" },
+            { bold: "จิบชาชมวิว", rest: "(10:15–11:30)" },
             { bold: "มื้อเที่ยงบนเขา", rest: "(11:30–13:00 · ตัวเลือกเสริม: ลงมากินย่านซิ่นอี้ได้)" }
           ],
           places: [{ name: "Maokong", zh: "貓空", driver: false }]
@@ -2462,25 +2454,40 @@
           places: [{ name: "Xinyi District", zh: "台北信義商圈", driver: true }]
         },
         {
-          time: "15:45–17:30",
+          time: "15:45–17:35",
           titlePrefix: "หอชมวิว ไทเป 101 · Taipei 101",
           img: "assets/spot-taipei101.webp?v=2",
           imgAlt: "มุมสูงตึกไทเป 101 และเมืองไทเป",
           mode: { label: "เดินในอาคาร", cls: "t-walk" },
-          desc: "เดินถึงชั้น 1 อาคารสำนักงาน (Office Tower 1F) ตั้งแต่ 15:45–16:00 เผื่อคิวก่อนขึ้นรอบ 16:15 ชมวิวกลางวันต่อพระอาทิตย์ตกและไฟเมือง",
+          desc: "ไปที่ชั้น 1 อาคารสำนักงาน (Office Tower 1F) 15:45 ขึ้นรอบ 16:15 · ลงลิฟต์ 17:35",
           guideId: "d6-101",
           places: [{ name: "Taipei 101", zh: "台北101", driver: false }]
         },
         {
-          time: "17:45–19:15",
-          titlePrefix: "มื้อเย็นย่านซิ่นอี้ · Xinyi",
-          mode: { label: "MRT สายแดงตรง", cls: "t-mrt-red" },
+          time: "17:35–18:30",
+          titlePrefix: "ซื้อนูกัต L'Atelier Lotus · ย่านหย่งคัง",
+          mode: { label: "MRT สายแดง → Dongmen", cls: "t-mrt-red" },
+          desc: "MRT Taipei 101 สายแดงตรงไป Dongmen ทางออก 5 เดินเข้าถนนหย่งคัง",
+          places: [
+            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false }
+          ],
+          fallback: {
+            tag: "ร้านสำรอง (ถ้า Lotus หมด)",
+            name: "Sweedom · ถนนหย่งคัง",
+            zh: "甜境",
+            addr: "台北市大安區永康街13巷2號"
+          }
+        },
+        {
+          time: "18:30–20:15",
+          titlePrefix: "มื้อเย็นย่านหย่งคัง · Yongkang",
+          mode: { label: "เดิน + MRT สายแดง", cls: "t-mrt-red" },
           bullets: [
-            { bold: "มื้อเย็นร้านนั่งสบาย", rest: "ย่านซิ่นอี้ / 101 (~1.5 ชม.)" },
-            { bold: "MRT สายแดงตรงกลับ Zhongshan", rest: "ถึงโรงแรม ~19:45" }
+            { bold: "มื้อเย็นย่านหย่งคัง", rest: "(18:30–20:00)" },
+            { bold: "MRT สายแดงตรง Dongmen → Zhongshan", rest: "ถึงโรงแรม ~20:15" }
           ],
           warn: "เตรียมแพ็กของฝากส่วนใหญ่ใส่กระเป๋าใหญ่คืนนี้ (ของที่ซื้อเพิ่มวันพรุ่งนี้ในจงซานยังแพ็กโหลดที่โรงแรมได้ก่อน 16:00)",
-          places: [{ name: "ย่านซิ่นอี้ · Xinyi District", zh: "台北信義商圈", driver: false }]
+          places: [{ name: "ถนนหย่งคัง · Yongkang Street", zh: "永康街", driver: false }]
         }
       ]
     },
@@ -2488,53 +2495,56 @@
       id: "D7", effort: 3, zone: "city", date: "2026-12-12", shortDate: "12 ธ.ค.",
       title: "ส. 12 ธ.ค. · เป่ยโถว + ช้อปจงซาน + กลับกรุงเทพฯ",
       conditions: [
-        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ฝากกระเป๋า 08:35 · รับกระเป๋า 15:30" },
+        { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ฝากกระเป๋า 08:20 (ออก 08:30) · รับกระเป๋า 15:30" },
         { icon: "towel", text: "พกผ้าขนหนูผืนเล็กแช่เท้าเป่ยโถว" },
         { icon: "bag", text: "ฝากกระเป๋าที่โรงแรม Dahshin · กลับมารับและแพ็ก 15:30" },
         { icon: "clock", text: "ถึงสนามบิน T2 ~17:15 (ก่อนบิน 3.5 ชม. · บิน 20:45)" }
       ],
       items: [
         {
-          time: "07:30–08:35",
+          time: "07:15–08:20",
           titlePrefix: "อาหารเช้า + เช็กอินออนไลน์ EVA Air + ฝากกระเป๋าโรงแรม",
           mode: { label: "เตรียมเช็กเอาต์", cls: "t-walk" },
           desc: "เช็กอินออนไลน์ล่วงหน้า เช็กเอาต์ฝากกระเป๋าไว้ที่ล็อบบี้โรงแรม Dahshin และพกผ้าขนหนูเล็กติดตัว"
         },
         {
-          time: "08:45–11:45",
+          time: "08:30–11:00",
           titlePrefix: "เป่ยโถว & แช่เท้าอุ่น · Beitou",
           img: "assets/spot-beitou.webp?v=2",
           imgAlt: "ไอน้ำพุร้อนสีมรกตที่ Thermal Valley เป่ยโถว",
           mode: { label: "แท็กซี่ + เดินลงเนิน", cls: "t-taxi" },
           routeStrip: {
-            legs: "แท็กซี่จากโรงแรม (~25–30 น.) ลงจุดบนสุด → เดินลงเนิน (~1 กม.)",
-            meta: "เข้าชมและแช่เท้าฟรีทุกจุด · พิพิธภัณฑ์น้ำพุร้อนปิดปรับปรุง ชมได้เฉพาะด้านนอก · พกผ้าขนหนูผืนเล็ก"
+            legs: "แท็กซี่จากโรงแรม 08:30 ลงจุดบนสุด → เดินลงเนิน (~1 กม.)",
+            meta: "เข้าชมและแช่เท้าฟรีทุกจุด · พกผ้าขนหนูผืนเล็ก"
           },
           stopTitle: "เดินลงเนินตามลำดับ",
           isOrdered: true,
           places: [
-            { name: "หุบเขาน้ำพุร้อน · Thermal Valley", short: "Thermal Valley", zh: "北投地熱谷", role: "ลงรถตรงนี้ · เปิด 09:00", driver: true },
-            { name: "พิพิธภัณฑ์น้ำพุร้อน · Hot Spring Museum", short: "Hot Spring Museum (ชมด้านนอก)", zh: "北投溫泉博物館", role: "ปิดปรับปรุง · ชมและถ่ายรูปภายนอกเท่านั้น", isSub: true, driver: false },
+            { name: "หุบเขาน้ำพุร้อน · Thermal Valley", short: "Thermal Valley", zh: "北投地熱谷", role: "ลงรถตรงนี้", driver: true },
+            { name: "พิพิธภัณฑ์น้ำพุร้อน · Hot Spring Museum", short: "Hot Spring Museum (ชมด้านนอก)", zh: "北投溫泉博物館", role: "ชมด้านนอก", isSub: true, driver: false },
             { name: "ห้องสมุดไม้เป่ยโถว · Beitou Library", zh: "台北市立圖書館北投分館", role: "นั่งพักได้นานขึ้น", isSub: true, driver: false },
-            { name: "บ่อแช่เท้าอุ่น · Fuxing Park", short: "แช่เท้า Fuxing Park", zh: "北投復興公園泡腳池", role: "11:00–11:45 · ฟรี", isSub: true, driver: false }
+            { name: "บ่อแช่เท้าอุ่น · Fuxing Park", short: "แช่เท้า Fuxing Park", zh: "北投復興公園泡腳池", role: "แช่เท้า · ฟรี", isSub: true, driver: false }
           ]
         },
         {
-          time: "11:45–13:15",
-          titlePrefix: "มื้อเที่ยงแถวสถานี Xinbeitou",
-          mode: { label: "เดิน", cls: "t-walk" },
-          desc: "ทานมื้อเที่ยงใกล้สถานี (~1.5 ชม.) ก่อนขึ้น MRT สายแดง 13:15 กลับจงซาน",
+          time: "11:00–13:15",
+          titlePrefix: "กลับจงซาน + มื้อเที่ยง",
+          mode: { label: "MRT ~30–35 น.", cls: "t-mrt-red" },
+          bullets: [
+            { bold: "11:00 MRT Xinbeitou → Beitou", rest: "เปลี่ยนสายแดงไป Zhongshan" },
+            { bold: "มื้อเที่ยงย่านจงซาน", rest: "(11:45–13:15)" }
+          ],
           places: [
             { name: "สถานี Xinbeitou", zh: "捷運新北投站", driver: false }
           ]
         },
         {
-          time: "13:50–15:30",
+          time: "13:15–15:30",
           titlePrefix: "ช้อปย่าน จงซาน–ฉือเฟิง · Zhongshan–Chifeng",
           img: "assets/spot-chifeng.webp",
           imgAlt: "สวนทางเดินและย่านจงซาน–ฉือเฟิง ไทเป",
-          mode: { label: "MRT สายแดง (~30–35 น.)", cls: "t-mrt-red" },
-          desc: "ออก 13:15 กลับจงซาน ซื้อของฝากและนั่งคาเฟ่ (ของที่ซื้อแพ็กโหลดเข้ากระเป๋าใหญ่ที่โรงแรมได้)",
+          mode: { label: "เดิน", cls: "t-walk" },
+          desc: "ซื้อของฝากและนั่งคาเฟ่แบบไม่รีบ (ของที่ซื้อแพ็กโหลดเข้ากระเป๋าใหญ่ที่โรงแรมได้)",
           stopTitle: "จุดแวะในโซนนี้",
           isOrdered: false,
           places: [
@@ -2629,7 +2639,7 @@
       id: "lotus", highlight: true, cat: "แจกเพื่อน",
       title: "แครกเกอร์นูกัตต้นหอม",
       brand: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號",
-      day: "D6 เช้า (ซื้อฝาก)", price: "NT$220 / กล่อง",
+      day: "D6 เย็น (ซื้อฝาก)", price: "NT$220 / กล่อง",
       bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
       img: "assets/shop-lotus.webp",
       note: "เปิด 09:00–19:30 (ขายจนหมดแล้วปิด) รับเฉพาะเงินสดเท่านั้น (จำกัดจำนวนต่อคน)"
@@ -2766,7 +2776,7 @@
     { id: "c-jacket", text: "เสื้อคลุมกันหนาวและเสื้อกันลม (สุริยันจันทราเช้า 12–15°C · เย่หลิ่วและตั้นสุ่ยลมแรง)" },
     { id: "c-shoes", text: "รองเท้าเดินสบายพื้นกันลื่น + ร่มพับ / เสื้อกันฝน (ไทเป-จิ่วเฟิ่นฝนปรอยบ่อย)" },
     { id: "c-towel", text: "ผ้าขนหนูผืนเล็ก (สำหรับเช็ดเท้าหลังแช่เท้าอุ่นที่ Fuxing Park เป่ยโถว เช้า D7)" },
-    { id: "c-cash", text: "เงินสด TWD (ร้าน L'Atelier Lotus D6 และร้านค้าริมทางรับเฉพาะเงินสด)" },
+    { id: "c-cash", text: "เงินสด TWD (ร้าน L'Atelier Lotus เย็น D6 และร้านค้าริมทางรับเฉพาะเงินสด)" },
     { id: "c-easycard", text: "บัตร EasyCard (ซื้อและเติมเงินที่สนามบิน ใช้ขึ้น MRT บัส แท็กซี่ส่วนใหญ่ และร้านสะดวกซื้อ)" },
     { id: "c-bagsize", text: "เช็กอินออนไลน์ EVA Air ล่วงหน้าเช้า D7 (เพื่อใช้ช่อง Bag Drop ที่สนามบิน T2 ได้เร็วขึ้น)" },
     { id: "c-esim", text: "eSIM / โรมมิ่ง และแอป Google Maps + Uber พร้อมใช้งาน" },
