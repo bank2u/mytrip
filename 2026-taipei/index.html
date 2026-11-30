@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ทริปไต้หวัน · 6–12 ธ.ค. 2026</title>
+<meta name="theme-color" content="#14365D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="ไต้หวัน 2026">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇹🇼</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,13 +222,34 @@
   .course-bar[hidden] { display: none; }
 
   /* Now / next strip: lives inside the sticky bar, constant height, never overlays content */
+  .now-row {
+    display: flex;
+    gap: 6px;
+    margin: 4px 4px 2px;
+  }
+  .now-row[hidden] { display: none; }
+  .hotel-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 10px;
+    border: 1.5px solid var(--navy);
+    background: var(--navy);
+    color: var(--paper);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .hotel-btn[hidden] { display: none; }
+  .hotel-btn:hover { background: var(--ink); }
   .now-strip {
     display: flex;
     align-items: center;
     gap: 8px;
-    width: calc(100% - 8px);
-    margin: 4px 4px 2px;
-    min-height: 34px;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
     padding: 4px 10px;
     border: 1.5px solid var(--navy);
     background: var(--paper);
@@ -242,8 +267,8 @@
     background: var(--navy);
   }
   .now-strip.is-live .ns-dot { animation: ns-pulse 1.8s ease-in-out infinite; }
-  .now-strip .ns-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .now-strip .ns-go { flex: none; font-weight: 600; opacity: 0.75; }
+  .now-strip .ns-text { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }
+  .now-strip .ns-go { flex: none; font-weight: 700; }
   @keyframes ns-pulse { 50% { opacity: 0.25; } }
   @media (prefers-reduced-motion: reduce) { .now-strip.is-live .ns-dot { animation: none; } }
 
@@ -1124,6 +1149,10 @@
     gap: 6px;
   }
   .data-row:last-child { border-bottom: none; }
+  .tel-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tel-row .data-label { margin: 0; }
+  .tel-note { font-size: 0.9375rem; color: var(--ink-soft, #464E59); }
+  .tel-btn { flex: none; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1rem; font-weight: 700; color: var(--navy); border-color: var(--navy); }
 
   @media (min-width: 680px) {
     .data-row.cols-2 {
@@ -1784,7 +1813,10 @@
 
   <section class="course-bar" id="course-bar" aria-label="เลือกดูวันเดินทาง">
     <div class="day-rail" id="day-rail" role="navigation" aria-label="ตัวกรองวันเดินทาง"></div>
-    <button class="now-strip" type="button" id="now-strip" hidden></button>
+    <div class="now-row" id="now-row" hidden>
+      <button class="now-strip" type="button" id="now-strip"></button>
+      <button class="hotel-btn driver-btn" type="button" id="hotel-btn" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>โรงแรม</span></button>
+    </div>
   </section>
 
   <main id="main-content">
@@ -2030,6 +2062,7 @@
             { bold: "รับตั๋วกระดาษ HSR", rest: "ที่เคาน์เตอร์ (ใช้พาสปอร์ต 4 เล่ม)" },
             { bold: "ทานมื้อเช้าเบาๆ", rest: "(MOS Burger / 7-11)" }
           ],
+          warn: "ที่ A13 ขึ้นขบวนสีน้ำเงิน (ขบวนธรรมดา) ไป A18 · ห้ามขึ้นขบวนสีม่วง Express ที่เข้าไทเป",
           guideId: "d1-hsr",
           places: [{ name: "HSR Taoyuan Station (A18)", zh: "高鐵桃園站", driver: false }]
         },
@@ -2049,7 +2082,7 @@
           guideId: "d1-bus6670"
         },
         {
-          time: "~11:00–12:30",
+          time: "~11:00–12:15",
           titlePrefix: "ทะเลสาบสุริยันจันทรา · Sun Moon Lake",
           img: "assets/spot-sml.webp",
           imgAlt: "วิวทะเลสาบสุริยันจันทราและเกาะลาลู",
@@ -2146,11 +2179,11 @@
         },
         {
           time: "11:45–14:00",
-          titlePrefix: "หมู่บ้านอิต๋าเช่า · Ita Thao",
+          titlePrefix: "หมู่บ้านอิต้าเส้า · Ita Thao",
           img: "assets/spot-itathao.webp?v=2",
-          imgAlt: "ถนนคนเดินและร้านอาหารในหมู่บ้านอิต๋าเช่า",
+          imgAlt: "ถนนคนเดินและร้านอาหารในหมู่บ้านอิต้าเส้า",
           mode: { label: "เรือ 12–15 น.", cls: "t-bus" },
-          desc: "นั่งเรือต่อมาขึ้นที่อิต๋าเช่า มื้อเที่ยง (~1.5 ชม.) เดินถนนเก่า และชมวิวทางไม้เลียบน้ำสั้นๆ",
+          desc: "นั่งเรือต่อมาขึ้นที่อิต้าเส้า มื้อเที่ยง (~1.5 ชม.) เดินถนนเก่า และชมวิวทางไม้เลียบน้ำสั้นๆ",
           places: [{ name: "Ita Thao", zh: "伊達邵", driver: false }]
         },
         {
@@ -2332,7 +2365,6 @@
         {
           time: "14:30–16:30",
           titlePrefix: "ตั้นสุ่ย & ท่าเรือประมง · Tamsui Fisherman's Wharf",
-          optional: true,
           img: "assets/spot-tamsui.webp?v=2",
           imgAlt: "ทางเดินริมแม่น้ำและท่าเรือตั้นสุ่ย",
           mode: { label: "MRT สายแดง + เรือ", cls: "t-mrt-red" },
@@ -2358,7 +2390,6 @@
         {
           time: "16:45–19:00",
           titlePrefix: "ชมพระอาทิตย์ตกริมน้ำ · โบสถ์ & ถนนเก่าตั้นสุ่ย",
-          optional: true,
           mode: { label: "แท็กซี่ / Red 26 (~10 น.)", cls: "t-taxi" },
           bullets: [
             { bold: "ชมพระอาทิตย์ตก ~17:05", rest: "ที่ริมน้ำ Golden Riverside + ถ่ายรูปโบสถ์ตั้นสุ่ยก่อนมืด (ชมด้านนอก)" },
@@ -2627,7 +2658,8 @@
           places: [
             { name: "SunnyHills Taoyuan T2", zh: "微熱山丘 桃園機場第二航廈", role: "ชั้น 2F ก่อน ตม.", driver: false },
             { name: "Simple Kaffa T2", zh: "興波咖啡超級棧 桃園機場第二航廈", role: "ชั้น 4F หลัง ตม.", isSub: true, driver: false }
-          ]
+          ],
+          warn: "ซื้อ SunnyHills ที่ชั้น 2F ให้เสร็จก่อนผ่าน ตม. (ผ่านแล้วย้อนออกมาไม่ได้)"
         }
       ]
     }
@@ -2655,6 +2687,14 @@
       zone: "จงซาน (เดินจาก MRT Zhongshan ~5 นาที · ห่าง Taipei Main 1 สถานี)",
       hours: "ฝากกระเป๋าที่ล็อบบี้ก่อนเช็กอินได้"
     }
+  ];
+
+  const EMERGENCY = [
+    { label: "ตำรวจ", tel: "110", show: "110" },
+    { label: "รถพยาบาล · ดับเพลิง", tel: "119", show: "119" },
+    { label: "สายด่วนนักท่องเที่ยว 24 ชม.", tel: "0800011765", show: "0800-011-765", note: "พูดอังกฤษได้ · ถามทาง แปลภาษา ของหาย" },
+    { label: "สำนักงานการค้าและเศรษฐกิจไทย ไทเป", tel: "+886227752211", show: "+886 2 2775 2211", note: "ช่วยคนไทย เช่น พาสปอร์ตหาย · จ.–ศ. 09:00–12:00, 14:00–17:00" },
+    { label: "สายด่วนคนไทย (นอกเวลาทำการ)", tel: "+886952238931", show: "+886 952 238 931", note: "เฉพาะเรื่องด่วนเท่านั้น" }
   ];
 
   const SHOP_ITEMS = [
@@ -2813,7 +2853,7 @@
 
   const CHECKLIST_ITEMS = [
     { id: "c-passport", text: "พาสปอร์ตตัวจริง (ใช้ขอ Tax Refund 5% เมื่อช้อป ≥NT$2,000/ร้าน/วัน)" },
-    { id: "c-twac", text: "กรอกใบเข้าเมืองออนไลน์ Taiwan Arrival Card (TWAC) ทุกคนล่วงหน้าภายใน 7 วันก่อนบิน ที่ twac.immigration.gov.tw (ฟรี ไม่มีค่าธรรมเนียม)" },
+    { id: "c-twac", text: "กรอกใบเข้าเมืองออนไลน์ Taiwan Arrival Card (TWAC) ทุกคนภายใน 3 วันก่อนบิน ที่ twac.immigration.gov.tw (ฟรี ไม่มีค่าธรรมเนียม)" },
     { id: "c-jacket", text: "เสื้อคลุมกันหนาวและเสื้อกันลม (สุริยันจันทราเช้า 12–15°C · เย่หลิ่วและตั้นสุ่ยลมแรง)" },
     { id: "c-shoes", text: "รองเท้าเดินสบายพื้นกันลื่น + ร่มพับ / เสื้อกันฝน (ไทเป-จิ่วเฟิ่นฝนปรอยบ่อย)" },
     { id: "c-towel", text: "ผ้าขนหนูผืนเล็ก (สำหรับเช็ดเท้าหลังแช่เท้าอุ่นที่ Fuxing Park เป่ยโถว เช้า D7)" },
@@ -2830,6 +2870,7 @@
 
   const STORAGE_KEY = "taipei-2026-checklist-v1";
   const ROUTE_MODE_KEY = "taipei-2026-route-mode-v1";
+  const SW_IMG_CACHE = "taipei-2026-img-v1";
 
   function getInitialRouteMode() {
     try {
@@ -2854,7 +2895,21 @@
     }
   }
 
-  const todayIso = getTaipeiToday();
+  // D0 (Bangkok departure night) stays "today" past midnight until BR 206 boards:
+  // 02:15 BKK = 03:15 Taipei on the next calendar day.
+  const D0_BOARD_TPE_MIN = 3 * 60 + 15;
+  function nextIso(iso) {
+    const d = new Date(iso + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+  function isD0AfterMidnight() {
+    return getTaipeiToday() === nextIso(DAYS[0].date) && taipeiNowMinutes() < D0_BOARD_TPE_MIN;
+  }
+  function computeTripIso() {
+    return isD0AfterMidnight() ? DAYS[0].date : getTaipeiToday();
+  }
+  const todayIso = computeTripIso();
   const todayDayObj = DAYS.find(d => d.date === todayIso) || null;
   const isDuringTrip = Boolean(todayDayObj);
 
@@ -3119,7 +3174,7 @@
                 ${bodyHtml}
               </div>
               ${actionsHtml}
-              ${!isSimple && item.warn ? `<div class="warn-banner">${ICONS.warn}<span>${esc(item.warn)}</span></div>` : ""}
+              ${item.warn ? `<div class="warn-banner">${ICONS.warn}<span>${esc(item.warn)}</span></div>` : ""}
             </div>
           </div>
         `;
@@ -3171,11 +3226,25 @@
       <h2 class="section-title">ที่พักตลอดทริป</h2>
       <div class="data-grid">${hotelRows}</div>
 
+      <h2 class="section-title">เบอร์ฉุกเฉิน</h2>
+      <div class="data-grid">
+        ${EMERGENCY.map(t => `
+          <div class="data-row">
+            <div class="tel-row">
+              <div class="data-label">${esc(t.label)}</div>
+              <a class="action-btn tel-btn" href="tel:${esc(t.tel)}" aria-label="โทร ${esc(t.label)} ${esc(t.show)}">${esc(t.show)}</a>
+            </div>
+            ${t.note ? `<div class="tel-note">${esc(t.note)}</div>` : ""}
+          </div>
+        `).join("")}
+        <div class="data-row"><div class="tel-note">ถ้าใช้ eSIM แบบเน็ตอย่างเดียว ให้โทรผ่านซิมไทยที่เปิดโรมมิ่ง หรือขอให้โรงแรม/ร้านค้าช่วยโทร · ไต้หวันปิดสัญญาณ 3G แล้ว มือถือที่ไม่รองรับ VoLTE อาจโทร 110/119 ไม่ติด</div></div>
+      </div>
+
       <h2 class="section-title">การเดินทางในไทเป &amp; วันกลับสนามบิน</h2>
       <div class="data-grid">
         <div class="data-row cols-2">
           <div class="data-label">การเดินทางในสุริยันจันทรา (D1–D2)</div>
-          <div>เรือโดยสารวิ่งทวนเข็มนาฬิกาทางเดียว (สุ่ยเซ่อ → วัดเสวียนกวง → อิต๋าเช่า → สุ่ยเซ่อ) ใช้ตั๋วเรือควบคู่กับบัส 6669 แตะบัตร EasyCard</div>
+          <div>เรือโดยสารวิ่งทวนเข็มนาฬิกาทางเดียว (สุ่ยเซ่อ → วัดเสวียนกวง → อิต้าเส้า → สุ่ยเซ่อ) ใช้ตั๋วเรือควบคู่กับบัส 6669 แตะบัตร EasyCard</div>
         </div>
         <div class="data-row cols-2">
           <div class="data-label">แท็กซี่ &amp; Uber ในไทเป</div>
@@ -3387,8 +3456,21 @@
   function computeProgress() {
     if (!todayDayObj) return null;
     // D0 times are Bangkok time (1 h behind Taipei)
-    const now = taipeiNowMinutes() - (todayDayObj.id === "D0" ? 60 : 0);
-    const ranges = todayDayObj.items.map(it => parseRange(it.time));
+    let now = taipeiNowMinutes() - (todayDayObj.id === "D0" ? 60 : 0);
+    if (todayDayObj.id === "D0" && getTaipeiToday() !== todayDayObj.date) now += 1440;
+    // a start far earlier than the previous one means the plan ran past midnight (D0 02:15)
+    let prevStart = -1;
+    const ranges = todayDayObj.items.map(it => {
+      const r = parseRange(it.time);
+      if (!r) return r;
+      if (prevStart >= 0 && r.start < prevStart - 360) {
+        r.start += 1440;
+        if (r.end != null) r.end += 1440;
+      }
+      if (r.end != null && r.end < r.start) r.end += 1440;
+      prevStart = r.start;
+      return r;
+    });
     const status = [];
     let nowIdx = -1, nextIdx = -1;
     todayDayObj.items.forEach((it, i) => {
@@ -3406,13 +3488,29 @@
     return { status, nowIdx, nextIdx };
   }
 
+  function tonightHotel() {
+    if (!todayDayObj || todayDayObj.id === "D0") return null;
+    if (todayDayObj.id === "D7" && taipeiNowMinutes() >= 16 * 60) return null; // checked out, heading to the airport
+    return (todayDayObj.id === "D1" || todayDayObj.id === "D2") ? HOTELS[0] : HOTELS[1];
+  }
+
   function shortTitle(it) { return String(it.titlePrefix).split(" · ")[0]; }
 
   function refreshNow() {
     const strip = document.getElementById("now-strip");
     const show = isDuringTrip && state.tab === "route";
-    strip.hidden = !show;
+    document.getElementById("now-row").hidden = !show;
     if (!isDuringTrip) return;
+    const hotel = tonightHotel();
+    const hotelBtn = document.getElementById("hotel-btn");
+    hotelBtn.hidden = !hotel;
+    if (hotel) {
+      hotelBtn.dataset.zh = hotel.zh;
+      hotelBtn.dataset.addr = hotel.addr;
+      hotelBtn.dataset.sub = hotel.name;
+      hotelBtn.dataset.title = "กลับโรงแรม · ยื่นให้คนขับดู";
+      hotelBtn.setAttribute("aria-label", `กลับโรงแรม ${hotel.name}: ดูชื่อและที่อยู่ภาษาจีน`);
+    }
     const viewingToday = state.viewMode === "focus" && state.activeDay === todayDayObj.id;
     if (viewingToday) {
       const prog = computeProgress();
@@ -3427,9 +3525,20 @@
       if (idx >= 0) {
         const it = todayDayObj.items[idx];
         const label = prog.nowIdx >= 0 ? "ตอนนี้" : "ถัดไป";
-        strip.innerHTML = `<span class="ns-dot" aria-hidden="true"></span><span class="ns-text">${label} · ${esc(it.time)} ${esc(shortTitle(it))}</span><span class="ns-go">ไปที่นี่ ↓</span>`;
+        strip.innerHTML = `<span class="ns-dot" aria-hidden="true"></span><span class="ns-text">${label} · ${esc(it.time)} ${esc(shortTitle(it))}</span><span class="ns-go">ดู ↓</span>`;
       } else {
-        strip.innerHTML = `<span class="ns-dot" aria-hidden="true"></span><span class="ns-text">จบแผนวันนี้แล้ว</span>`;
+        const nd = DAYS[DAYS.indexOf(todayDayObj) + 1];
+        if (nd) {
+          const meet = nd.conditions.find(c => c.meet);
+          const first = nd.items[0];
+          const what = meet ? meet.text : `เริ่ม ${first.time} ${shortTitle(first)}`;
+          const word = todayDayObj.id === "D0" ? "ถัดไป" : "พรุ่งนี้";
+          strip.dataset.mode = "next-day";
+          strip.dataset.day = nd.id;
+          strip.innerHTML = `<span class="ns-dot" aria-hidden="true"></span><span class="ns-text">${word} ${esc(nd.id)} · ${esc(what)}</span><span class="ns-go">ดู →</span>`;
+        } else {
+          strip.innerHTML = `<span class="ns-dot" aria-hidden="true"></span><span class="ns-text">จบทริปแล้ว · เดินทางกลับปลอดภัย</span>`;
+        }
       }
     } else {
       document.querySelectorAll(".ctrl-row.is-past, .ctrl-row.is-now").forEach(r => r.classList.remove("is-past", "is-now"));
@@ -3512,6 +3621,21 @@
     return `<ol class="guide-steps">${stepsHtml}</ol>${sectionsHtml}${warnHtml}`;
   }
 
+  function openDriverDialog(driverBtn) {
+    const zh = driverBtn.dataset.zh;
+    const addr = driverBtn.dataset.addr;
+    const sub = driverBtn.dataset.sub;
+    document.getElementById("driver-dialog-title").textContent = driverBtn.dataset.title || "ชื่อสถานที่ภาษาจีน";
+    document.getElementById("dlg-zh").textContent = zh;
+    document.getElementById("dlg-addr").textContent = addr;
+    document.getElementById("dlg-sub").textContent = sub;
+    document.getElementById("dlg-copy-btn").dataset.copy = addr ? `${zh} ${addr}` : zh;
+    document.getElementById("dlg-map-link").href = mapUrl(zh, addr);
+    driverDialog.showModal();
+  }
+
+  document.getElementById("hotel-btn").addEventListener("click", e => openDriverDialog(e.currentTarget));
+
   document.getElementById("main-content").addEventListener("click", async e => {
     const guideBtn = e.target.closest(".guide-btn");
     if (guideBtn) {
@@ -3526,15 +3650,7 @@
     }
     const driverBtn = e.target.closest(".driver-btn");
     if (driverBtn) {
-      const zh = driverBtn.dataset.zh;
-      const addr = driverBtn.dataset.addr;
-      const sub = driverBtn.dataset.sub;
-      document.getElementById("dlg-zh").textContent = zh;
-      document.getElementById("dlg-addr").textContent = addr;
-      document.getElementById("dlg-sub").textContent = sub;
-      document.getElementById("dlg-copy-btn").dataset.copy = addr ? `${zh} ${addr}` : zh;
-      document.getElementById("dlg-map-link").href = mapUrl(zh, addr);
-      driverDialog.showModal();
+      openDriverDialog(driverBtn);
       return;
     }
 
@@ -3644,12 +3760,40 @@
   }
   refreshNow();
 
-  document.getElementById("now-strip").addEventListener("click", () => {
+  document.getElementById("now-strip").addEventListener("click", e => {
+    const strip = e.currentTarget;
+    if (strip.dataset.mode === "next-day" && strip.dataset.day) {
+      state.viewMode = "focus";
+      state.activeDay = strip.dataset.day;
+      renderDayRail(); renderRoute(); syncHash(); refreshNow();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
     if (todayDayObj) goToday();
   });
 
   setInterval(() => { if (!document.hidden) refreshNow(); }, 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshNow(); });
+
+  // Offline: the service worker keeps the page; warm the cache with every photo once
+  if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+    window.addEventListener("load", () => {
+      const urls = [...new Set([...DAYS.flatMap(d => d.items.map(it => it.img)), ...SHOP_ITEMS.map(it => it.img)].filter(Boolean))];
+      if (!("caches" in window)) return;
+      caches.open(SW_IMG_CACHE).then(c => Promise.all(urls.map(u =>
+        c.match(u).then(hit => hit || c.add(u).catch(() => {}))
+      ))).catch(() => {});
+    }, { once: true });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    // page left open across a day change: reopen on the new trip day
+    if (computeTripIso() !== todayIso && (isDuringTrip || DAYS.some(d => d.date === computeTripIso()))) {
+      location.reload();
+      return;
+    }
+    refreshNow();
+  });
 
   // First open during the trip: land on the current row, unless a day link was given
   if (isDuringTrip && state.tab === "route" && !hashDay) {
