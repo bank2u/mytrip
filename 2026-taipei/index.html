@@ -1423,6 +1423,35 @@
     border-top-color: var(--contour);
   }
 
+  .shop-stores {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .shop-store {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .shop-store-name {
+    min-width: 0;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .shop-store-name strong {
+    color: var(--navy);
+  }
+  .shop-store-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
   .shop-top {
     display: flex;
     gap: 12px;
@@ -2303,13 +2332,13 @@
           bullets: [
             { bold: "มื้อเย็นแบบนั่ง", rest: "(~1.5 ชม.)" },
             { bold: "เดินชมไฟกลางคืน", rest: "โซน MRT Ximen ทางออก 6" },
-            { bold: "แวะซื้อชิมนูกัต Jiavin Bakery", rest: "(เปิด 12:00–19:30)" }
+            { bold: "ลองชิมนูกัต Jiavin Bakery", rest: "(เปิด 12:00–19:30)" }
           ],
           stopTitle: "จุดแวะในโซนนี้",
           isOrdered: false,
           places: [
             { name: "ซีเหมินติง · Ximending", zh: "西門町", role: "ย่านหลัก", driver: true },
-            { name: "นูกัตรสกาแฟ · Jiavin Bakery", short: "Jiavin Bakery", zh: "佳賓餅家 西門店", addr: "台北市萬華區西寧南路76之3號", role: "แวะชิม · ปิด 19:30", isSub: true, driver: false }
+            { name: "ลองชิมนูกัต · Jiavin Bakery", short: "Jiavin Bakery", zh: "佳賓餅家 西門店", addr: "台北市萬華區西寧南路76之3號", role: "ปิด 19:30", isSub: true, driver: false }
           ]
         },
         {
@@ -2485,7 +2514,7 @@
       title: "ศ. 11 ธ.ค. · เมาคง → ย่านซิ่นอี้ → ไทเป 101 → หย่งคัง",
       conditions: [
         { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:10 (ออก 08:15)" },
-        { icon: "cash", text: "พกเงินสดซื้อนูกัต L'Atelier Lotus (ช่วงเย็น)" }
+        { icon: "cash", text: "พกเงินสดซื้อนูกัต 3 ร้าน (ช่วงเย็น)" }
       ],
       items: [
         {
@@ -2546,26 +2575,24 @@
           places: [{ name: "Taipei 101", zh: "台北101", driver: false }]
         },
         {
-          time: "17:35–18:30",
-          titlePrefix: "ซื้อนูกัต L'Atelier Lotus · ย่านหย่งคัง",
+          time: "17:35–18:45",
+          titlePrefix: "ซื้อนูกัต 3 ร้าน · ย่านหย่งคัง",
           mode: { label: "MRT สายแดง → Dongmen", cls: "t-mrt-red" },
-          desc: "MRT Taipei 101 สายแดงตรงไป Dongmen ทางออก 5 เดินเข้าถนนหย่งคัง",
+          desc: "MRT Taipei 101 สายแดงตรงไป Dongmen ทางออก 5 · เงินสด",
+          stopTitle: "ซื้อตามลำดับ",
+          isOrdered: true,
           places: [
-            { name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", driver: false }
-          ],
-          fallback: {
-            tag: "ร้านสำรอง (ถ้า Lotus หมด)",
-            name: "Sweedom · ถนนหย่งคัง",
-            zh: "甜境",
-            addr: "台北市大安區永康街13巷2號"
-          }
+            { name: "นูกัตต้นหอม · L'Atelier Lotus", short: "ต้นหอม · Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號", role: "ไปก่อน · เงินสด", driver: false },
+            { name: "นูกัตกาแฟ · Sweedom", short: "กาแฟ · Sweedom", zh: "甜境", addr: "台北市大安區永康街13巷2號", role: "", driver: false },
+            { name: "นูกัตแครนเบอรี่ · Jiavin Bakery", short: "แครนเบอรี่ · Jiavin", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號", role: "ปิด 19:00", driver: false }
+          ]
         },
         {
-          time: "18:30–20:15",
+          time: "18:45–20:15",
           titlePrefix: "มื้อเย็นย่านหย่งคัง · Yongkang",
           mode: { label: "เดิน + MRT สายแดง", cls: "t-mrt-red" },
           bullets: [
-            { bold: "มื้อเย็นย่านหย่งคัง", rest: "(18:30–20:00)" },
+            { bold: "มื้อเย็นย่านหย่งคัง", rest: "(18:45–20:00)" },
             { bold: "MRT สายแดงตรง Dongmen → Zhongshan", rest: "ถึงโรงแรม ~20:15" }
           ],
           warn: "เตรียมแพ็กของฝากส่วนใหญ่ใส่กระเป๋าใหญ่คืนนี้ (ของที่ซื้อเพิ่มวันพรุ่งนี้ในจงซานยังแพ็กโหลดที่โรงแรมได้ก่อน 16:00)",
@@ -2727,13 +2754,18 @@
       note: "ถนนตี๋ฮว่า: 高建桶店 (เลขที่ 204 · 09:00–20:00) และ 印花樂 (เลขที่ 248 · 10:00–18:00) น้ำหนักเบา พับแบนในกระเป๋าได้"
     },
     {
-      id: "lotus", highlight: true, cat: "แจกเพื่อน",
-      title: "แครกเกอร์นูกัตต้นหอม",
-      brand: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號",
-      day: "D6 เย็น (ซื้อฝาก)", price: "NT$220 / กล่อง",
+      id: "nougat", highlight: true, cat: "แจกเพื่อน",
+      title: "แครกเกอร์นูกัต 3 ร้าน",
+      brand: "ถนนหย่งคัง", zh: "永康街",
+      day: "D6 เย็น หย่งคัง", price: "~NT$220–280 / กล่อง",
       bag: "check", bagLabel: "โหลด (หรือถือระวังแตก)",
       img: "assets/shop-lotus.webp",
-      note: "เปิด 09:00–19:30 (ขายจนหมดแล้วปิด) รับเฉพาะเงินสดเท่านั้น (จำกัดจำนวนต่อคน)"
+      shops: [
+        { flavor: "ต้นหอม", name: "L'Atelier Lotus", zh: "甜滿", addr: "台北市大安區永康街31巷10號" },
+        { flavor: "กาแฟ", name: "Sweedom", zh: "甜境", addr: "台北市大安區永康街13巷2號" },
+        { flavor: "แครนเบอรี่", name: "Jiavin Bakery", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號" }
+      ],
+      note: "เงินสด · Lotus ขายหมดแล้วปิด ไปร้านนี้ก่อน · Jiavin ปิด 19:00"
     },
     {
       id: "tea", highlight: true, cat: "ฝากผู้ใหญ่",
@@ -2752,15 +2784,6 @@
       bag: "carry", bagLabel: "ถือขึ้นเครื่องได้",
       img: "assets/shop-cookie886.webp",
       note: "เปิด 12:30–20:30 รสออริจินัล/ช็อกโกแลต/ชาดำ เนื้อร่วนนุ่มแนะนำถือขึ้นเครื่อง"
-    },
-    {
-      id: "nougat", highlight: true, cat: "แจกเพื่อน",
-      title: "นูกัตรสกาแฟ",
-      brand: "Jiavin Bakery", zh: "佳賓餅家", addr: "台北市大安區永康街2-3號",
-      day: "D3 ซีเหมิน (ชิม) · D6 หย่งคัง", price: "NT$200–580",
-      bag: "carry", bagLabel: "ถือขึ้นเครื่องได้",
-      img: "assets/shop-nougat.webp",
-      note: "มีสาขาที่ซีเหมินติง (西寧南路76之3號 · ทุกวัน 12:00–19:30) และถนนหย่งคัง (MRT Dongmen ทางออก 5 · อ.–อา. 09:00–19:00)"
     },
     {
       id: "eggroll", highlight: true, cat: "แจกเพื่อน",
@@ -3307,12 +3330,20 @@
               <div class="shop-brand-row">${esc(item.brand)}</div>
             </div>
           </div>
+          ${item.shops ? `<ul class="shop-stores">${item.shops.map(s => `
+            <li class="shop-store">
+              <span class="shop-store-name"><strong>${esc(s.flavor)}</strong> ${esc(s.name)}</span>
+              <span class="shop-store-actions">
+                <button type="button" class="zh-chip driver-btn" data-zh="${esc(s.zh)}" data-addr="${esc(s.addr || "")}" data-sub="${esc(s.name)}" aria-label="ดูชื่อภาษาจีน ${esc(s.name)} (${esc(s.zh)})"><span lang="zh-Hant">${esc(s.zh)}</span></button>
+                <a class="map-icon-btn" href="${mapUrl(s.zh, s.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(s.name)}" title="เปิด Google Maps">${ICONS.map}</a>
+              </span>
+            </li>`).join("")}</ul>` : `
           <div class="place-bar" style="margin-top:0;">
             <button type="button" class="zh-chip driver-btn" data-zh="${esc(item.zh)}" data-addr="${esc(item.addr || "")}" data-sub="${esc(item.brand)}" aria-label="ดูชื่อภาษาจีน ${esc(item.brand)} (${esc(item.zh)})">
               <span lang="zh-Hant">${esc(item.zh)}</span>
             </button>
             <a class="map-icon-btn" href="${mapUrl(item.zh, item.addr)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด Google Maps ${esc(item.brand)}" title="เปิด Google Maps">${ICONS.map}</a>
-          </div>
+          </div>`}
           <div class="shop-meta">
             <span class="day-tag">${esc(item.day)}</span>
             <span class="price-tag">${esc(item.price)}</span>
