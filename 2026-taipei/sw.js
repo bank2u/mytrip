@@ -42,6 +42,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
+  // expense/ has its own service worker; never cache it as the trip page
+  if (url.pathname.includes("/expense/")) return;
   if (req.mode === "navigate" && url.href.startsWith(self.registration.scope)) {
     const net = pageFromNetwork(req);
     // slow roaming: fall back to the saved page after 4 s, keep waiting if there is none
