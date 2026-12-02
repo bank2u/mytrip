@@ -2352,8 +2352,8 @@
         {
           time: "11:40–13:15",
           titlePrefix: "มื้อเที่ยงย่านจงซาน · Zhongshan",
-          mode: { label: "แท็กซี่ (~10–12 น.)", cls: "t-taxi" },
-          desc: "ทานมื้อเที่ยงร้านนั่งสบายใกล้โรงแรม (~1.5 ชม.)",
+          mode: { label: "MRT น้ำเงิน → เขียว (~15–20 น.)", cls: "t-mrt-green" },
+          desc: "MRT Longshan Temple สายน้ำเงินไป Ximen (1 สถานี) เปลี่ยนสายเขียวไป Zhongshan (2 สถานี) แล้วทานมื้อเที่ยงร้านนั่งสบายใกล้โรงแรม (~1.5 ชม.)",
           places: [{ name: "ย่านจงซาน · Zhongshan", zh: "捷運中山站", driver: true }]
         },
         {
@@ -2505,24 +2505,34 @@
           places: [{ name: "Zhinan Temple", zh: "指南宮", driver: false }]
         },
         {
-          time: "10:15–13:00",
+          time: "10:15–12:05",
           titlePrefix: "เมาคง · Maokong",
           img: "assets/spot-maokong.webp",
           imgAlt: "กระเช้าเมาคงเหนือเนินเขาและป่าไม้",
           mode: { label: "กระเช้าเมาคง", cls: "t-bus" },
           bullets: [
             { bold: "จิบชาชมวิว", rest: "(10:15–11:30)" },
-            { bold: "มื้อเที่ยงบนเขา", rest: "(11:30–13:00 · ตัวเลือกเสริม: ลงมากินย่านซิ่นอี้ได้)" }
+            { bold: "กระเช้าลงไป Taipei Zoo", rest: "(11:30–12:05)" }
           ],
           places: [{ name: "Maokong", zh: "貓空", driver: false }]
         },
         {
-          time: "14:15–15:40",
+          time: "12:05–12:35",
+          titlePrefix: "รถเมล์ไปย่านซิ่นอี้",
+          mode: { label: "รถเมล์ (~15–20 น.)", cls: "t-bus" },
+          desc: "ป้ายหน้าสถานีกระเช้า ขึ้นสาย 南環幹線 หรือ 棕18 (คันไหนมาก่อน) ลงป้าย 捷運台北101/世貿站 · ถ้ารอเกิน 15 นาที เรียกแท็กซี่แทน",
+          places: [{ name: "ป้ายรถเมล์ 貓纜動物園站", zh: "貓纜動物園站", driver: false }]
+        },
+        {
+          time: "12:40–15:40",
           titlePrefix: "ย่านซิ่นอี้ · Xinyi Shopping District",
           img: "assets/spot-xinyi.webp?v=2",
           imgAlt: "ย่านซิ่นอี้และตึก Tao Zhu Yin Yuan ไทเป",
-          mode: { label: "กระเช้าลง 13:00 + แท็กซี่", cls: "t-taxi" },
-          desc: "เดินช้อปปิ้งทางเชื่อมห้างย่านซิ่นอี้และพักคาเฟ่ (~1.5 ชม.)",
+          mode: { label: "เดิน", cls: "t-walk" },
+          bullets: [
+            { bold: "มื้อเที่ยงร้านนั่งในห้าง", rest: "(12:40–13:50)" },
+            { bold: "เดินช้อปทางเชื่อมห้างและพักคาเฟ่", rest: "(13:50–15:40)" }
+          ],
           places: [{ name: "Xinyi District", zh: "台北信義商圈", driver: true }]
         },
         {
