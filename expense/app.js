@@ -17,6 +17,7 @@
 
   const MAIN = trip.splits[0].id;
   const GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+  const CHART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>';
   const DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m17 9-6 6M11 9l6 6"/></svg>';
 
   // ---------- markup ----------
@@ -27,6 +28,7 @@
     <div class="top-row">
       <h1>${esc(trip.title)}</h1>
       <button class="pill" id="syncPill" data-state="ok"><span class="dot"></span><span id="syncText">ซิงก์แล้ว</span></button>
+      <button class="gear" id="sumBtn" aria-label="สรุป">${CHART}</button>
       <button class="gear" id="gearBtn" aria-label="ตั้งค่า">${GEAR}</button>
     </div>
     <div class="stats">
@@ -82,6 +84,13 @@
     <div class="ver" id="ver"></div>
   </div>
 </div>
+<div class="panel" id="summary" hidden role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+  <div class="panel-top">
+    <h2 id="sumTitle">สรุป</h2>
+    <button class="close" id="sumClose" aria-label="ปิด">✕</button>
+  </div>
+  <div class="panel-body" id="sumBody"></div>
+</div>
 <div class="toast" id="toast" hidden><span id="toastText"></span><button id="toastBtn" hidden></button></div>`;
   while (root.firstChild) document.body.appendChild(root.firstChild);
 
@@ -90,7 +99,7 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* full or blocked */ } };
 
-  let cfg = load(K.cfg, {});        // { url, token, by, sheet, server: { url, info, ok, problem, warnings } }
+  let cfg = load(K.cfg, {});        // { url, token, by, sheet, backend }
   let store = load(K.store, {});    // id -> entry as last seen on the server
   let outbox = load(K.outbox, {});  // id -> entry waiting to be sent
   let syncing = false, syncAgain = false, lastError = '', rejected = [];
@@ -109,8 +118,6 @@
   const catIc = id => (trip.cats.find(c => c.id === id) || { icon: '•' }).icon;
   const splitLabel = id => (C.splitOf(trip, id) || { label: id }).label;
   const splitIcon = id => ((C.splitOf(trip, id) || { n: 1 }).n === 1 ? '👤 ' : '👥 ');
-  /** Server compatibility as last seen for the current URL; null = not checked yet. */
-  const server = () => (cfg.server && cfg.server.url === cfg.url ? cfg.server : null);
 
   // ---------- controls ----------
   $('cats').innerHTML = trip.cats.map(c =>
@@ -225,7 +232,7 @@
     $('statTrip').textContent = fmt(t.trip);
     if (!items.length) { $('list').innerHTML = '<div class="empty">ยังไม่มีรายการ</div>'; return; }
     $('list').innerHTML = C.groupByDay(items).map(g =>
-      `<div class="day-h"><span>${g.date === today ? 'วันนี้ · ' : ''}${esc(thaiDate(g.date))}</span><span class="amt">${fmt(g.total)}</span></div>` +
+      `<div class="day-h" data-date="${esc(g.date)}"><span>${g.date === today ? 'วันนี้ · ' : ''}${esc(thaiDate(g.date))}</span><span class="amt">${fmt(g.total)}</span></div>` +
       g.items.map(x => `
         <div class="item${x.cancelled ? ' cancelled' : ''}" data-id="${esc(x.id)}">
           <span class="ic" aria-hidden="true">${esc(catIc(x.cat))}</span>
@@ -255,14 +262,11 @@
   });
 
   // ---------- sync ----------
-  const PROBLEM = {
-    app_old: { pill: 'แอปเก่า · แตะเพื่อโหลดใหม่', text: 'Script ใหม่กว่าแอปนี้ โหลดหน้าใหม่ (ปิดแล้วเปิดแอปอีกครั้ง) รายการที่จดไว้ยังอยู่ในเครื่อง' },
-    backend_old: { pill: 'Script เก่า', text: 'Apps Script ของ Sheet นี้เก่าเกินไปสำหรับแอปนี้ ต้องวาง backend.gs ตัวใหม่แล้ว Deploy เวอร์ชันใหม่ รายการที่จดไว้ยังอยู่ในเครื่อง' },
-    wrong_trip: { pill: 'Sheet ผิดทริป', text: 'Web app URL นี้เป็นของทริปอื่น ตรวจลิงก์ตั้งค่าอีกครั้ง' },
-  };
+  const WRONG_TRIP = 'Web app URL นี้เป็นของทริปอื่น ตรวจลิงก์ตั้งค่าอีกครั้ง รายการที่จดไว้ยังอยู่ในเครื่อง';
 
   function queue(entry) {
-    outbox = C.enqueue(outbox, entry);
+    const s = C.splitOf(trip, entry.split);
+    outbox = C.enqueue(outbox, Object.assign({}, entry, { n: s ? s.n : 1 }));
     save(K.outbox, outbox);
     renderList(); renderPill();
     sync();
@@ -270,13 +274,11 @@
 
   function renderPill() {
     const n = Object.keys(outbox).length;
-    const srv = server();
     let state = 'ok', text = 'ซิงก์แล้ว';
     if (!cfg.url || !cfg.token) { state = 'error'; text = 'ยังไม่ได้ตั้งค่า'; }
     else if (syncing) { state = 'syncing'; text = n ? `กำลังส่ง ${n}` : 'กำลังโหลด'; }
     else if (lastError === 'unauthorized') { state = 'error'; text = 'รหัสลับไม่ถูก'; }
-    else if (PROBLEM[lastError]) { state = 'error'; text = PROBLEM[lastError].pill; }
-    else if (srv && !srv.ok) { state = 'error'; text = PROBLEM[srv.problem].pill; }
+    else if (lastError === 'wrong_trip') { state = 'error'; text = 'Sheet ผิดทริป'; }
     else if (rejected.length) { state = 'error'; text = `ส่งไม่ผ่าน ${rejected.length}`; }
     else if (n) { state = 'pending'; text = `รอส่ง ${n}`; }
     else if (lastError) { state = 'pending'; text = 'ออฟไลน์'; }
@@ -284,64 +286,40 @@
     $('syncText').textContent = text;
   }
 
-  async function post(puts) {
+  async function sync() {
+    if (!cfg.url || !cfg.token) { renderPill(); return; }
+    if (syncing) { syncAgain = true; return; }
+    syncing = true; renderPill();
+    const sent = Object.keys(outbox).map(k => Object.assign({}, outbox[k]));
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 20000);
     try {
       const res = await fetch(cfg.url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ token: cfg.token, api: C.API.current, app: C.APP_VERSION, trip: trip.id, puts: puts }),
+        body: JSON.stringify({ token: cfg.token, app: C.APP_VERSION, trip: trip.id, puts: sent }),
         signal: ctrl.signal,
       });
-      return await res.json();
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  /** Record what the backend says about itself; false if we must not send to it. */
-  function checkReply(data) {
-    const chk = C.checkServer(trip, data);
-    cfg = Object.assign({}, cfg, { server: { url: cfg.url, info: chk.info, ok: chk.ok, problem: chk.problem, warnings: chk.warnings } });
-    save(K.cfg, cfg);
-    return chk.ok;
-  }
-
-  async function sync() {
-    if (!cfg.url || !cfg.token) { renderPill(); return; }
-    if (syncing) { syncAgain = true; return; }
-    syncing = true; renderPill();
-    try {
-      // Unknown or refused backend: ask it about itself with an empty request
-      // first, so no entry is written to a Sheet this app cannot work with.
-      const srv = server();
-      if (!srv || !srv.ok) {
-        const probe = await post([]);
-        if (!probe.ok) throw new Error(probe.error || 'error');
-        if (!checkReply(probe)) throw new Error(server().problem);
-      }
-      const sent = Object.keys(outbox).map(k => Object.assign({}, outbox[k]));
-      const data = await post(sent);
+      const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'error');
-      if (!checkReply(data)) throw new Error(server().problem);
       const r = C.applySync(outbox, sent, data);
       store = r.store; outbox = r.outbox; rejected = r.rejected;
-      save(K.store, store); save(K.outbox, outbox);
+      cfg = Object.assign({}, cfg, { backend: data.backend || '1.x' });
+      save(K.store, store); save(K.outbox, outbox); save(K.cfg, cfg);
       lastError = '';
     } catch (err) {
       lastError = String((err && err.message) || err);
     } finally {
+      clearTimeout(timer);
       syncing = false;
       renderPill(); renderList();
+      if (!$('summary').hidden) renderSummary();
       if (syncAgain) { syncAgain = false; sync(); }
     }
   }
 
   $('syncPill').addEventListener('click', () => {
-    if (!cfg.url) openSettings();
-    else if (lastError === 'app_old') location.reload();
-    else if (lastError && PROBLEM[lastError]) openSettings();
+    if (!cfg.url || lastError === 'wrong_trip' || lastError === 'unauthorized') openSettings();
     else sync();
   });
   window.addEventListener('online', sync);
@@ -360,17 +338,60 @@
     toastTimer = setTimeout(() => { $('toast').hidden = true; }, 4000);
   }
 
+  // ---------- summary ----------
+  let sumDay = null;   // selected date, or null for the whole trip
+  const home = n => (showHome ? ` ≈ ${trip.homeSymbol}${Math.round(n * trip.rate).toLocaleString('en-US')}` : '');
+  const bars = (rows, max, label, attr) => rows.map(r => `
+      <${attr ? 'button' : 'div'} class="bar-row${attr && r.key === sumDay ? ' on' : ''}"${attr ? ` data-day="${esc(r.key)}"` : ''}>
+        <span class="bar-label">${label(r)}</span>
+        <span class="bar-track"><span class="bar" style="width:${max ? Math.max(2, r.total / max * 100) : 0}%"></span></span>
+        <span class="bar-val">${fmt(r.total)}</span>
+      </${attr ? 'button' : 'div'}>`).join('');
+
+  function renderSummary() {
+    const items = C.view(store, outbox);
+    const s = C.summary(trip, items, sumDay);
+    if (!s.days.length) { $('sumBody').innerHTML = '<div class="empty">ยังไม่มีรายการ</div>'; return; }
+    if (sumDay && !s.days.some(d => d.date === sumDay)) { sumDay = null; return renderSummary(); }
+    const today = todayHere();
+    const dayMax = Math.max(...s.days.map(d => d.total));
+    const catMax = s.cats.length ? s.cats[0].total : 0;
+    $('sumBody').innerHTML = `
+      <div class="hero">
+        <div><small>ทั้งทริป</small><b>${fmt(s.total)}</b><span>${esc(home(s.total))}</span></div>
+        <div><small>ต่อคน (ไม่รวมของส่วนตัว)</small><b>${fmt(s.perHead)}</b><span>${esc(home(s.perHead))}</span></div>
+      </div>
+      <h3>รายวัน <small>แตะวันเพื่อดูแยกหมวด</small></h3>
+      <div class="bars">${bars(s.days.map(d => ({ key: d.date, total: d.total })), dayMax,
+        r => esc((r.key === today ? 'วันนี้ ' : '') + thaiDate(r.key)), true)}</div>
+      <h3>ตามหมวด · ${sumDay ? esc(thaiDate(sumDay)) : 'ทั้งทริป'}</h3>
+      <div class="bars">${bars(s.cats.map(c => ({ key: c.id, total: c.total })), catMax,
+        r => `<span aria-hidden="true">${esc(catIc(r.key))}</span> ${esc(r.key)}`, false)}</div>
+      ${sumDay ? `<button class="btn ghost" id="sumGo">ดูรายการวันที่ ${esc(thaiDate(sumDay))}</button>` : ''}
+      <p class="note-s">ตัวเลขจากรายการในเครื่องนี้ ไม่รวมค่าที่จ่ายล่วงหน้า ยอดเต็มดูใน Google Sheet</p>`;
+  }
+
+  $('sumBtn').addEventListener('click', () => { sumDay = null; renderSummary(); $('summary').hidden = false; });
+  $('sumClose').addEventListener('click', () => { $('summary').hidden = true; });
+  $('sumBody').addEventListener('click', e => {
+    if (e.target.closest('#sumGo')) {
+      const day = sumDay;
+      $('summary').hidden = true;
+      const h = document.querySelector(`.day-h[data-date="${day}"]`);
+      if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const b = e.target.closest('[data-day]'); if (!b) return;
+    sumDay = sumDay === b.dataset.day ? null : b.dataset.day;
+    renderSummary();
+  });
+
   // ---------- settings ----------
   function renderAbout() {
-    const srv = server();
-    const lines = [`แอป ${C.APP_VERSION} · API ${C.API.current} · ${trip.id}`];
-    if (srv) lines.push(`Script ${srv.info.backend} · API ${srv.info.api} · Sheet v${srv.info.schema}${srv.info.trip ? ' · ' + srv.info.trip : ''}`);
-    $('ver').innerHTML = lines.map(esc).join('<br>');
+    $('ver').innerHTML = [`แอป ${C.APP_VERSION} · ${trip.id}`].concat(cfg.backend ? [`Script ${cfg.backend}`] : []).map(esc).join('<br>');
     const warns = [];
-    const problem = PROBLEM[lastError] ? lastError : (srv && !srv.ok ? srv.problem : '');
-    if (problem) warns.push(PROBLEM[problem].text);
-    if (srv) warns.push(...srv.warnings);
-    if (rejected.length) warns.push(`มี ${rejected.length} รายการที่ Sheet ไม่รับ (หมวดหรือวิธีหารไม่ตรงกับ Sheet) ยังเก็บไว้ในเครื่อง`);
+    if (lastError === 'wrong_trip') warns.push(WRONG_TRIP);
+    if (rejected.length) warns.push(`มี ${rejected.length} รายการที่ Sheet ไม่รับ ยังเก็บไว้ในเครื่อง`);
     $('warns').innerHTML = warns.map(w => `<div>${esc(w)}</div>`).join('');
     $('warns').hidden = !warns.length;
   }
@@ -414,7 +435,7 @@
     await sync();
     renderAbout();
     if (lastError === 'unauthorized') { msg.className = 'msg err'; msg.textContent = 'รหัสลับไม่ถูก'; return; }
-    if (PROBLEM[lastError]) { msg.className = 'msg err'; msg.textContent = PROBLEM[lastError].pill; return; }
+    if (lastError === 'wrong_trip') { msg.className = 'msg err'; msg.textContent = 'Sheet ผิดทริป'; return; }
     if (lastError) { msg.className = 'msg err'; msg.textContent = 'ยังเชื่อมต่อไม่ได้ ตอนนี้จดเก็บไว้ในเครื่องก่อนได้'; setTimeout(() => { $('settings').hidden = true; }, 1500); return; }
     msg.className = 'msg ok'; msg.textContent = 'เชื่อมต่อแล้ว ✓';
     if ($('warns').hidden) setTimeout(() => { $('settings').hidden = true; }, 600);

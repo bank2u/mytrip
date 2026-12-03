@@ -8,17 +8,7 @@
   'use strict';
 
   /** Version of this app (expense/core.js + app.js + app.css). Bump on every change. */
-  const APP_VERSION = '2.0.0';
-  /**
-   * Request/response format between the app and backend.gs ("API").
-   * - The app sends `api: current` with every request. A backend that can no
-   *   longer serve that API refuses with error "app_old" (reload the page).
-   * - The backend reports its own `api`. Below `minBackend` the app stops
-   *   sending ("backend_old": paste the new backend.gs and deploy).
-   * Bump `current` only when the format changes; a backend that does not
-   * report `api` is the first Taipei 2026 one, which speaks API 1.
-   */
-  const API = { current: 1, minBackend: 1 };
+  const APP_VERSION = '3.0.0';
   const MAX_DIGITS = 7;
 
   // ---------------------------------------------------------------- trip config
@@ -149,45 +139,40 @@
     return { url: u, token: t, sheet: p.get('s') || '' };
   }
 
-  // ---------------------------------------------------------------- compatibility
+  // ---------------------------------------------------------------- summary screen
 
   /**
-   * Read the version block a backend sends with every reply and decide whether
-   * this app can work with it.
-   *   ok: false  -> stop sending (entries stay on the phone), show `problem`
-   *   warnings   -> keep working, show them in settings
+   * Numbers for the summary screen, from the entries on this phone (works
+   * offline). `day` limits the category breakdown to one date.
+   *   days:     [{ date, total }] oldest first
+   *   cats:     [{ id, total }] largest first, only categories with spending
+   *   total:    whole trip
+   *   perHead:  what one person on our side pays: every shared entry ÷ its
+   *             split size; personal entries left out
    */
-  function checkServer(trip, data) {
-    const info = {
-      api: Number(data && data.api) || 1,
-      backend: (data && data.backend) || '1.x',
-      schema: Number(data && data.schema) || 1,
-      trip: (data && data.trip) || '',
+  function summary(trip, entries, day) {
+    const live = entries.filter(x => !x.cancelled);
+    const byDay = {}, byCat = {};
+    let total = 0, perHead = 0;
+    live.forEach(x => {
+      total += x.amount;
+      byDay[x.date] = (byDay[x.date] || 0) + x.amount;
+      const s = splitOf(trip, x.split);
+      if (s && s.n > 1) perHead += x.amount / s.n;
+      if (!day || x.date === day) byCat[x.cat] = (byCat[x.cat] || 0) + x.amount;
+    });
+    const order = trip.cats.map(c => c.id);
+    return {
+      total: total,
+      perHead: perHead,
+      days: Object.keys(byDay).sort().map(d => ({ date: d, total: byDay[d] })),
+      cats: Object.keys(byCat).map(id => ({ id: id, total: byCat[id] }))
+        .sort((a, b) => b.total - a.total || order.indexOf(a.id) - order.indexOf(b.id)),
     };
-    const out = { ok: true, problem: '', warnings: [], info: info };
-    if (info.api < API.minBackend) {
-      out.ok = false;
-      out.problem = 'backend_old';
-    }
-    if (info.trip && info.trip !== trip.id) {
-      out.ok = false;
-      out.problem = out.problem || 'wrong_trip';
-    }
-    // A backend that reports its lists: anything the page offers but the Sheet
-    // would refuse is worth a warning before money gets logged against it.
-    if (data && Array.isArray(data.cats)) {
-      trip.cats.filter(c => data.cats.indexOf(c.id) < 0)
-        .forEach(c => out.warnings.push('หมวด "' + c.id + '" ไม่มีใน Sheet'));
-    }
-    if (data && Array.isArray(data.splits)) {
-      trip.splits.filter(s => data.splits.indexOf(s.id) < 0)
-        .forEach(s => out.warnings.push('วิธีหาร "' + s.id + '" ไม่มีใน Sheet'));
-    }
-    return out;
   }
 
   return {
-    APP_VERSION, API, normalizeTrip, today, pressKey, splitOf, perPerson, nextSplit,
-    view, totals, groupByDay, enqueue, applySync, parseSetupHash, checkServer,
+    APP_VERSION, normalizeTrip, today, pressKey, splitOf, perPerson, nextSplit,
+    view, totals, groupByDay, enqueue, applySync, parseSetupHash, summary,
   };
 });
