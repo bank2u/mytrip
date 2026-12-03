@@ -232,8 +232,10 @@
   // ---------- list ----------
   function renderList() {
     const today = todayHere();
-    const items = C.view(store, outbox);
-    const t = C.totals(trip, items, today);
+    const all = C.view(store, outbox);
+    const t = C.totals(trip, all, today);
+    // Deleted entries stay in the Sheet (column ยกเลิก) but leave the phone's list; the toast offers undo.
+    const items = all.filter(x => !x.cancelled);
     $('statToday').textContent = fmt(t.today);
     $('statPer').textContent = fmt(t.todayPer);
     $('statTrip').textContent = fmt(t.trip);

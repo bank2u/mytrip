@@ -19,7 +19,8 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { background: var(--canvas); }
+/* The page behind the iPhone status bar takes this colour: match the header. */
+html { background: var(--primary); }
 body {
   margin: 0;
   background: var(--canvas);
