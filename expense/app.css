@@ -20,14 +20,13 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: var(--paper); }
-/* iPhone home-screen app: iOS draws its own light fade behind the status bar
-   and ignores the page's status-bar style. Give that strip a solid light
-   colour so the clock stays readable, and start the app below it. */
-body { padding-top: env(safe-area-inset-top); }
-body::before {
-  content: ''; position: fixed; z-index: 40; top: 0; left: 0; right: 0;
-  height: env(safe-area-inset-top); background: var(--paper);
-}
+/* iPhone home-screen app (iOS 26+): iOS frosts the status bar and the top of
+   the page UNLESS a full-width, opaque, fixed or sticky element sits at the
+   very top; then it paints the status bar in that element's background-color
+   (theme-color and the status-bar-style meta do not matter). So the title row
+   (.top) and each panel's title (.panel-top) are sticky, opaque and full width.
+   Keep it that way: no backdrop-filter, no transparency, nothing narrow and
+   fixed at top centre. Trip pages must not use the status-bar-style meta. */
 body {
   margin: 0;
   background: var(--canvas);
@@ -46,18 +45,24 @@ button { cursor: pointer; background: none; border: none; padding: 0; touch-acti
 .app {
   max-width: 480px;
   margin: 0 auto;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   background: var(--paper);
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 
-/* Top bar */
+/* Top bar: the title row stays on screen (see the iPhone note above); the
+   totals under it scroll away. */
 .top {
-  background: var(--primary);
+  position: sticky; top: 0; z-index: 10;
+  background-color: var(--primary);
   color: #fff;
-  padding: 8px 16px 9px;
-  border-bottom: 3px solid var(--accent);
+  padding: calc(8px + env(safe-area-inset-top)) 16px 2px;
   background-image: var(--top-image, none); background-size: cover; background-position: center;
+}
+.top-stats {
+  background: var(--primary); color: #fff;
+  padding: 0 16px 9px;
+  border-bottom: 3px solid var(--accent);
 }
 .top-row { display: flex; align-items: center; gap: 8px; }
 .top h1 { font-size: 16px; font-weight: 600; margin: 0; flex: 1; }
@@ -74,7 +79,7 @@ button { cursor: pointer; background: none; border: none; padding: 0; touch-acti
 @keyframes blink { 50% { opacity: .3; } }
 .gear { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: #fff; }
 .gear svg { width: 20px; height: 20px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 6px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 4px; }
 .stat { padding: 0 12px; border-left: 1px solid rgba(255,255,255,.28); }
 .stat:first-child { padding-left: 0; border-left: none; }
 .stat small { display: block; font-size: 12px; line-height: 1.3; color: var(--on-primary-soft); }
@@ -194,11 +199,11 @@ button { cursor: pointer; background: none; border: none; padding: 0; touch-acti
 .toast button { color: #FFD27A; font-weight: 700; padding: 4px 0; }
 
 /* Summary screen */
-.panel { position: fixed; inset: env(safe-area-inset-top) 0 0; z-index: 25; background: var(--canvas); overflow-y: auto; }
+.panel { position: fixed; inset: 0; z-index: 25; background: var(--canvas); overflow-y: auto; }
 .panel-top {
   position: sticky; top: 0; display: flex; align-items: center; gap: 8px;
   max-width: 480px; margin: 0 auto; background: var(--primary); color: #fff;
-  padding: 10px 16px; border-bottom: 3px solid var(--accent);
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 3px solid var(--accent);
 }
 .panel-top h2 { flex: 1; margin: 0; font-size: 17px; }
 .panel-top .close { color: #fff; font-size: 20px; width: 40px; height: 40px; }

@@ -31,12 +31,14 @@
       <button class="gear" id="sumBtn" aria-label="สรุป">${CHART}</button>
       <button class="gear" id="gearBtn" aria-label="ตั้งค่า">${GEAR}</button>
     </div>
+  </header>
+  <div class="top-stats">
     <div class="stats">
       <div class="stat"><small>วันนี้ รวม</small><b id="statToday"></b></div>
       <div class="stat"><small>เฉลี่ยต่อคนวันนี้</small><b id="statPer"></b></div>
       <div class="stat"><small>ทั้งทริป รวม</small><b id="statTrip"></b></div>
     </div>
-  </header>
+  </div>
   <main>
     <section class="entry" aria-label="จดรายการ">
       <div class="editing-bar" id="editBar" hidden>
