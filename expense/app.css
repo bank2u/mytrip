@@ -19,8 +19,15 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-/* The page behind the iPhone status bar takes this colour: match the header. */
-html { background: var(--primary); }
+html { background: var(--paper); }
+/* iPhone home-screen app: iOS draws its own light fade behind the status bar
+   and ignores the page's status-bar style. Give that strip a solid light
+   colour so the clock stays readable, and start the app below it. */
+body { padding-top: env(safe-area-inset-top); }
+body::before {
+  content: ''; position: fixed; z-index: 40; top: 0; left: 0; right: 0;
+  height: env(safe-area-inset-top); background: var(--paper);
+}
 body {
   margin: 0;
   background: var(--canvas);
@@ -48,7 +55,7 @@ button { cursor: pointer; background: none; border: none; padding: 0; touch-acti
 .top {
   background: var(--primary);
   color: #fff;
-  padding: calc(8px + env(safe-area-inset-top)) 16px 9px;
+  padding: 8px 16px 9px;
   border-bottom: 3px solid var(--accent);
   background-image: var(--top-image, none); background-size: cover; background-position: center;
 }
@@ -187,11 +194,11 @@ button { cursor: pointer; background: none; border: none; padding: 0; touch-acti
 .toast button { color: #FFD27A; font-weight: 700; padding: 4px 0; }
 
 /* Summary screen */
-.panel { position: fixed; inset: 0; z-index: 25; background: var(--canvas); overflow-y: auto; }
+.panel { position: fixed; inset: env(safe-area-inset-top) 0 0; z-index: 25; background: var(--canvas); overflow-y: auto; }
 .panel-top {
   position: sticky; top: 0; display: flex; align-items: center; gap: 8px;
   max-width: 480px; margin: 0 auto; background: var(--primary); color: #fff;
-  padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 3px solid var(--accent);
+  padding: 10px 16px; border-bottom: 3px solid var(--accent);
 }
 .panel-top h2 { flex: 1; margin: 0; font-size: 17px; }
 .panel-top .close { color: #fff; font-size: 20px; width: 40px; height: 40px; }
