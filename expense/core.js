@@ -8,7 +8,7 @@
   'use strict';
 
   /** Version of this app (expense/core.js + app.js + app.css). Bump on every change. */
-  const APP_VERSION = '3.0.0';
+  const APP_VERSION = '3.1.0';
   const MAX_DIGITS = 7;
 
   // ---------------------------------------------------------------- trip config

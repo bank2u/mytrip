@@ -111,7 +111,10 @@ button { cursor: pointer; background: none; border: none; padding: 0; touch-acti
 .pad button:active { background: var(--line); }
 .pad .del svg { width: 24px; height: 24px; vertical-align: middle; }
 
-.cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+.cats .cat { grid-column: span 2; }
+/* 2 or 5 categories: the last row's two buttons share the full width */
+.cats .cat:nth-last-child(2):nth-child(3n+1), .cats .cat:last-child:nth-child(3n+2) { grid-column: span 3; }
 .cat {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   height: 58px; border-radius: 12px;

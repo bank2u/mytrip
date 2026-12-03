@@ -53,7 +53,7 @@
           <input type="date" id="dateInput" aria-label="วันที่จ่าย">
         </label>
         <button class="chip" id="splitBtn" aria-label="วิธีหาร แตะเพื่อเปลี่ยน"></button>
-        <input class="note" id="note" type="text" maxlength="120" placeholder="โน้ต (ไม่ใส่ก็ได้)" autocomplete="off" enterkeyhint="done">
+        <input class="note" id="note" type="text" maxlength="120" placeholder="จ่ายค่าอะไร เช่น ข้าวเย็น" autocomplete="off" enterkeyhint="done">
       </div>
       <div class="pad" id="pad"></div>
       <div class="cats off" id="cats"></div>
@@ -132,7 +132,7 @@
     const n = Number(form.amount || 0);
     $('amountNum').textContent = n.toLocaleString('en-US');
     $('amountNum').classList.toggle('zero', n === 0);
-    let sub = 'ใส่จำนวนเงิน แล้วแตะหมวดเพื่อบันทึก';
+    let sub = 'ใส่จำนวนเงินและโน้ต แล้วแตะหมวดเพื่อบันทึก';
     if (n) {
       const parts = [];
       if (showHome) parts.push(`≈ ${trip.homeSymbol}${Math.round(n * trip.rate).toLocaleString('en-US')}`);
@@ -175,8 +175,15 @@
       a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake');
       return;
     }
-    const prev = form.editId ? (outbox[form.editId] || store[form.editId]) : null;
     const note = form.note.trim() || presetNote || '';
+    if (!note) {
+      $('hint').textContent = 'ใส่โน้ตก่อนว่าจ่ายค่าอะไร';
+      const el = $('note');
+      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+      el.focus();
+      return;
+    }
+    const prev = form.editId ? (outbox[form.editId] || store[form.editId]) : null;
     const entry = {
       id: form.editId || newId(),
       date: form.date || todayHere(),
