@@ -2169,7 +2169,7 @@
       conditions: [
         { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:45" },
         { icon: "temp", text: "12–15°C · ลมริมน้ำเย็น พกเสื้อกันลม" },
-        { icon: "bag", text: "พกรหัสจอง + พาสปอร์ตรับตั๋วบัส 1833 · ซื้อชาที่โรงงานชา" }
+        { icon: "bag", text: "พกรหัสจอง + พาสปอร์ตรับตั๋วบัส 1833 · ซื้อชาอาซัมช่วงเย็น" }
       ],
       items: [
         {
@@ -2230,26 +2230,18 @@
           places: [{ name: "Shuishe Visitor Center", zh: "日月潭水社遊客中心", driver: false }]
         },
         {
-          time: "15:30–16:45",
-          titlePrefix: "โรงงานชาเก่า · Sun Moon Lake Antique Assam Tea Farm",
-          mode: { label: "แท็กซี่ ~15–20 น.", cls: "t-taxi" },
-          bullets: [
-            { bold: "ชมโรงบ่มชาเก่า", rest: "ชิมชาแดง Ruby #18 และชาอาซัม ซื้อเป็นของฝาก" },
-            { bold: "แท็กซี่:", rest: "ให้โรงแรมเรียกรถ และนัดรถขากลับ 16:30 ไปส่งที่สวนเหมยเหอ" }
-          ],
-          places: [{ name: "Sun Moon Lake Antique Assam Tea Farm", zh: "日月老茶廠", addr: "南投縣魚池鄉有水巷38號", driver: true }]
-        },
-        {
-          time: "16:50–17:30",
-          titlePrefix: "เดินเลียบน้ำ Hanbi Trail · ชมพระอาทิตย์ตก",
+          time: "15:30–17:30",
+          titlePrefix: "เวลาอิสระริมทะเลสาบ · เดินหรือปั่นจักรยาน",
           img: "assets/spot-shuishe.webp?v=2",
           imgAlt: "ทางเดินเลียบทะเลสาบสุริยันจันทรา",
-          mode: { label: "เดิน", cls: "t-walk" },
-          desc: "เริ่มที่สวนเหมยเหอ ทางเรียบเลียบน้ำ เดินถึงท่าเรือเจียงไคเช็กแล้วเดินกลับ (~30 น.)",
-          stopTitle: "เดินตามลำดับ",
-          isOrdered: true,
+          mode: { label: "เดิน / จักรยาน", cls: "t-walk" },
+          bullets: [
+            { bold: "เดิน:", rest: "ทางเดินฮั่นปี้ เริ่มที่สวนเหมยเหอ ทางเรียบเลียบน้ำ ไป-กลับ ~30 น." },
+            { bold: "หรือปั่น e-bike:", rest: "จากท่าเรือสุ่ยเซ่อไปทางวัดเหวินหวู่ แล้ววกกลับ คืนรถก่อนมืด" },
+            { bold: "ซื้อชาอาซัม", rest: "ในหมู่บ้านสุ่ยเซ่อ" }
+          ],
           places: [
-            { name: "สวนเหมยเหอ · Meihe Garden", zh: "梅荷園", role: "จุดเริ่ม", driver: true },
+            { name: "สวนเหมยเหอ · Meihe Garden", zh: "梅荷園", role: "จุดเริ่มเดิน", driver: false },
             { name: "ทางเดินฮั่นปี้ · Hanbi Trail", zh: "涵碧步道", role: "เดินเลียบน้ำ", isSub: true, driver: false }
           ]
         },
