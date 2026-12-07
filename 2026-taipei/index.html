@@ -2169,7 +2169,7 @@
       conditions: [
         { icon: "clock", meet: true, text: "นัดเจอล็อบบี้ 08:45" },
         { icon: "temp", text: "12–15°C · ลมริมน้ำเย็น พกเสื้อกันลม" },
-        { icon: "bag", text: "ซื้อชาดำ Ruby #18 ช่วงเย็น" }
+        { icon: "bag", text: "พกรหัสจอง + พาสปอร์ตรับตั๋วบัส 1833 · ซื้อชาที่โรงงานชา" }
       ],
       items: [
         {
@@ -2207,42 +2207,58 @@
           ]
         },
         {
-          time: "11:45–14:00",
+          time: "11:45–14:30",
           titlePrefix: "หมู่บ้านอิต้าเส้า · Ita Thao",
           img: "assets/spot-itathao.webp?v=2",
           imgAlt: "ถนนคนเดินและร้านอาหารในหมู่บ้านอิต้าเส้า",
           mode: { label: "เรือ 12–15 น.", cls: "t-bus" },
-          desc: "นั่งเรือต่อมาขึ้นที่อิต้าเส้า มื้อเที่ยง (~1.5 ชม.) เดินถนนเก่า และชมวิวทางไม้เลียบน้ำสั้นๆ",
+          desc: "นั่งเรือต่อมาขึ้นที่อิต้าเส้า มื้อเที่ยงสบายๆ เดินถนนเก่าและทางไม้เลียบน้ำ ไม่ต้องรีบ",
           places: [{ name: "Ita Thao", zh: "伊達邵", driver: false }]
         },
         {
-          time: "14:10–14:35",
+          time: "14:30–15:00",
           titlePrefix: "ล่องเรือกลับท่าเรือสุ่ยเซ่อ · Shuishe Pier",
           mode: { label: "เรือ 12–15 น.", cls: "t-bus" },
-          desc: "นั่งเรือจบลูปทวนเข็มนาฬิกากลับหมู่บ้านสุ่ยเซ่อ"
+          desc: "ขึ้นเรือลำถัดไปจากอิต้าเส้า จบลูปกลับหมู่บ้านสุ่ยเซ่อ"
         },
         {
-          time: "14:45–17:00",
-          titlePrefix: "ปั่นจักรยาน → Xiangshan Visitor Center & Shuishe Dam",
-          img: "assets/spot-shuishe.webp?v=2",
-          imgAlt: "ทางไม้เลียบเขื่อนสุ่ยเซ่อ (Shuishe Dam) ทะเลสาบสุริยันจันทรา",
-          mode: { label: "จักรยาน / คาเฟ่", cls: "t-walk" },
+          time: "15:00–15:20",
+          titlePrefix: "รับตั๋วบัส 1833 · Shuishe Visitor Center",
+          mode: { label: "เดิน", cls: "t-walk" },
+          desc: "รับตั๋วกระดาษบัส 1833 รอบ 09:45 ของพรุ่งนี้ที่เคาน์เตอร์",
+          warn: "นำรหัสจองและพาสปอร์ต 4 เล่มไปด้วย",
+          places: [{ name: "Shuishe Visitor Center", zh: "日月潭水社遊客中心", driver: false }]
+        },
+        {
+          time: "15:30–16:45",
+          titlePrefix: "โรงงานชาเก่า · Sun Moon Lake Antique Assam Tea Farm",
+          mode: { label: "แท็กซี่ ~15–20 น.", cls: "t-taxi" },
           bullets: [
-            { bold: "ปั่นทางราบ ~3.4 กม.", rest: "ชมศูนย์บริการเซี่ยงซาน จิบกาแฟ และแสงเย็นเขื่อนสุ่ยเซ่อ" },
-            { bold: "ตัวเลือกเสริม:", rest: "นั่งคาเฟ่ริมน้ำสุ่ยเซ่อแทนได้" }
+            { bold: "ชมโรงบ่มชาเก่า", rest: "ชิมชาแดง Ruby #18 และชาอาซัม ซื้อเป็นของฝาก" },
+            { bold: "แท็กซี่:", rest: "ให้โรงแรมเรียกรถ และนัดรถขากลับ 16:30 ไปส่งที่สวนเหมยเหอ" }
           ],
-          stopTitle: "จุดแวะตามเส้นทาง",
+          places: [{ name: "Sun Moon Lake Antique Assam Tea Farm", zh: "日月老茶廠", addr: "南投縣魚池鄉有水巷38號", driver: true }]
+        },
+        {
+          time: "16:50–17:30",
+          titlePrefix: "เดินเลียบน้ำ Hanbi Trail · ชมพระอาทิตย์ตก",
+          img: "assets/spot-shuishe.webp?v=2",
+          imgAlt: "ทางเดินเลียบทะเลสาบสุริยันจันทรา",
+          mode: { label: "เดิน", cls: "t-walk" },
+          desc: "เริ่มที่สวนเหมยเหอ ทางเรียบเลียบน้ำ เดินถึงท่าเรือเจียงไคเช็กแล้วเดินกลับ (~30 น.)",
+          stopTitle: "เดินตามลำดับ",
           isOrdered: true,
           places: [
-            { name: "ศูนย์บริการนักท่องเที่ยวเซี่ยงซาน · Xiangshan Visitor Center", short: "Xiangshan", zh: "向山遊客中心", role: "คาเฟ่ & ชมวิว", driver: false },
-            { name: "เขื่อนสุ่ยเซ่อ · Shuishe Dam", zh: "水社壩", role: "แสงเย็น", isSub: true, driver: false }
+            { name: "สวนเหมยเหอ · Meihe Garden", zh: "梅荷園", role: "จุดเริ่ม", driver: true },
+            { name: "ทางเดินฮั่นปี้ · Hanbi Trail", zh: "涵碧步道", role: "เดินเลียบน้ำ", isSub: true, driver: false }
           ]
         },
         {
-          time: "17:30–19:00",
-          titlePrefix: "มื้อเย็นและซื้อของฝากในหมู่บ้านสุ่ยเซ่อ · Shuishe",
+          time: "17:40–19:10",
+          titlePrefix: "มื้อเย็นร้าน 山湖餐廳 · Shuishe",
           mode: { label: "เดิน", cls: "t-walk" },
-          desc: "มื้อเย็น ซื้อชาดำอาซัม Ruby #18 และเก็บกระเป๋าเตรียมเดินทางเข้าไทเป"
+          desc: "ร้านอาหารจีนบ้านๆ ใกล้ Visitor Center สั่งทีเดียวให้ครบ แล้วกลับไปเก็บกระเป๋าเตรียมเข้าไทเป",
+          places: [{ name: "山湖餐廳", zh: "山湖餐廳 日月潭", addr: "南投縣魚池鄉中山路157號", driver: false }]
         }
       ]
     },
