@@ -117,7 +117,7 @@
   const timeAt = iso => iso ? new Date(iso).toLocaleTimeString('th-TH', { timeZone: trip.timeZone, hour: '2-digit', minute: '2-digit' }) : '';
   const todayHere = () => C.today(trip.timeZone);
   const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, '');
-  const catIc = id => (trip.cats.find(c => c.id === id) || { icon: '•' }).icon;
+  const catIc = id => (trip.cats.find(c => c.id === id) || trip.prepaid.find(c => c.cat === id) || { icon: '•' }).icon;
   const splitLabel = id => (C.splitOf(trip, id) || { label: id }).label;
   const splitIcon = id => ((C.splitOf(trip, id) || { n: 1 }).n === 1 ? '👤 ' : '👥 ');
 
@@ -355,31 +355,38 @@
   const bars = (rows, max, label, attr) => rows.map(r => `
       <${attr ? 'button' : 'div'} class="bar-row${attr && r.key === sumDay ? ' on' : ''}"${attr ? ` data-day="${esc(r.key)}"` : ''}>
         <span class="bar-label">${label(r)}</span>
-        <span class="bar-track"><span class="bar" style="width:${max ? Math.max(2, r.total / max * 100) : 0}%"></span></span>
+        <span class="bar-track"><span class="bar" style="width:${max ? Math.max(2, r.total / max * 100) : 0}%">${r.pre
+          ? `<span class="bar-pre" style="width:${r.pre / r.total * 100}%"></span>` : ''}</span></span>
         <span class="bar-val">${fmt(r.total)}</span>
       </${attr ? 'button' : 'div'}>`).join('');
 
   function renderSummary() {
     const items = C.view(store, outbox);
     const s = C.summary(trip, items, sumDay);
-    if (!s.days.length) { $('sumBody').innerHTML = '<div class="empty">ยังไม่มีรายการ</div>'; return; }
+    if (!s.days.length && !s.prepaid) { $('sumBody').innerHTML = '<div class="empty">ยังไม่มีรายการ</div>'; return; }
     if (sumDay && !s.days.some(d => d.date === sumDay)) { sumDay = null; return renderSummary(); }
     const today = todayHere();
-    const dayMax = Math.max(...s.days.map(d => d.total));
+    const dayMax = s.days.length ? Math.max(...s.days.map(d => d.total)) : 0;
+    const prePct = s.total ? s.prepaid / s.total * 100 : 0;
     const catMax = s.cats.length ? s.cats[0].total : 0;
     $('sumBody').innerHTML = `
       <div class="hero">
         <div><small>ทั้งทริป</small><b>${fmt(s.total)}</b><span>${esc(home(s.total))}</span></div>
         <div><small>ต่อคน (ไม่รวมของส่วนตัว)</small><b>${fmt(s.perHead)}</b><span>${esc(home(s.perHead))}</span></div>
       </div>
-      <h3>รายวัน <small>แตะวันเพื่อดูแยกหมวด</small></h3>
+      ${s.prepaid ? `<div class="split" aria-hidden="true"><span class="split-pre" style="width:${prePct}%"></span></div>
+      <p class="split-key"><span><i class="k-pre"></i>จ่ายล่วงหน้า <b>${fmt(s.prepaid)}</b></span>
+        <span><i class="k-spent"></i>ระหว่างทริป <b>${fmt(s.spent)}</b></span></p>` : ''}
+      <h3>รายวัน <small>${s.days.length ? 'แตะวันเพื่อดูแยกหมวด' : 'ยังไม่มีรายการ'}</small></h3>
       <div class="bars">${bars(s.days.map(d => ({ key: d.date, total: d.total })), dayMax,
         r => esc((r.key === today ? 'วันนี้ ' : '') + thaiDate(r.key)), true)}</div>
-      <h3>ตามหมวด · ${sumDay ? esc(thaiDate(sumDay)) : 'ทั้งทริป'}</h3>
-      <div class="bars">${bars(s.cats.map(c => ({ key: c.id, total: c.total })), catMax,
+      <h3>ตามหมวด · ${sumDay ? esc(thaiDate(sumDay)) : 'ทั้งทริป'}${!sumDay && s.prepaid ? ' <small>สีอ่อน = จ่ายล่วงหน้า</small>' : ''}</h3>
+      <div class="bars">${bars(s.cats.map(c => ({ key: c.id, total: c.total, pre: c.pre })), catMax,
         r => `<span aria-hidden="true">${esc(catIc(r.key))}</span> ${esc(r.key)}`, false)}</div>
       ${sumDay ? `<button class="btn ghost" id="sumGo">ดูรายการวันที่ ${esc(thaiDate(sumDay))}</button>` : ''}
-      <p class="note-s">ตัวเลขจากรายการในเครื่องนี้ ไม่รวมค่าที่จ่ายล่วงหน้า ยอดเต็มดูใน Google Sheet</p>`;
+      <p class="note-s">${trip.prepaid.length
+        ? 'ระหว่างทริปนับจากรายการในเครื่องนี้ จ่ายล่วงหน้าเป็นยอดที่ตั้งไว้ในแอป ถ้าแก้ใน Google Sheet ยอดที่นั่นอาจต่างจากนี้'
+        : 'ตัวเลขจากรายการในเครื่องนี้ ไม่รวมค่าที่จ่ายล่วงหน้า ยอดเต็มดูใน Google Sheet'}</p>`;
   }
 
   $('sumBtn').addEventListener('click', () => { sumDay = null; renderSummary(); $('summary').hidden = false; });

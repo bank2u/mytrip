@@ -8,7 +8,7 @@
   'use strict';
 
   /** Version of this app (expense/core.js + app.js + app.css). Bump on every change. */
-  const APP_VERSION = '3.4.0';
+  const APP_VERSION = '3.5.0';
   const MAX_DIGITS = 7;
 
   // ---------------------------------------------------------------- trip config
@@ -24,16 +24,27 @@
     need.forEach(k => { if (!t[k] || (Array.isArray(t[k]) && !t[k].length)) throw new Error('trip config: ' + k + ' missing'); });
     const splits = t.splits.map(s => ({ id: s.id, label: s.label || s.id, n: Number(s.n) || 1 }));
     const cats = t.cats.map(c => ({ id: c.id, icon: c.icon || '•' }));
+    const rate = Number(t.rate) || 0;
+    const home = t.home || 'THB';
+    // Paid before the trip, in whole units of the trip currency. An amount in
+    // the home currency is converted with the app's rate (skipped if no rate).
+    const prepaid = (t.prepaid || []).map(p => {
+      let amount = Number(p.amount) || 0;
+      if (p.currency && p.currency !== t.currency) amount = p.currency === home && rate > 0 ? amount / rate : 0;
+      const known = cats.find(c => c.id === p.cat);
+      return { cat: p.cat, icon: p.icon || (known ? known.icon : '•'), amount: Math.round(amount), n: Number(p.n) || 1 };
+    }).filter(p => p.cat && p.amount > 0);
     return {
       id: t.id,
       title: t.title,
       timeZone: t.timeZone,
       currency: t.currency,
       symbol: t.symbol || t.currency + ' ',
-      home: t.home || 'THB',
+      home: home,
       homeSymbol: t.homeSymbol || '฿',
-      rate: Number(t.rate) || 0,
+      rate: rate,
       cats: cats,
+      prepaid: prepaid,
       splits: splits,
       quick: (t.quick || []).filter(q => cats.some(c => c.id === q.cat)),
       recorders: t.recorders || [],
@@ -143,30 +154,44 @@
 
   /**
    * Numbers for the summary screen, from the entries on this phone (works
-   * offline). `day` limits the category breakdown to one date.
-   *   days:     [{ date, total }] oldest first
-   *   cats:     [{ id, total }] largest first, only categories with spending
-   *   total:    whole trip
-   *   perHead:  what one person on our side pays: every shared entry ÷ its
-   *             split size; personal entries left out
+   * offline) plus the trip's prepaid items. `day` limits the category
+   * breakdown to one date (prepaid items belong to no day, so they drop out).
+   *   days:     [{ date, total }] oldest first, entries only
+   *   cats:     [{ id, total, pre? }] largest first, only categories with
+   *             spending; `pre` = the prepaid part of `total`, when there is one
+   *   spent:    entries on this phone
+   *   prepaid:  paid before the trip
+   *   total:    whole trip (spent + prepaid)
+   *   perHead:  what one person on our side pays: every shared entry or
+   *             prepaid item ÷ its split size; personal ones left out
    */
   function summary(trip, entries, day) {
     const live = entries.filter(x => !x.cancelled);
-    const byDay = {}, byCat = {};
-    let total = 0, perHead = 0;
+    const byDay = {}, byCat = {}, preCat = {};
+    let spent = 0, prepaid = 0, perHead = 0;
     live.forEach(x => {
-      total += x.amount;
+      spent += x.amount;
       byDay[x.date] = (byDay[x.date] || 0) + x.amount;
       const s = splitOf(trip, x.split);
       if (s && s.n > 1) perHead += x.amount / s.n;
       if (!day || x.date === day) byCat[x.cat] = (byCat[x.cat] || 0) + x.amount;
     });
+    (trip.prepaid || []).forEach(p => {
+      prepaid += p.amount;
+      if (p.n > 1) perHead += p.amount / p.n;
+      if (!day) {
+        byCat[p.cat] = (byCat[p.cat] || 0) + p.amount;
+        preCat[p.cat] = (preCat[p.cat] || 0) + p.amount;
+      }
+    });
     const order = trip.cats.map(c => c.id);
     return {
-      total: total,
+      total: spent + prepaid,
+      spent: spent,
+      prepaid: prepaid,
       perHead: perHead,
       days: Object.keys(byDay).sort().map(d => ({ date: d, total: byDay[d] })),
-      cats: Object.keys(byCat).map(id => ({ id: id, total: byCat[id] }))
+      cats: Object.keys(byCat).map(id => (preCat[id] ? { id: id, total: byCat[id], pre: preCat[id] } : { id: id, total: byCat[id] }))
         .sort((a, b) => b.total - a.total || order.indexOf(a.id) - order.indexOf(b.id)),
     };
   }
