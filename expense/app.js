@@ -36,7 +36,7 @@
     <div class="stats">
       <div class="stat"><small>วันนี้ รวม</small><b id="statToday"></b></div>
       <div class="stat"><small>เฉลี่ยต่อคนวันนี้</small><b id="statPer"></b></div>
-      <div class="stat"><small>ทั้งทริป รวม</small><b id="statTrip"></b></div>
+      <div class="stat"><small>ต่อคน ทั้งทริป</small><b id="statTrip"></b></div>
     </div>
   </div>
   <main>
@@ -240,7 +240,8 @@
     const items = all.filter(x => !x.cancelled);
     $('statToday').textContent = fmt(t.today);
     $('statPer').textContent = fmt(t.todayPer);
-    $('statTrip').textContent = fmt(t.trip);
+    // Same figure as the summary's ต่อคน: shared entries + prepaid, each ÷ its split; personal ones left out.
+    $('statTrip').textContent = fmt(C.summary(trip, all).perHead);
     if (!items.length) { $('list').innerHTML = '<div class="empty">ยังไม่มีรายการ</div>'; return; }
     $('list').innerHTML = C.groupByDay(items).map(g =>
       `<div class="day-h" data-date="${esc(g.date)}"><span>${g.date === today ? 'วันนี้ · ' : ''}${esc(thaiDate(g.date))}</span><span class="amt">${fmt(g.total)}</span></div>` +
