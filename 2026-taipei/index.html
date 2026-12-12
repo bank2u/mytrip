@@ -2036,6 +2036,16 @@
       ],
       warn: "ไม่ต้องขึ้นไปชั้น 5 ห้าง — ไปที่ ชั้น 1 อาคารสำนักงาน (Office Tower 1F) โดยตรง"
     },
+    "d7-beitou": {
+      title: "MRT ไปเป่ยโถว → Uber ขึ้นจุดบนสุด → เดินลง → MRT กลับ",
+      steps: [
+        [{ t: "เดินไป " }, { k: "MRT Zhongshan R11" }, { t: " ทางออก 3 ขึ้น " }, { k: "สายแดง" }, { t: " ขบวนปลายทาง " }, { zh: "淡水" }, { t: " หรือ " }, { zh: "北投" }, { t: " ก็ได้ ลงที่ " }, { k: "Beitou R22 (" }, { zh: "北投" }, { k: ")" }, { t: " (~22 น.)" }],
+        [{ t: "เปลี่ยนขบวนสาขาสีชมพูไป " }, { k: "Xinbeitou R22A (" }, { zh: "新北投" }, { k: ")" }, { t: " 1 สถานี (~3 น.)" }],
+        [{ t: "ออกสถานี เรียก " }, { k: "Uber/แท็กซี่ 1 คัน" }, { t: " ไป " }, { zh: "北投地熱谷" }, { t: " (~5 น. · ~NT$100–150)" }],
+        [{ t: "เดินลงเนิน: Thermal Valley → พิพิธภัณฑ์ (ชมด้านนอก) → ห้องสมุด → " }, { k: "บ่อแช่เท้า Fuxing Park" }],
+        [{ t: "จากบ่อแช่เท้าเดินไป " }, { k: "Xinbeitou R22A" }, { t: " (~3 น.) → Beitou R22 เปลี่ยนสายแดงไป " }, { k: "Zhongshan R11" }]
+      ]
+    },
     "d7-airport": {
       title: "A1 → สนามบิน T2 → ซื้อ SunnyHills ก่อนผ่าน ตม.",
       steps: [
@@ -2658,13 +2668,21 @@
           desc: "เช็กอินออนไลน์ล่วงหน้า เช็กเอาต์ฝากกระเป๋าไว้ที่ล็อบบี้โรงแรม Dahshin และพกผ้าขนหนูเล็กติดตัว"
         },
         {
-          time: "08:30–11:00",
+          time: "08:30–09:20",
+          titlePrefix: "MRT ไปซินเป่ยโถว · Xinbeitou",
+          mode: { label: "MRT R11 → R22 → R22A (~35 น.)", cls: "t-mrt-red" },
+          desc: "เดินไป MRT Zhongshan R11 ทางออก 3 · สายแดงไป Beitou R22 แล้วเปลี่ยนขบวนสาขาไป Xinbeitou R22A (1 สถานี) · ออกสถานีเรียก Uber/แท็กซี่ 1 คันไป Thermal Valley (~5 น.)",
+          guideId: "d7-beitou",
+          places: [{ name: "สถานี Xinbeitou R22A", zh: "捷運新北投站", driver: false }]
+        },
+        {
+          time: "09:20–11:00",
           titlePrefix: "เป่ยโถว & แช่เท้าอุ่น · Beitou",
           img: "assets/spot-beitou.webp?v=2",
           imgAlt: "ไอน้ำพุร้อนสีมรกตที่ Thermal Valley เป่ยโถว",
-          mode: { label: "แท็กซี่ + เดินลงเนิน", cls: "t-taxi" },
+          mode: { label: "Uber + เดินลงเนิน", cls: "t-taxi" },
           routeStrip: {
-            legs: "แท็กซี่จากโรงแรม 08:30 ลงจุดบนสุด → เดินลงเนิน (~1 กม.)",
+            legs: "Uber/แท็กซี่จาก Xinbeitou ลงจุดบนสุด → เดินลงเนิน (~1 กม.) จบที่บ่อแช่เท้าใกล้สถานี",
             meta: "เข้าชมและแช่เท้าฟรีทุกจุด · พกผ้าขนหนูผืนเล็ก"
           },
           stopTitle: "เดินลงเนินตามลำดับ",
@@ -2681,7 +2699,7 @@
           titlePrefix: "กลับจงซาน + มื้อเที่ยง",
           mode: { label: "MRT R22A → R22 → R11 (~30–35 น.)", cls: "t-mrt-red" },
           bullets: [
-            { bold: "11:00 MRT Xinbeitou R22A → Beitou R22", rest: "เปลี่ยนสายแดงไป Zhongshan R11" },
+            { bold: "11:00 เดินจากบ่อแช่เท้าไป MRT Xinbeitou R22A (~3 น.)", rest: "→ Beitou R22 เปลี่ยนสายแดงไป Zhongshan R11" },
             { bold: "มื้อเที่ยงย่านจงซาน", rest: "(11:45–13:15)" }
           ],
           places: [
