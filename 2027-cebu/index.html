@@ -107,55 +107,78 @@
     /* ===== Ocean-Window Hero Masthead ===== */
     .ocean-hero {
       position: relative;
-      background: var(--ocean-deep);
+      background: linear-gradient(
+        175deg,
+        #18A4B8 0%,
+        #0F779E 34%,
+        #0B527C 72%,
+        #08395C 100%
+      );
       color: #FFFFFF;
       overflow: hidden;
     }
 
     .ocean-hero-media {
       position: relative;
-      min-height: 276px;
       display: flex;
-      align-items: flex-end;
-      background: #06253C;
+      align-items: center;
+      overflow: hidden;
     }
 
-    .ocean-hero-img {
+    .ocean-hero-rays {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: 60% 38%;
-    }
-
-    .ocean-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(6, 34, 56, 0.08) 0%,
-        rgba(6, 34, 56, 0.22) 44%,
-        rgba(6, 34, 56, 0.88) 82%,
-        rgba(6, 34, 56, 0.95) 100%
-      );
+      pointer-events: none;
     }
 
     .ocean-hero-inner {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 120px 18px 34px;
+      padding: 14px 18px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-art {
+      order: -1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-shark-img {
+      width: min(100%, 290px);
+      height: auto;
+      object-fit: contain;
+      animation: shark-glide 5.5s ease-in-out infinite;
+    }
+
+    @keyframes shark-glide {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(-0.8deg);
+      }
+    }
+
+    .hero-copy {
+      min-width: 0;
     }
 
     .hero-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.95rem, 6vw, 2.9rem);
+      font-size: clamp(1.75rem, 1.15rem + 2.6vw, 2.65rem);
       font-weight: 800;
-      line-height: 1.08;
+      line-height: 1.12;
       letter-spacing: -0.02em;
       color: #FFFFFF;
       text-wrap: balance;
@@ -164,8 +187,8 @@
     .hero-sub {
       margin: 8px 0 0;
       font-size: 1rem;
-      font-weight: 600;
-      color: #FFE49E;
+      font-weight: 700;
+      color: #FFE799;
       font-variant-numeric: tabular-nums;
     }
 
@@ -174,8 +197,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px 14px;
-      font-size: 0.875rem;
-      color: #DDF3FA;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: #E3F7FF;
     }
 
     .hero-route span {
@@ -353,8 +377,8 @@
 
     .day-banner {
       position: relative;
-      aspect-ratio: 16 / 7;
-      max-height: 220px;
+      aspect-ratio: 16 / 9;
+      max-height: 320px;
       width: 100%;
       overflow: hidden;
       background: var(--ocean-deep);
@@ -364,7 +388,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 55%;
     }
+
+    .day-banner .focal-d1 { object-position: 50% 55%; }
+    .day-banner .focal-d2 { object-position: 50% 62%; }
+    .day-banner .focal-d3 { object-position: 50% 72%; }
+    .day-banner .focal-d4 { object-position: 55% 96%; }
+    .day-banner .focal-d5 { object-position: 50% 66%; }
+    .day-banner .focal-d6 { object-position: 50% 58%; }
 
     .day-header {
       padding: 16px 18px 14px;
@@ -1151,30 +1183,19 @@
     }
 
     @media (min-width: 680px) {
-      .ocean-hero-media {
-        min-height: 330px;
-      }
-
-      .ocean-hero-img {
-        width: min(100%, 1180px);
-        left: auto;
-        right: 0;
-        object-position: 65% 48%;
-      }
-
-      .ocean-hero-scrim {
-        background: linear-gradient(
-          98deg,
-          rgba(6, 34, 56, 0.96) 0%,
-          rgba(6, 34, 56, 0.86) 32%,
-          rgba(6, 34, 56, 0.34) 50%,
-          rgba(6, 34, 56, 0.04) 68%,
-          transparent 100%
-        );
-      }
-
       .ocean-hero-inner {
-        padding: 54px 24px 52px;
+        padding: 34px 24px 46px;
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.95fr);
+        gap: 24px;
+      }
+
+      .hero-art {
+        order: 0;
+        justify-content: flex-end;
+      }
+
+      .hero-shark-img {
+        width: min(100%, 380px);
       }
 
       .shell {
@@ -1184,16 +1205,6 @@
       .stamp-wrap {
         margin: 0 -24px 22px;
         padding: 12px 24px 14px;
-      }
-
-      .stamp-strip {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        overflow-x: visible;
-      }
-
-      .stamp-btn {
-        min-width: 0;
       }
 
       .day-header {
@@ -1210,6 +1221,18 @@
 
       .shop-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 840px) {
+      .stamp-strip {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        overflow-x: visible;
+      }
+
+      .stamp-btn {
+        min-width: 0;
       }
     }
 
@@ -1258,23 +1281,39 @@
 <body>
   <header class="ocean-hero">
     <div class="ocean-hero-media">
-      <img
-        class="ocean-hero-img"
-        src="assets/hero-whaleshark.webp"
-        alt="ฉลามวาฬและฝูงปลาซาร์ดีนในทะเลเซบูใต้แสงแดดเดือนเมษายน"
-        width="1200"
-        height="675"
-        fetchpriority="high"
-      >
-      <div class="ocean-hero-scrim" aria-hidden="true"></div>
+      <svg class="ocean-hero-rays" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sunbeam-g" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#E0FAFF" stop-opacity="0.18"/>
+            <stop offset="65%" stop-color="#7DD3FC" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#0B527C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <polygon points="180,0 320,0 210,360 40,360" fill="url(#sunbeam-g)"/>
+        <polygon points="540,0 740,0 590,360 390,360" fill="url(#sunbeam-g)"/>
+        <polygon points="920,0 1160,0 1010,360 770,360" fill="url(#sunbeam-g)"/>
+        <polygon points="1240,0 1400,0 1320,360 1140,360" fill="url(#sunbeam-g)"/>
+      </svg>
       <div class="ocean-hero-inner">
-        <h1 class="hero-title">เซบู 2027 · ทริปทะเลครอบครัว</h1>
-        <p class="hero-sub">11–16 เม.ย. 2027 · 6 วัน 5 คืน · ฟิลิปปินส์</p>
-        <div class="hero-route" aria-label="เส้นทางหลักของทริป">
-          <span>Moalboal ซาร์ดีน</span>
-          <span>Kawasan แพน้ำตก</span>
-          <span>Oslob ฉลามวาฬ</span>
-          <span>เมืองเก่าเซบู &amp; Busay</span>
+        <div class="hero-copy">
+          <h1 class="hero-title">เซบู 2027 · ทริปทะเลครอบครัว</h1>
+          <p class="hero-sub">11–16 เม.ย. 2027 · 6 วัน 5 คืน · ฟิลิปปินส์</p>
+          <div class="hero-route" aria-label="เส้นทางหลักของทริป">
+            <span>Moalboal ซาร์ดีน</span>
+            <span>Kawasan แพน้ำตก</span>
+            <span>Oslob ฉลามวาฬ</span>
+            <span>เมืองเก่าเซบู &amp; Busay</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img
+            class="hero-shark-img"
+            src="assets/hero-whaleshark.svg"
+            alt="ฉลามวาฬการ์ตูน 2D น่ารักสดใสพร้อมฝูงปลาซาร์ดีนในทะเลเซบู"
+            width="560"
+            height="280"
+            fetchpriority="high"
+          >
         </div>
       </div>
     </div>
@@ -1371,6 +1410,9 @@
         <div class="day-stack">
           <!-- D1 -->
           <article class="day-sheet" data-day-card="d1">
+            <div class="day-banner">
+              <img class="focal-d1" src="assets/spot-d1-arrival.svg" alt="พระอาทิตย์ตกสีทองริมทะเลหาด Panagsama เมือง Moalboal เกาะเซบู" width="960" height="400">
+            </div>
             <div class="day-header">
               <h2 class="day-heading">D1 อา. 11 เม.ย. · บินเช้า → Moalboal</h2>
               <div class="day-meta">
@@ -1458,7 +1500,7 @@
           <!-- D2 -->
           <article class="day-sheet" data-day-card="d2">
             <div class="day-banner">
-              <img src="assets/spot-moalboal.webp" alt="ฝูงปลาซาร์ดีนและเต่าทะเลใต้แสงแดดหน้าร้อนที่หาด Panagsama เมือง Moalboal" width="960" height="540" loading="lazy">
+              <img class="focal-d2" src="assets/spot-moalboal.webp" alt="ฝูงปลาซาร์ดีนและเต่าทะเลใต้แสงแดดหน้าร้อนที่หาด Panagsama เมือง Moalboal" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
               <h2 class="day-heading">D2 จ. 12 เม.ย. · Moalboal ทะเลทั้งวัน</h2>
@@ -1540,7 +1582,7 @@
           <!-- D3 -->
           <article class="day-sheet" data-day-card="d3">
             <div class="day-banner">
-              <img src="assets/spot-kawasan.webp" alt="น้ำตก Kawasan Falls ชั้นแรกและแพไม้ไผ่ในสระน้ำสีฟ้าเทอร์ควอยซ์กลางป่าเขตร้อน" width="960" height="540" loading="lazy">
+              <img class="focal-d3" src="assets/spot-kawasan.webp" alt="น้ำตก Kawasan Falls ชั้นแรกและแพไม้ไผ่ในสระน้ำสีฟ้าเทอร์ควอยซ์กลางป่าเขตร้อน" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
               <h2 class="day-heading">D3 อ. 13 เม.ย. · Kawasan → Oslob</h2>
@@ -1624,7 +1666,7 @@
           <!-- D4 -->
           <article class="day-sheet" data-day-card="d4">
             <div class="day-banner">
-              <img src="assets/spot-oslob.webp" alt="แสงเช้าสีทองที่หาด Tan-awan เมือง Oslob พร้อมเรือบังกาและฉลามวาฬใต้ผิวน้ำใส" width="960" height="540" loading="lazy">
+              <img class="focal-d4" src="assets/spot-oslob.webp" alt="แสงเช้าสีทองที่หาด Tan-awan เมือง Oslob พร้อมเรือบังกาและฉลามวาฬใต้ผิวน้ำใส" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
               <h2 class="day-heading">D4 พ. 14 เม.ย. · ฉลามวาฬ → Simala → เมืองเซบู</h2>
@@ -1759,7 +1801,7 @@
           <!-- D5 -->
           <article class="day-sheet" data-day-card="d5">
             <div class="day-banner">
-              <img src="assets/spot-oldcebu.webp" alt="ไม้กางเขนมาเจลลันและวิหาร Basilica del Santo Nino ยามเย็นในเมืองเก่าเซบู" width="960" height="540" loading="lazy">
+              <img class="focal-d5" src="assets/spot-oldcebu.webp" alt="ไม้กางเขนมาเจลลันและวิหาร Basilica del Santo Nino ยามเย็นในเมืองเก่าเซบู" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
               <h2 class="day-heading">D5 พฤ. 15 เม.ย. · เมืองเก่าเซบู + Busay พระอาทิตย์ตก</h2>
@@ -1865,7 +1907,7 @@
           <!-- D6 -->
           <article class="day-sheet" data-day-card="d6">
             <div class="day-banner">
-              <img src="assets/spot-mactan.webp" alt="ชายฝั่งเกาะมักตันและอนุสรณ์สถาน Lapu-Lapu ใต้ท้องฟ้าแจ่มใสเดือนเมษายน" width="960" height="540" loading="lazy">
+              <img class="focal-d6" src="assets/spot-mactan.webp" alt="ชายฝั่งเกาะมักตันและอนุสรณ์สถาน Lapu-Lapu ใต้ท้องฟ้าแจ่มใสเดือนเมษายน" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
               <h2 class="day-heading">D6 ศ. 16 เม.ย. · มักตัน → บินกลับไทย</h2>
