@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>เซบู 2027 · คู่มือเดินทาง 11–16 เม.ย. 2027</title>
+  <meta name="theme-color" content="#0A3D62">
+  <meta name="description" content="คู่มือเดินทางครอบครัว เกาะเซบู ฟิลิปปินส์ 11–16 เมษายน 2027 · Moalboal, Kawasan, Oslob, เมืองเก่าเซบู และมักตัน">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ocean-deep: #0A3D62;
+      --ocean-mid: #0C567D;
+      --lagoon: #0B7A7A;
+      --lagoon-bright: #0EA5A4;
+      --lagoon-tint: #E6F7F7;
+      --sun-gold: #D98200;
+      --sun-bright: #FBBF24;
+      --sun-tint: #FFF6DC;
+      --coral: #C9452A;
+      --coral-bright: #E85D3F;
+      --coral-tint: #FDEEE9;
+      --seafoam: #F2F8FA;
+      --paper: #FFFFFF;
+      --ink: #0A2536;
+      --ink-muted: #3F5B6B;
+      --line: #D4E4EC;
+      --line-soft: #E7F0F5;
+      --shadow-sheet: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --shadow-dock: 0 12px 28px rgba(0, 0, 0, 0.28);
+      --font-display: 'Prompt', sans-serif;
+      --font-body: 'Noto Sans Thai', sans-serif;
+      --font-mono: 'Chivo Mono', monospace;
+      --radius-sheet: 18px;
+      --radius-ctl: 12px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--seafoam);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: #C4F1F1;
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--sun-gold);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--ocean-mid);
+      text-underline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ===== Ocean-Window Hero Masthead ===== */
+    .ocean-hero {
+      position: relative;
+      background: var(--ocean-deep);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .ocean-hero-media {
+      position: relative;
+      min-height: 276px;
+      display: flex;
+      align-items: flex-end;
+      background: #06253C;
+    }
+
+    .ocean-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 38%;
+    }
+
+    .ocean-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 34, 56, 0.08) 0%,
+        rgba(6, 34, 56, 0.22) 44%,
+        rgba(6, 34, 56, 0.88) 82%,
+        rgba(6, 34, 56, 0.95) 100%
+      );
+    }
+
+    .ocean-hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 120px 18px 34px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 6vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FFE49E;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-route {
+      margin: 10px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.875rem;
+      color: #DDF3FA;
+    }
+
+    .hero-route span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-wave {
+      display: block;
+      width: 100%;
+      height: 22px;
+      margin-top: -21px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ===== Main Reading Shell ===== */
+    .shell {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 6px 14px 108px;
+    }
+
+    /* ===== Sticky Horizontal Island-Stamp Day Strip ===== */
+    .stamp-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -14px 18px;
+      padding: 10px 14px 12px;
+      background: rgba(242, 248, 250, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stamp-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 14px;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: #9CC2D3 transparent;
+    }
+
+    .stamp-strip::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .stamp-strip::-webkit-scrollbar-thumb {
+      background: #9CC2D3;
+      border-radius: 999px;
+    }
+
+    .stamp-btn {
+      flex: 0 0 auto;
+      min-width: 86px;
+      min-height: 62px;
+      padding: 8px 11px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      scroll-snap-align: start;
+      position: relative;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .stamp-btn:hover {
+      border-color: var(--ocean-mid);
+    }
+
+    .stamp-btn[aria-pressed="true"] {
+      background: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .stamp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stamp-code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--lagoon);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stamp-btn[aria-pressed="true"] .stamp-code {
+      color: var(--sun-bright);
+    }
+
+    .stamp-icon {
+      width: 16px;
+      height: 16px;
+      stroke: var(--ocean-mid);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    .stamp-btn[aria-pressed="true"] .stamp-icon {
+      stroke: #CBEAF4;
+    }
+
+    .stamp-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .stamp-date {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .stamp-btn[aria-pressed="true"] .stamp-date {
+      color: #CBEAF4;
+    }
+
+    .today-flag {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      line-height: 1.4;
+      border: 1.5px solid #FFFFFF;
+    }
+
+    /* ===== Tab Panel Wrapper ===== */
+    .panel-inner {
+      display: block;
+    }
+
+    .day-stack {
+      display: grid;
+      gap: 22px;
+    }
+
+    /* ===== Day Editorial Sheet ===== */
+    .day-sheet {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sheet);
+      overflow: hidden;
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .day-sheet[hidden] {
+      display: none;
+    }
+
+    .day-banner {
+      position: relative;
+      aspect-ratio: 16 / 7;
+      max-height: 220px;
+      width: 100%;
+      overflow: hidden;
+      background: var(--ocean-deep);
+    }
+
+    .day-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .day-header {
+      padding: 16px 18px 14px;
+      border-bottom: 1.5px solid var(--line-soft);
+      background: #FAFDFF;
+    }
+
+    .day-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4.5vw, 1.875rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ocean-deep);
+      text-wrap: balance;
+    }
+
+    .day-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      align-items: center;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--seafoam);
+      color: var(--ocean-deep);
+      border: 1px solid var(--line);
+    }
+
+    .meta-pill.stay {
+      background: var(--lagoon-tint);
+      color: #075959;
+      border-color: #B4E3E3;
+    }
+
+    .meta-pill.sun {
+      background: var(--sun-tint);
+      color: #7A4700;
+      border-color: #F3D58D;
+    }
+
+    .meta-pill svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    /* ===== Schedule Stop Rows (Flat Hairlines, Zero Nested Cards) ===== */
+    .stops {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .stop {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .stop:first-child {
+      border-top: 0;
+    }
+
+    .stop.highlight {
+      background: #FFFDF4;
+    }
+
+    .stop-time {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--lagoon-tint);
+      border: 1px solid #C2E5E5;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stop.highlight .stop-time {
+      background: var(--sun-tint);
+      border-color: #EED089;
+    }
+
+    .t-start {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+    }
+
+    .stop.highlight .t-start {
+      color: #824700;
+    }
+
+    .t-end {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .t-end::before {
+      content: "– ";
+    }
+
+    .stop-body {
+      min-width: 0;
+    }
+
+    .stop-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .opt-tag {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+      padding: 1px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--sun-tint);
+      color: #7A4700;
+      border: 1px solid #EAC874;
+    }
+
+    .stop-sub {
+      margin: 4px 0 0;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      max-width: 65ch;
+    }
+
+    .stop-transit {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ocean-mid);
+    }
+
+    .stop-transit svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    /* ===== Place Action Row (Driver Plaque + 44x44 Maps Pin) ===== */
+    .place-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .plaque-btn {
+      min-width: 0;
+      flex: 0 1 auto;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--seafoam);
+      color: var(--ocean-deep);
+      border: 1.5px solid #9EC3D4;
+      border-radius: var(--radius-ctl);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      line-height: 1.25;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .plaque-btn:hover {
+      background: #E2F1F7;
+      border-color: var(--ocean-deep);
+    }
+
+    .maps-btn {
+      flex: none;
+      white-space: nowrap;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 1.5px solid var(--coral);
+      border-radius: var(--radius-ctl);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .maps-btn:hover {
+      background: var(--ocean-deep);
+      border-color: var(--ocean-deep);
+    }
+
+    .maps-btn svg,
+    .plaque-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    .day-note {
+      margin: 0;
+      padding: 13px 18px;
+      background: var(--coral-tint);
+      border-top: 1px solid #F3CFC4;
+      color: #6E2212;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.55;
+    }
+
+    .stop-photo {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 7;
+      max-height: 190px;
+      width: 100%;
+    }
+
+    .stop-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .day-note svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--coral);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+      margin-top: 3px;
+    }
+
+    /* ===== Secondary Sections (Flights & Stays, Souvenirs, Checklist) ===== */
+    .section-title {
+      margin: 28px 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4.2vw, 1.75rem);
+      font-weight: 700;
+      color: var(--ocean-deep);
+      line-height: 1.25;
+    }
+
+    .section-title:first-child {
+      margin-top: 10px;
+    }
+
+    .info-sheet {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sheet);
+      overflow: hidden;
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .info-row {
+      padding: 16px 18px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .info-row:first-child {
+      border-top: 0;
+    }
+
+    .flight-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      align-items: baseline;
+    }
+
+    .flight-code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--lagoon);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flight-route {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .flight-time {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info-note {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    .stay-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+    }
+
+    .stay-dates {
+      margin: 3px 0 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--lagoon);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== Souvenirs & Local Eats Grid ===== */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .shop-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sheet);
+      overflow: hidden;
+      box-shadow: var(--shadow-sheet);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .shop-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #FAF5EB;
+    }
+
+    .shop-body {
+      padding: 15px 18px 16px;
+    }
+
+    .shop-body h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      line-height: 1.3;
+    }
+
+    .shop-body p {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      color: var(--ink-muted);
+    }
+
+    .shop-where {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sun-tint);
+      color: #7A4700;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 1px solid #EED089;
+    }
+
+    /* ===== Checklist ===== */
+    .weather-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .weather-cell {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px;
+      text-align: center;
+    }
+
+    .weather-val {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-lbl {
+      margin-top: 2px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .check-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px 12px;
+      padding: 14px 18px;
+      background: #FAFDFF;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .check-prog-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-prog {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .check-bar {
+      width: 100%;
+      max-width: 240px;
+      height: 8px;
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #DCEAF0;
+      overflow: hidden;
+    }
+
+    .check-bar::-webkit-progress-bar {
+      background: #DCEAF0;
+      border-radius: 999px;
+    }
+
+    .check-bar::-webkit-progress-value {
+      background: var(--lagoon);
+      border-radius: 999px;
+    }
+
+    .check-bar::-moz-progress-bar {
+      background: var(--lagoon);
+      border-radius: 999px;
+    }
+
+    .reset-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-ctl);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .reset-btn:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .check-item {
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .check-item:first-child {
+      border-top: 0;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      min-height: 54px;
+      cursor: pointer;
+    }
+
+    .check-label input {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      accent-color: var(--lagoon);
+      flex: none;
+      cursor: pointer;
+    }
+
+    .check-text {
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .check-sub {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .check-label input:checked + .check-text {
+      text-decoration: line-through;
+      color: #516B7A;
+    }
+
+    /* ===== Floating Deep-Ocean Bottom Thumb Dock ===== */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 40;
+      width: min(calc(100% - 20px), 520px);
+      background: var(--ocean-deep);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: var(--shadow-dock);
+    }
+
+    .dock-btn {
+      position: relative;
+      min-height: 52px;
+      padding: 6px 4px;
+      background: transparent;
+      border: 0;
+      border-radius: 16px;
+      color: #B4D4E4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .dock-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dock-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .dock-btn[aria-selected="true"] {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--sun-bright);
+    }
+
+    .dock-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 18% 3px;
+      border-block-end: 3px solid var(--sun-bright);
+      border-radius: 999px;
+    }
+
+    /* ===== Native Modal Driver Plaque Dialog ===== */
+    dialog.plaque-dialog {
+      width: min(calc(100% - 24px), 440px);
+      padding: 0;
+      border: 1.5px solid var(--ocean-deep);
+      border-radius: 20px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+    }
+
+    dialog.plaque-dialog::backdrop {
+      background: rgba(6, 30, 48, 0.62);
+      backdrop-filter: blur(3px);
+    }
+
+    .dlg-head {
+      background: var(--ocean-deep);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dlg-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.4375rem;
+      font-weight: 700;
+    }
+
+    .dlg-close {
+      min-width: 44px;
+      min-height: 44px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .dlg-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .dlg-body {
+      padding: 22px 20px 20px;
+      text-align: center;
+    }
+
+    .dlg-place {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ocean-deep);
+      word-break: break-word;
+    }
+
+    .dlg-area {
+      margin: 8px 0 0;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .dlg-actions {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dlg-copy {
+      min-height: 48px;
+      background: var(--seafoam);
+      color: var(--ocean-deep);
+      border: 1.5px solid var(--ocean-deep);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .dlg-map {
+      min-height: 48px;
+      background: var(--coral);
+      color: #FFFFFF;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .page-foot {
+      margin-top: 32px;
+      padding: 18px 4px 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .back-home {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--ocean-deep);
+      text-decoration: none;
+    }
+
+    /* ===== Responsive Tablet & Desktop Refinement ===== */
+    @media (min-width: 560px) {
+      .stop {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .stop-time {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        width: 100%;
+      }
+
+      .t-end::before {
+        content: "";
+      }
+    }
+
+    @media (min-width: 680px) {
+      .ocean-hero-media {
+        min-height: 330px;
+      }
+
+      .ocean-hero-img {
+        width: min(100%, 1180px);
+        left: auto;
+        right: 0;
+        object-position: 65% 48%;
+      }
+
+      .ocean-hero-scrim {
+        background: linear-gradient(
+          98deg,
+          rgba(6, 34, 56, 0.96) 0%,
+          rgba(6, 34, 56, 0.86) 32%,
+          rgba(6, 34, 56, 0.34) 50%,
+          rgba(6, 34, 56, 0.04) 68%,
+          transparent 100%
+        );
+      }
+
+      .ocean-hero-inner {
+        padding: 54px 24px 52px;
+      }
+
+      .shell {
+        padding: 10px 24px 116px;
+      }
+
+      .stamp-wrap {
+        margin: 0 -24px 22px;
+        padding: 12px 24px 14px;
+      }
+
+      .stamp-strip {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        overflow-x: visible;
+      }
+
+      .stamp-btn {
+        min-width: 0;
+      }
+
+      .day-header {
+        padding: 20px 24px 16px;
+      }
+
+      .stop {
+        padding: 17px 24px;
+      }
+
+      .day-note {
+        padding: 14px 24px;
+      }
+
+      .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .bottom-dock {
+        position: sticky;
+        top: 0;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: 100%;
+        border-radius: 0;
+        border: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 8px max(24px, calc((100% - 772px) / 2));
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      .dock-btn {
+        flex-direction: row;
+        gap: 8px;
+        min-height: 44px;
+        font-size: 0.9375rem;
+      }
+
+      .stamp-wrap {
+        top: 61px;
+      }
+
+      .shell {
+        padding-bottom: 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="ocean-hero">
+    <div class="ocean-hero-media">
+      <img
+        class="ocean-hero-img"
+        src="assets/hero-whaleshark.webp"
+        alt="ฉลามวาฬและฝูงปลาซาร์ดีนในทะเลเซบูใต้แสงแดดเดือนเมษายน"
+        width="1200"
+        height="675"
+        fetchpriority="high"
+      >
+      <div class="ocean-hero-scrim" aria-hidden="true"></div>
+      <div class="ocean-hero-inner">
+        <h1 class="hero-title">เซบู 2027 · ทริปทะเลครอบครัว</h1>
+        <p class="hero-sub">11–16 เม.ย. 2027 · 6 วัน 5 คืน · ฟิลิปปินส์</p>
+        <div class="hero-route" aria-label="เส้นทางหลักของทริป">
+          <span>Moalboal ซาร์ดีน</span>
+          <span>Kawasan แพน้ำตก</span>
+          <span>Oslob ฉลามวาฬ</span>
+          <span>เมืองเก่าเซบู &amp; Busay</span>
+        </div>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 22" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,12 C280,0 560,22 860,10 C1120,0 1300,16 1440,8 L1440,22 L0,22 Z" fill="#F2F8FA"/>
+    </svg>
+  </header>
+
+  <!-- ===== Adaptive Navigation: Sticky Top Bar on Desktop (>=900px), Floating Thumb Dock on Mobile ===== -->
+  <nav class="bottom-dock" role="tablist" aria-label="หมวดคู่มือเดินทาง">
+    <button type="button" class="dock-btn" id="tab-route" role="tab" aria-selected="true" data-panel="panel-route">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></svg>
+      <span>เส้นทาง</span>
+    </button>
+    <button type="button" class="dock-btn" id="tab-stay" role="tab" aria-selected="false" data-panel="panel-stay">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-5-7-3-3-6-3 7-7 2z"/><path d="M4 20h16"/></svg>
+      <span>บิน &amp; พัก</span>
+    </button>
+    <button type="button" class="dock-btn" id="tab-shop" role="tab" aria-selected="false" data-panel="panel-shop">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>ของฝาก</span>
+    </button>
+    <button type="button" class="dock-btn" id="tab-check" role="tab" aria-selected="false" data-panel="panel-check">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>เช็กลิสต์</span>
+    </button>
+  </nav>
+
+  <main class="shell">
+    <!-- ===== Panel 1: เส้นทางรายวัน ===== -->
+    <section id="panel-route" role="tabpanel" aria-labelledby="tab-route">
+      <div class="panel-inner">
+        <div class="stamp-wrap">
+          <div class="stamp-strip" role="group" aria-label="เลือกวันเดินทาง">
+            <button type="button" class="stamp-btn" data-day="all" aria-pressed="true">
+              <span class="stamp-top">
+                <span class="stamp-code">ALL</span>
+                <svg class="stamp-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span class="stamp-name">ทุกวัน</span>
+              <span class="stamp-date">D1–D6</span>
+            </button>
+            <button type="button" class="stamp-btn" data-day="d1" data-iso="2027-04-11" aria-pressed="false">
+              <span class="stamp-top">
+                <span class="stamp-code">D1</span>
+                <svg class="stamp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-5-7-3-3-6-3 7-7 2z"/></svg>
+              </span>
+              <span class="stamp-name">ไป Moalboal</span>
+              <span class="stamp-date">อา. 11 เม.ย.</span>
+            </button>
+            <button type="button" class="stamp-btn" data-day="d2" data-iso="2027-04-12" aria-pressed="false">
+              <span class="stamp-top">
+                <span class="stamp-code">D2</span>
+                <svg class="stamp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c4-5 11-5 15 0-4 5-11 5-15 0z"/><path d="M17 12l5-4v8l-5-4z"/></svg>
+              </span>
+              <span class="stamp-name">ซาร์ดีน &amp; เต่า</span>
+              <span class="stamp-date">จ. 12 เม.ย.</span>
+            </button>
+            <button type="button" class="stamp-btn" data-day="d3" data-iso="2027-04-13" aria-pressed="false">
+              <span class="stamp-top">
+                <span class="stamp-code">D3</span>
+                <svg class="stamp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v11"/><path d="M10 4v13"/><path d="M15 4v11"/><path d="M3 19c3-2 6 2 9 0s6 2 9 0"/></svg>
+              </span>
+              <span class="stamp-name">แพน้ำตก</span>
+              <span class="stamp-date">อ. 13 เม.ย.</span>
+            </button>
+            <button type="button" class="stamp-btn" data-day="d4" data-iso="2027-04-14" aria-pressed="false">
+              <span class="stamp-top">
+                <span class="stamp-code">D4</span>
+                <svg class="stamp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c4-6 11-6 15-2l3-3v8l-3-2c-4 3-11 3-15-1z"/></svg>
+              </span>
+              <span class="stamp-name">ฉลามวาฬ</span>
+              <span class="stamp-date">พ. 14 เม.ย.</span>
+            </button>
+            <button type="button" class="stamp-btn" data-day="d5" data-iso="2027-04-15" aria-pressed="false">
+              <span class="stamp-top">
+                <span class="stamp-code">D5</span>
+                <svg class="stamp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 5v2H4V8l8-5z"/><path d="M6 10v8M12 10v8M18 10v8M3 19h18"/></svg>
+              </span>
+              <span class="stamp-name">เมืองเก่า &amp; เขา</span>
+              <span class="stamp-date">พฤ. 15 เม.ย.</span>
+            </button>
+            <button type="button" class="stamp-btn" data-day="d6" data-iso="2027-04-16" aria-pressed="false">
+              <span class="stamp-top">
+                <span class="stamp-code">D6</span>
+                <svg class="stamp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H4m10-7l8 7-8 7"/></svg>
+              </span>
+              <span class="stamp-name">มักตัน &amp; กลับ</span>
+              <span class="stamp-date">ศ. 16 เม.ย.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="day-stack">
+          <!-- D1 -->
+          <article class="day-sheet" data-day-card="d1">
+            <div class="day-header">
+              <h2 class="day-heading">D1 อา. 11 เม.ย. · บินเช้า → Moalboal</h2>
+              <div class="day-meta">
+                <span class="meta-pill stay">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
+                  Pescadores Seaview Suites (คืน 1/2)
+                </span>
+                <span class="meta-pill">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                  รับรถขับเองฝั่งตะวันตก
+                </span>
+              </div>
+            </div>
+            <ol class="stops">
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">04:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ถึงดอนเมือง (DMK) เช็กอิน</h3>
+                  <p class="stop-sub">เผื่อเวลาผ่าน ตม. ขาออกและเตรียมขึ้นเครื่องเช้า</p>
+                </div>
+              </li>
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">06:35</span><span class="t-end">11:40</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">บิน 5J 5959 · ดอนเมือง (DMK) → เซบู (CEB)</h3>
+                  <p class="stop-sub">ลงอาคารผู้โดยสารระหว่างประเทศ Terminal 2 (เวลาฟิลิปปินส์เร็วกว่าไทย 1 ชม.)</p>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">11:40</span><span class="t-end">13:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ตม. ซื้อซิม แลกเงิน · รับรถเช่า &amp; ซื้อข้าวเที่ยง</h3>
+                  <p class="stop-sub">ซื้อซิมและแลกเปโซย่อยที่สนามบิน รับรถเช่าที่ Mactan Commercial Arcade และซื้ออาหารเที่ยงแบบเร็วใกล้สนามบิน</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    Grab/แท็กซี่ ~5 นาทีไปจุดรับรถ
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Mactan Commercial Arcade" data-area="Airport Road, Brgy. Pusok, Lapu-Lapu City">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Mactan Commercial Arcade
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Mactan+Commercial+Arcade+Airport+Road+Lapu-Lapu+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Mactan Commercial Arcade">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">13:30</span><span class="t-end">17:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ขับรถลงฝั่งตะวันตกไป Moalboal</h3>
+                  <p class="stop-sub">แวะพักยืดเส้น 15 นาทีแถว Carcar หรือ Barili ระหว่างทาง</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~3.5–4 ชม. (ผ่านสะพาน CCLEX)
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">17:30</span><span class="t-end">19:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">เช็กอินชมอาทิตย์ตกริมทะเล + มื้อเย็นแถว Panagsama</h3>
+                  <p class="stop-sub">เดินเล่นหาร้านอาหารสบายๆ ใกล้ที่พักแล้วพักผ่อน</p>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Pescadores Seaview Suites Moalboal" data-area="Francisco Rd, Basdiot, Moalboal, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Pescadores Seaview Suites
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Pescadores+Seaview+Suites+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Pescadores Seaview Suites Moalboal">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p class="day-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              เตรียมเงินสดเปโซย่อยตั้งแต่สนามบิน เพราะค่าธรรมเนียมและร้านท้องถิ่นส่วนใหญ่รับเงินสด
+            </p>
+          </article>
+
+          <!-- D2 -->
+          <article class="day-sheet" data-day-card="d2">
+            <div class="day-banner">
+              <img src="assets/spot-moalboal.webp" alt="ฝูงปลาซาร์ดีนและเต่าทะเลใต้แสงแดดหน้าร้อนที่หาด Panagsama เมือง Moalboal" width="960" height="540" loading="lazy">
+            </div>
+            <div class="day-header">
+              <h2 class="day-heading">D2 จ. 12 เม.ย. · Moalboal ทะเลทั้งวัน</h2>
+              <div class="day-meta">
+                <span class="meta-pill stay">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
+                  Pescadores Seaview Suites (คืน 2/2)
+                </span>
+                <span class="meta-pill sun">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
+                  วันสบายๆ ริมทะเล
+                </span>
+              </div>
+            </div>
+            <ol class="stops">
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">07:00</span><span class="t-end">08:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ฝูงปลาซาร์ดีน + เต่าทะเล · หาด Panagsama</h3>
+                  <p class="stop-sub">ลงดูฝูงซาร์ดีนและเต่าจากชายหาดพร้อมไกด์ท้องถิ่น หรือนั่งคาเฟ่ชมวิวทะเลริมหาด</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M11 9l-2 4h5"/></svg>
+                    เดินจากที่พัก
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Panagsama Beach, Moalboal" data-area="Basdiot, Moalboal, Cebu (Sardine Run)">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Panagsama Beach
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Panagsama+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Panagsama Beach">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">08:30</span><span class="t-end">12:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">อาบน้ำ มื้อเช้า &amp; พักผ่อนที่รีสอร์ต</h3>
+                  <p class="stop-sub">ว่ายน้ำและพักผ่อนสบายๆ ริมทะเล</p>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">12:00</span><span class="t-end">15:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">มื้อเที่ยง &amp; พักในร่มช่วงแดดแรง</h3>
+                  <p class="stop-sub">แวะคาเฟ่ห้องแอร์ริมทะเลหรือนวดผ่อนคลายแถว Panagsama</p>
+                </div>
+              </li>
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">15:30</span><span class="t-end">19:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">หาดไวต์บีช · White Beach (Basdaku) &amp; ซีฟู้ดริมหาด</h3>
+                  <p class="stop-sub">เล่นน้ำตื้นด้วยกัน ชมพระอาทิตย์ตกริมหาด และมื้อเย็นซีฟู้ด</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~15 นาที
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="White Beach (Basdaku), Moalboal" data-area="Saavedra, Moalboal, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      White Beach · Basdaku
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Basdaku+White+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ White Beach Basdaku">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p class="day-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              ตอนลงดูซาร์ดีนใช้ไกด์ท้องถิ่นเสมอ และเก็บใบเสร็จค่าธรรมเนียมสิ่งแวดล้อมติดตัวไว้
+            </p>
+          </article>
+
+          <!-- D3 -->
+          <article class="day-sheet" data-day-card="d3">
+            <div class="day-banner">
+              <img src="assets/spot-kawasan.webp" alt="น้ำตก Kawasan Falls ชั้นแรกและแพไม้ไผ่ในสระน้ำสีฟ้าเทอร์ควอยซ์กลางป่าเขตร้อน" width="960" height="540" loading="lazy">
+            </div>
+            <div class="day-header">
+              <h2 class="day-heading">D3 อ. 13 เม.ย. · Kawasan → Oslob</h2>
+              <div class="day-meta">
+                <span class="meta-pill stay">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
+                  Way Shack Hostel · Tan-awan (1 คืน)
+                </span>
+              </div>
+            </div>
+            <ol class="stops">
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">07:00</span><span class="t-end">07:45</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">เช็กเอาต์และขับรถไป Badian</h3>
+                  <p class="stop-sub">ทานมื้อเช้าเร็วแล้วออกเดินทางไปน้ำตกก่อนช่วงคนแน่น</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~40 นาที
+                  </div>
+                </div>
+              </li>
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">07:45</span><span class="t-end">11:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">น้ำตกคาวาซัน · Kawasan Falls + แพไม้ไผ่ใต้ม่านน้ำตก</h3>
+                  <p class="stop-sub">เดินริมลำธารทางราบ ~15–20 นาทีสู่ชั้นแรก แล้วนั่งแพไม้ไผ่ชมม่านน้ำตกพร้อมชูชีพ</p>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Kawasan Falls, Badian" data-area="Matutinao, Badian, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Kawasan Falls · Badian
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Kawasan+Falls+Badian+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Kawasan Falls">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">11:00</span><span class="t-end">12:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">เปลี่ยนเสื้อผ้า &amp; มื้อเที่ยงแถวน้ำตก</h3>
+                  <p class="stop-sub">พักทานข้าวสบายๆ ก่อนขับรถลงใต้ต่อ</p>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">12:30</span><span class="t-end">14:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ขับรถลงใต้ไป Tan-awan, Oslob</h3>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~1.5–2 ชม.
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">14:30</span><span class="t-end">19:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">เช็กอินพักผ่อนริมทะเล · มื้อเย็นและนอนเร็ว</h3>
+                  <p class="stop-sub">ที่พักเดิน ~150 ม. ถึงจุดลงทะเบียนดูฉลามวาฬ เตรียมตื่นเช้าวันพรุ่งนี้</p>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Way Shack Hostel, Oslob" data-area="N. Bacalso Ave, Tan-awan, Oslob, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Way Shack Hostel · Tan-awan
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Way+Shack+Hostel+Tan-awan+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Way Shack Hostel Oslob">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p class="day-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              ใส่ชุดว่ายน้ำออกจากที่พักได้เลย เตรียมรองเท้าลุยน้ำ ชุดเปลี่ยน และเงินสดย่อย
+            </p>
+          </article>
+
+          <!-- D4 -->
+          <article class="day-sheet" data-day-card="d4">
+            <div class="day-banner">
+              <img src="assets/spot-oslob.webp" alt="แสงเช้าสีทองที่หาด Tan-awan เมือง Oslob พร้อมเรือบังกาและฉลามวาฬใต้ผิวน้ำใส" width="960" height="540" loading="lazy">
+            </div>
+            <div class="day-header">
+              <h2 class="day-heading">D4 พ. 14 เม.ย. · ฉลามวาฬ → Simala → เมืองเซบู</h2>
+              <div class="day-meta">
+                <span class="meta-pill stay">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
+                  Cebu Parklane International Hotel (คืน 1/2)
+                </span>
+              </div>
+            </div>
+            <ol class="stops">
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">05:30</span><span class="t-end">08:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ชมฉลามวาฬ · Oslob Whale Shark Watching</h3>
+                  <p class="stop-sub">ลงทะเบียน 05:30 ขึ้นเรือพายชมฉลามวาฬใกล้ชิด (ลงว่ายน้ำหรือชมจากบนเรือพายได้)</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M11 9l-2 4h5"/></svg>
+                    เดิน ~150 ม. จากที่พัก · เรือพาย 30 นาที
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Oslob Whale Shark Watching" data-area="Tan-awan, Oslob, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Oslob Whale Shark · Tan-awan
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Oslob+Whale+Shark+Watching+Tan-awan+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Oslob Whale Shark Watching">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">08:00</span><span class="t-end">09:15</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">อาบน้ำ มื้อเช้า &amp; เช็กเอาต์</h3>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">09:15</span><span class="t-end">10:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ป้อมเก่า Cuartel Ruins + โบสถ์ Oslob ริมทะเล</h3>
+                  <p class="stop-sub">แวะชมโบราณสถานหินปะการังริมทะเลทางผ่านขึ้นเหนือ</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~15–20 นาที
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Cuartel Ruins, Oslob" data-area="Poblacion, Oslob, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Cuartel Ruins · Oslob
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cuartel+Ruins+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cuartel Ruins">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">10:00</span><span class="t-end">13:15</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ขับขึ้นเหนือไป Argao &amp; มื้อเที่ยง</h3>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~2 ชม.
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">13:15</span><span class="t-end">14:45</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">โบสถ์สิมาลา · Simala Shrine <span class="opt-tag">ตัวเลือก</span></h3>
+                  <p class="stop-sub">Monastery of the Holy Eucharist · แต่งกายสุภาพ ห้ามกางเกงขาสั้นและเสื้อแขนกุด</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~25–30 นาที
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Simala Shrine (Monastery of the Holy Eucharist)" data-area="Lindogon, Sibonga, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Simala Shrine · Sibonga
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Simala+Shrine+Sibonga+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Simala Shrine">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                  <div class="stop-photo">
+                    <img src="assets/spot-simala.webp" alt="ป้อมหินปะการัง Cuartel Ruins ริมทะเลและโบสถ์ปราสาท Simala Shrine บนเนินเขาเซบูใต้" width="960" height="540" loading="lazy">
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">14:45</span><span class="t-end">17:45</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ขับข้าม CCLEX คืนรถเช่ามักตัน → เช็กอิน Cebu Parklane</h3>
+                  <p class="stop-sub">คืนรถที่ Mactan Commercial Arcade ก่อน 18:00 แล้วนั่ง Grab เข้าโรงแรมพักผ่อน</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    ขับเอง ~2 ชม. · ต่อ Grab 6 ที่นั่ง ~40 นาที
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Cebu Parklane International Hotel" data-area="N. Escario St & Archbishop Reyes Ave, Cebu City">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Cebu Parklane Hotel
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cebu+Parklane+International+Hotel+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cebu Parklane International Hotel">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">17:45</span><span class="t-end">19:15</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">มื้อเย็นใกล้โรงแรม · Ayala Center Cebu</h3>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M11 9l-2 4h5"/></svg>
+                    เดิน ~5 นาทีจากโรงแรม
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p class="day-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              เตรียมเงินสดสำหรับฉลามวาฬและเตรียมกางเกงขายาว/เสื้อมีแขนสำหรับแวะ Simala
+            </p>
+          </article>
+
+          <!-- D5 -->
+          <article class="day-sheet" data-day-card="d5">
+            <div class="day-banner">
+              <img src="assets/spot-oldcebu.webp" alt="ไม้กางเขนมาเจลลันและวิหาร Basilica del Santo Nino ยามเย็นในเมืองเก่าเซบู" width="960" height="540" loading="lazy">
+            </div>
+            <div class="day-header">
+              <h2 class="day-heading">D5 พฤ. 15 เม.ย. · เมืองเก่าเซบู + Busay พระอาทิตย์ตก</h2>
+              <div class="day-meta">
+                <span class="meta-pill stay">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
+                  Cebu Parklane International Hotel (คืน 2/2)
+                </span>
+              </div>
+            </div>
+            <ol class="stops">
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">08:45</span><span class="t-end">10:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ไม้กางเขนมาเจลลัน · Magellan's Cross &amp; Basilica del Santo Niño</h3>
+                  <p class="stop-sub">ชมศาลาไม้กางเขนประวัติศาสตร์และวิหารเก่าแก่ที่สุดในฟิลิปปินส์ (ติดกัน)</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    Grab ~20 นาทีจากโรงแรม
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Magellan's Cross & Basilica del Santo Niño" data-area="Osmeña Blvd, Cebu City">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Magellan's Cross · Basilica
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Magellan's+Cross+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Magellan's Cross">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">10:30</span><span class="t-end">11:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ป้อมซานเปโดร · Fort San Pedro</h3>
+                  <p class="stop-sub">ป้อมหินปะการังยุคสเปนและสวนร่มรื่นริมท่าเรือ</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M11 9l-2 4h5"/></svg>
+                    เดิน ~5 นาที
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Fort San Pedro, Cebu" data-area="Plaza Independencia, Cebu City">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Fort San Pedro
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Fort+San+Pedro+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Fort San Pedro">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">11:45</span><span class="t-end">15:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">มื้อเที่ยงหมูหันเลชอน + เดินห้างแอร์ Ayala Center Cebu</h3>
+                  <p class="stop-sub">ชิมเลชอนขึ้นชื่อ (House of Lechon) แล้วเดินตากแอร์ซื้อมะม่วงอบแห้งและของฝาก (แวะเก็บของที่โรงแรมก่อนขึ้นเขาได้)</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    Grab จากเมืองเก่า → เดินเชื่อม Ayala
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="House of Lechon & Ayala Center Cebu" data-area="Acacia St / Cebu Business Park, Cebu City">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      House of Lechon · Ayala
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Ayala Center Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">15:30</span><span class="t-end">19:45</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">ขึ้นเขา Busay · Temple of Leah &amp; Tops Lookout</h3>
+                  <p class="stop-sub">แวะชมสถาปัตยกรรม Temple of Leah แล้วขึ้นจุดชมวิว Tops ดูพระอาทิตย์ตกและมื้อเย็นบนเขา ก่อนกลับโรงแรม</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    รถเหมาขึ้น-ลงเขา Busay (~30–45 นาที)
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Temple of Leah & Tops Lookout" data-area="Cebu Tops Rd, Busay, Cebu City">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Temple of Leah · Tops
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Tops+Cebu+Busay+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Tops Lookout Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            <p class="day-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              วิหาร Basilica แต่งกายสุภาพ · ช่วงเย็นบนเขา Tops ลมแรง แนะนำพกเสื้อคลุมบางติดตัว
+            </p>
+          </article>
+
+          <!-- D6 -->
+          <article class="day-sheet" data-day-card="d6">
+            <div class="day-banner">
+              <img src="assets/spot-mactan.webp" alt="ชายฝั่งเกาะมักตันและอนุสรณ์สถาน Lapu-Lapu ใต้ท้องฟ้าแจ่มใสเดือนเมษายน" width="960" height="540" loading="lazy">
+            </div>
+            <div class="day-header">
+              <h2 class="day-heading">D6 ศ. 16 เม.ย. · มักตัน → บินกลับไทย</h2>
+              <div class="day-meta">
+                <span class="meta-pill">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-5-7-3-3-6-3 7-7 2z"/></svg>
+                  ต่อเครื่องที่อิโลอิโล (ILO)
+                </span>
+              </div>
+            </div>
+            <ol class="stops">
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">08:00</span><span class="t-end">10:30</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">มื้อเช้า เก็บกระเป๋า &amp; เช็กเอาต์</h3>
+                  <p class="stop-sub">เช็กเอาต์จาก Cebu Parklane International Hotel แล้วข้ามไปเกาะมักตัน</p>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">10:30</span><span class="t-end">13:15</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">Lapu-Lapu Shrine &amp; มื้อเที่ยงร้านแอร์ Mactan Newtown</h3>
+                  <p class="stop-sub">แวะถ่ายรูปสั้นๆ ที่ Mactan Shrine แล้วทานมื้อเที่ยงในห้องแอร์ที่ Mactan Newtown</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    Grab 6 ที่นั่ง ~45 นาทีจากโรงแรม
+                  </div>
+                  <div class="place-bar">
+                    <button type="button" class="plaque-btn" data-place="Mactan Shrine & The Mactan Newtown" data-area="Mactan, Lapu-Lapu City, Cebu">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                      Mactan Newtown
+                    </button>
+                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=The+Mactan+Newtown+Lapu-Lapu+City+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ The Mactan Newtown">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                      Maps
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="stop">
+                <div class="stop-time"><span class="t-start">13:15</span><span class="t-end">14:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">เดินทางไปสนามบินเซบู (CEB) เช็กอิน</h3>
+                  <p class="stop-sub">โหลดกระเป๋าส่งตรงถึงดอนเมือง (DMK)</p>
+                  <div class="stop-transit">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
+                    Grab ~15–20 นาที
+                  </div>
+                </div>
+              </li>
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">17:05</span><span class="t-end">18:00</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">บิน 5J 4080 · เซบู (CEB) → อิโลอิโล (ILO)</h3>
+                  <p class="stop-sub">แวะทานมื้อเย็นโซนด้านนอก (Landside) ก่อนผ่าน ตม. ขาออกที่อิโลอิโล</p>
+                </div>
+              </li>
+              <li class="stop highlight">
+                <div class="stop-time"><span class="t-start">21:30</span><span class="t-end">00:25</span></div>
+                <div class="stop-body">
+                  <h3 class="stop-title">บิน 5J 5970 · อิโลอิโล (ILO) → ดอนเมือง (DMK)</h3>
+                  <p class="stop-sub">ถึงกรุงเทพฯ คืนวันเสาร์ที่ 17 เม.ย. เวลา 00:25 น. โดยสวัสดิภาพ</p>
+                </div>
+              </li>
+            </ol>
+            <p class="day-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              พกพาสปอร์ตติดตัวตั้งแต่เช็กอินขาเซบู (ทำ ตม. ขาออกที่อิโลอิโล) และทานมื้อเย็นด้านนอกก่อนเข้า ตม. เพราะด้านในเกตมีแค่ร้านกาแฟและขนม
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Panel 2: บิน พัก & เดินทาง ===== -->
+    <section id="panel-stay" role="tabpanel" aria-labelledby="tab-stay" hidden="until-found">
+      <div class="panel-inner">
+        <h2 class="section-title">เที่ยวบิน (Cebu Pacific)</h2>
+        <div class="info-sheet">
+          <div class="info-row">
+            <div class="flight-grid">
+              <div>
+                <div class="flight-code">ขาไป · 5J 5959</div>
+                <div class="flight-route">ดอนเมือง (DMK) → เซบู (CEB)</div>
+              </div>
+              <div class="flight-time">06:35 – 11:40</div>
+            </div>
+            <p class="info-note">อา. 11 เม.ย. 2027 · ลง Terminal 2 · เวลาฟิลิปปินส์เร็วกว่าไทย 1 ชม.</p>
+          </div>
+          <div class="info-row">
+            <div class="flight-grid">
+              <div>
+                <div class="flight-code">ขากลับช่วง 1 · 5J 4080</div>
+                <div class="flight-route">เซบู (CEB) → อิโลอิโล (ILO)</div>
+              </div>
+              <div class="flight-time">17:05 – 18:00</div>
+            </div>
+            <p class="info-note">ศ. 16 เม.ย. 2027 · กระเป๋าโหลดส่งต่อถึง DMK · ต่อเครื่อง 3 ชม. 30 นาที</p>
+          </div>
+          <div class="info-row">
+            <div class="flight-grid">
+              <div>
+                <div class="flight-code">ขากลับช่วง 2 · 5J 5970</div>
+                <div class="flight-route">อิโลอิโล (ILO) → ดอนเมือง (DMK)</div>
+              </div>
+              <div class="flight-time">21:30 – 00:25</div>
+            </div>
+            <p class="info-note">ศ. 16 เม.ย. 2027 (ถึง DMK เช้ามืด ส. 17 เม.ย.) · ทำ ตม. ขาออกที่สนามบินอิโลอิโล</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">ที่พักทั้ง 5 คืน</h2>
+        <div class="info-sheet">
+          <div class="info-row">
+            <h3 class="stay-name">Pescadores Seaview Suites Moalboal</h3>
+            <p class="stay-dates">อา. 11 – อ. 13 เม.ย. 2027 · 2 คืน</p>
+            <p class="info-note">โซน Panagsama ใต้ (Francisco Rd, Basdiot) · ติดทะเลชมพระอาทิตย์ตกได้ มีที่จอดรถในที่พัก</p>
+            <div class="place-bar">
+              <button type="button" class="plaque-btn" data-place="Pescadores Seaview Suites Moalboal" data-area="Francisco Rd, Basdiot, Moalboal, Cebu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                โชว์ชื่อที่พัก
+              </button>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Pescadores+Seaview+Suites+Moalboal+Cebu" target="_blank" rel="noopener noreferrer">Maps</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <h3 class="stay-name">Way Shack Hostel · Oslob</h3>
+            <p class="stay-dates">อ. 13 – พ. 14 เม.ย. 2027 · 1 คืน (เช็กอิน 14:00 / เช็กเอาต์ 11:00)</p>
+            <p class="info-note">โซน Tan-awan (N. Bacalso Ave) · เดิน ~150 ม. ถึงจุดลงทะเบียนดูฉลามวาฬ มีที่จอดรถฟรี</p>
+            <div class="place-bar">
+              <button type="button" class="plaque-btn" data-place="Way Shack Hostel, Oslob" data-area="N. Bacalso Ave, Tan-awan, Oslob, Cebu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                โชว์ชื่อที่พัก
+              </button>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Way+Shack+Hostel+Tan-awan+Oslob+Cebu" target="_blank" rel="noopener noreferrer">Maps</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <h3 class="stay-name">Cebu Parklane International Hotel</h3>
+            <p class="stay-dates">พ. 14 – ศ. 16 เม.ย. 2027 · 2 คืน (เช็กอิน 14:00 / เช็กเอาต์ก่อน 12:00)</p>
+            <p class="info-note">โซน Cebu Business Park (แยก Archbishop Reyes ตัด Escario) · เดินไปห้าง Ayala Center ~5 นาที</p>
+            <div class="place-bar">
+              <button type="button" class="plaque-btn" data-place="Cebu Parklane International Hotel" data-area="N. Escario St & Archbishop Reyes Ave, Cebu City">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                โชว์ชื่อที่พัก
+              </button>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cebu+Parklane+International+Hotel+Cebu+City" target="_blank" rel="noopener noreferrer">Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">การเดินทางในเกาะเซบู</h2>
+        <div class="info-sheet">
+          <div class="info-row">
+            <h3 class="stay-name">D1–D4 · รถเช่าขับเอง 7 ที่นั่ง (เกียร์อัตโนมัติ)</h3>
+            <p class="info-note">รับ อา. 11 เม.ย. 12:30 และคืน พ. 14 เม.ย. 18:00 ที่ <strong>1 Mactan Commercial Arcade, Airport Rd, Brgy. Pusok</strong> · ขับชิดขวา (พวงมาลัยซ้าย) ใช้สะพาน CCLEX ออกจากและกลับเข้าเกาะมักตัน</p>
+          </div>
+          <div class="info-row">
+            <h3 class="stay-name">D5–D6 · Grab 6 ที่นั่ง &amp; รถเหมาขึ้นเขา Busay</h3>
+            <p class="info-note">เที่ยวในเมืองเก่าและไปสนามบินใช้ Grab 6 ที่นั่ง · ช่วงบ่ายถึงค่ำ D5 ใช้รถเหมาขึ้น-ลง Temple of Leah และ Tops Lookout</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Panel 3: ของฝาก & ของอร่อยเซบู ===== -->
+    <section id="panel-shop" role="tabpanel" aria-labelledby="tab-shop" hidden="until-found">
+      <div class="panel-inner">
+        <h2 class="section-title">ของฝากและของอร่อยขึ้นชื่อเซบู</h2>
+        <div class="shop-grid">
+          <article class="shop-card">
+            <img src="assets/shop-mango.webp" alt="มะม่วงอบแห้งเซบูและมะม่วงสุกฟิลิปปินส์สีทอง" width="640" height="480" loading="lazy">
+            <div class="shop-body">
+              <h3>มะม่วงอบแห้งเซบู · Cebu Dried Mangoes</h3>
+              <p>ของฝากอันดับหนึ่งของเกาะเซบู รสหวานอมเปรี้ยวหนึบกำลังดี แนะนำแบรนด์ 7D หรือ Cebu Brand ซื้อแบบแพ็กใหญ่ที่ซูเปอร์มาร์เก็ตได้ราคาคุ้มกว่าสนามบิน</p>
+              <span class="shop-where">ซื้อที่: Ayala Center Cebu (D5)</span>
+            </div>
+          </article>
+          <article class="shop-card">
+            <img src="assets/shop-lechon.webp" alt="หมูหันเซบู เลชอน หนังกรอบเสิร์ฟบนใบตองพร้อมส้มจี๊ดกาลามันซี" width="640" height="480" loading="lazy">
+            <div class="shop-body">
+              <h3>หมูหันเซบู · Cebu Lechon</h3>
+              <p>หมูย่างสมุนไพรตะไคร้-กระเทียม หนังกรอบเนื้อนุ่มไม่ต้องจิ้มน้ำจิ้มก็หอมเข้มข้น แนะนำชิมสดๆ มื้อเที่ยงที่ House of Lechon หรือ Rico's</p>
+              <span class="shop-where">ชิมที่: โซน Ayala Center (D5)</span>
+            </div>
+          </article>
+          <article class="shop-card">
+            <img src="assets/shop-otap.webp" alt="ขนมปังกรอบ Otap และคุกกี้ Rosquillos คู่โกโก้ร้อน Sikwate" width="640" height="480" loading="lazy">
+            <div class="shop-body">
+              <h3>ขนมกรอบ Otap &amp; คุกกี้ Rosquillos</h3>
+              <p>Otap พายกรอบเคลือบน้ำตาลหอมเนย และ Rosquillos คุกกี้วงแหวนตำรับเมือง Liloan กินคู่โกโก้ร้อน Sikwate เข้ากันมาก (แนะนำเจ้าดัง Shamrock / Titay's)</p>
+              <span class="shop-where">ซื้อที่: Ayala Center Cebu / Shamrock</span>
+            </div>
+          </article>
+          <article class="shop-card">
+            <img src="assets/shop-guitar.webp" alt="อูคูเลเล่ไม้จิ๋วเซบูและแคบหมู Carcar Chicharon" width="640" height="480" loading="lazy">
+            <div class="shop-body">
+              <h3>แคบหมู Carcar Chicharon &amp; กีตาร์จิ๋วเซบู</h3>
+              <p>แคบหมูทอดกรอบของดีเมือง Carcar (ทางผ่าน D1/D4) และพวงกุญแจ/อูคูเลเล่งานไม้ฝีมือช่างเกาะมักตัน</p>
+              <span class="shop-where">แวะที่: Carcar (D1/D4) · Ayala / Mactan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Panel 4: เช็กลิสต์ & อากาศ ===== -->
+    <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden="until-found">
+      <div class="panel-inner">
+        <h2 class="section-title">อากาศเซบูกลางเดือนเมษายน</h2>
+        <div class="weather-strip">
+          <div class="weather-cell">
+            <div class="weather-val">27–33°C</div>
+            <div class="weather-lbl">ร้อนแดดจัด</div>
+          </div>
+          <div class="weather-cell">
+            <div class="weather-val">05:35 / 17:55</div>
+            <div class="weather-lbl">อาทิตย์ขึ้น/ตก</div>
+          </div>
+          <div class="weather-cell">
+            <div class="weather-val">220V</div>
+            <div class="weather-lbl">ปลั๊ก Type A/B/C</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">เช็กลิสต์เตรียมของ (บันทึกในเครื่อง)</h2>
+        <div class="info-sheet">
+          <div class="check-head">
+            <div class="check-prog-wrap">
+              <span class="check-prog" id="check-progress">0 / 10 รายการ</span>
+              <progress class="check-bar" id="check-bar" value="0" max="10" aria-label="ความคืบหน้าเช็กลิสต์"></progress>
+            </div>
+            <button type="button" class="reset-btn" id="check-reset">ล้างทั้งหมด</button>
+          </div>
+          <ul class="check-list" id="check-list">
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="passport">
+                <span class="check-text">พาสปอร์ต + ลงทะเบียน eTravel QR<span class="check-sub">ลงทะเบียนที่ etravel.gov.ph ภายใน 72 ชม. ก่อนบินทั้งขาเข้าและขาออก</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="license">
+                <span class="check-text">ใบขับขี่ไทย (มีภาษาอังกฤษ) + ใบขับขี่สากล (IDP) + บัตรเครดิตผู้ขับหลัก<span class="check-sub">ใช้ตอนรับรถเช่าที่สนามบินเซบูวันแรก</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="swim">
+                <span class="check-text">ชุดว่ายน้ำ + รองเท้าลุยน้ำ + ผ้าเช็ดตัวแห้งเร็ว<span class="check-sub">ใช้ทุกวันช่วง D2 ซาร์ดีน · D3 น้ำตก Kawasan · D4 ฉลามวาฬ</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="drybag">
+                <span class="check-text">ซองกันน้ำมือถือ / ถุงแห้งสำหรับลงเรือและแพไม้ไผ่<span class="check-sub">ช่วยเก็บมือถือและเงินสดไม่ให้เปียกน้ำทะเล/น้ำตก</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="sun">
+                <span class="check-text">ครีมกันแดด (แบบ Reef-safe) + หมวก + แว่นกันแดด<span class="check-sub">กลางเดือนเมษายนแดดจัดมาก โดยเฉพาะช่วงกลางวัน</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="modest">
+                <span class="check-text">กางเกงขายาว / กระโปรงยาว และเสื้อมีแขน<span class="check-sub">สำหรับเข้าโบสถ์ Simala Shrine (D4) และ Basilica del Santo Niño (D5)</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="jacket">
+                <span class="check-text">เสื้อคลุมบาง 1 ตัว<span class="check-sub">กันลมเย็นบนเขา Tops Lookout (D5) และแอร์บนเครื่องบิน</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="cash">
+                <span class="check-text">เงินสดเปโซ (PHP) แบงก์ย่อย<span class="check-sub">ค่าเข้าฉลามวาฬ Kawasan ไกด์ซาร์ดีน และจุดชมวิวส่วนใหญ่รับเฉพาะเงินสด</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="power">
+                <span class="check-text">พาวเวอร์แบงก์ (นำขึ้นเครื่องเท่านั้น) + สายชาร์จ<span class="check-sub">ไฟฟิลิปปินส์ 220V ใช้ปลั๊กขาแบนแบบเดียวกับไทยส่วนใหญ่</span></span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="check-label">
+                <input type="checkbox" data-item="meds">
+                <span class="check-text">ยาประจำตัว + ถุงผ้าพับได้สำหรับของฝาก<span class="check-sub">เผื่อใส่มะม่วงอบแห้งและขนมจาก Ayala Center วันกลับ</span></span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <span>เซบู 2027 · อัปเดตแผนการเดินทางฉบับพกพา</span>
+      <a class="back-home" href="../">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        กลับหน้ารวมทริป
+      </a>
+    </footer>
+  </main>
+
+  <!-- ===== Native Light-Dismiss Driver Plaque Dialog ===== -->
+  <dialog class="plaque-dialog" id="plaque-dialog" closedby="any" aria-labelledby="plaque-title">
+    <div class="dlg-head">
+      <h2 id="plaque-title">ชื่อสถานที่สำหรับโชว์คนขับ</h2>
+      <form method="dialog">
+        <button type="submit" class="dlg-close" aria-label="ปิดหน้าต่าง">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <p class="dlg-place" id="dlg-place-text"></p>
+      <p class="dlg-area" id="dlg-area-text"></p>
+      <div class="dlg-actions">
+        <button type="button" class="dlg-copy" id="dlg-copy-btn">คัดลอกชื่อ</button>
+        <a class="dlg-map" id="dlg-map-link" href="#" target="_blank" rel="noopener noreferrer">เปิด Google Maps</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      // 1. Primary Bottom Dock Tabs (with hidden="until-found" + beforematch)
+      const tabs = Array.from(document.querySelectorAll('.dock-btn[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('section[role="tabpanel"]'));
+
+      function selectTab(tab, moveFocus) {
+        const targetId = tab.dataset.panel;
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach(p => {
+          if (p.id === targetId) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', 'until-found');
+          }
+        });
+        if (moveFocus) tab.focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = e.key === 'ArrowRight'
+              ? (idx + 1) % tabs.length
+              : (idx - 1 + tabs.length) % tabs.length;
+            selectTab(tabs[next], true);
+          }
+        });
+      });
+
+      panels.forEach(panel => {
+        panel.addEventListener('beforematch', () => {
+          const matchingTab = tabs.find(t => t.dataset.panel === panel.id);
+          if (matchingTab) selectTab(matchingTab, false);
+        });
+      });
+
+      // 2. Island-Stamp Day Filter + Auto-Focus Today in Asia/Manila
+      const dayButtons = Array.from(document.querySelectorAll('.stamp-btn'));
+      const dayCards = Array.from(document.querySelectorAll('[data-day-card]'));
+      let currentDay = 'all';
+
+      function applyDayFilter(dayKey, scrollStamp) {
+        currentDay = dayKey;
+        dayButtons.forEach(btn => {
+          const active = btn.dataset.day === dayKey;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active && scrollStamp) {
+            btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        });
+        dayCards.forEach(card => {
+          const show = dayKey === 'all' || card.dataset.dayCard === dayKey;
+          card.hidden = !show;
+        });
+      }
+
+      dayButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.day;
+          if (key !== 'all' && currentDay === key) {
+            applyDayFilter('all', true);
+          } else {
+            applyDayFilter(key, true);
+          }
+        });
+      });
+
+      // Detect today's date in Cebu local timezone (Asia/Manila)
+      try {
+        const manilaToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+        const todayBtn = dayButtons.find(b => b.dataset.iso === manilaToday);
+        if (todayBtn) {
+          const flag = document.createElement('span');
+          flag.className = 'today-flag';
+          flag.textContent = 'วันนี้';
+          todayBtn.appendChild(flag);
+          applyDayFilter(todayBtn.dataset.day, true);
+        }
+      } catch (_) {}
+
+      // 3. Driver Plaque Native <dialog closedby="any"> + Safari Fallback
+      const dialog = document.getElementById('plaque-dialog');
+      const placeText = document.getElementById('dlg-place-text');
+      const areaText = document.getElementById('dlg-area-text');
+      const copyBtn = document.getElementById('dlg-copy-btn');
+      const mapLink = document.getElementById('dlg-map-link');
+      let activePlace = '';
+
+      document.querySelectorAll('.plaque-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePlace = btn.dataset.place || '';
+          const area = btn.dataset.area || '';
+          placeText.textContent = activePlace;
+          areaText.textContent = area;
+          copyBtn.textContent = 'คัดลอกชื่อ';
+          mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(activePlace + ' ' + area);
+          dialog.showModal();
+        });
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(activePlace);
+          copyBtn.textContent = 'คัดลอกแล้ว';
+        } catch (_) {
+          copyBtn.textContent = 'กดค้างเพื่อคัดลอก';
+        }
+      });
+
+      // Safari fallback for closedby="any"
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const inside =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (!inside) dialog.close();
+        });
+      }
+
+      // 4. Offline-Persisted Checklist
+      const STORAGE_KEY = 'cebu-2027-checklist-v1';
+      const checks = Array.from(document.querySelectorAll('#check-list input[type="checkbox"]'));
+      const progressEl = document.getElementById('check-progress');
+      const progressBar = document.getElementById('check-bar');
+      const resetBtn = document.getElementById('check-reset');
+
+      function loadChecks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          checks.forEach(cb => { cb.checked = Boolean(saved[cb.dataset.item]); });
+        } catch (_) {}
+        updateProgress();
+      }
+
+      function saveChecks() {
+        const state = {};
+        checks.forEach(cb => { state[cb.dataset.item] = cb.checked; });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const done = checks.filter(c => c.checked).length;
+        progressEl.textContent = `${done} / ${checks.length} รายการ`;
+        if (progressBar) {
+          progressBar.max = checks.length;
+          progressBar.value = done;
+        }
+      }
+
+      checks.forEach(cb => cb.addEventListener('change', saveChecks));
+      resetBtn.addEventListener('click', () => {
+        checks.forEach(cb => { cb.checked = false; });
+        saveChecks();
+      });
+      loadChecks();
+
+      // 5. Register Service Worker for Offline Access
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
