@@ -17,6 +17,7 @@
       --page: #E7ECE9;
       --page-deep: #D9E1DC;
       --paper: #FBFAF6;
+      --kraft: #E9E2D2;
       --ink: #1C2A33;
       --ink-soft: #4A5C66;
       --postmark: #23314F;
@@ -389,9 +390,34 @@
     .ink-malaysia { --ink-c: var(--malaysia); }
     .ink-vietnam { --ink-c: var(--vietnam); }
 
-    .ink-taiwan img { filter: url(#ink-taiwan); }
+    .trip-link .type-issue {
+      place-content: start center;
+    }
 
-    /* typographic issues for trips without art */
+    /* the cancellation: sits below the country/date text, above the year band */
+    .cancel {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 3px;
+      height: 48%;
+      color: var(--postmark);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .cancel svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .cancel .c-ring { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0.45; }
+    .cancel .c-wave { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; opacity: 0.32; }
+    .cancel .c-code { fill: currentColor; font-family: var(--font-display); font-size: 21px; opacity: 0.78; }
+    .cancel .c-date { fill: currentColor; font-family: var(--font-body); font-weight: 700; font-size: 13px; opacity: 0.72; }
+
+    /* past issues share one system: country (local name) large, travel dates small, year in the band */
     .type-issue {
       position: absolute;
       inset: 0 0 38px;
@@ -435,47 +461,39 @@
     .strips {
       list-style: none;
       margin: 0;
-      padding: 10px 0;
+      padding: 14px 12px;
       display: grid;
-      gap: 6px;
-      background: var(--page-deep);
-      border-radius: 10px;
+      gap: 14px;
+      position: relative;
+      /* kraft folder holding each trip's sent cover */
+      background: var(--kraft);
+      border-radius: 6px;
       box-shadow: inset 0 1px 3px rgba(28, 42, 51, 0.12);
     }
 
+    /* each past trip = a cover that has been through the post */
     .strip {
       position: relative;
-      padding: 14px 16px 16px;
+      padding: 18px 14px;
+      background: var(--paper);
+      border-radius: 3px;
+      box-shadow: 0 1px 1px rgba(28, 42, 51, 0.12), 0 8px 18px -10px rgba(28, 42, 51, 0.3);
     }
 
-    /* the glassine pocket the stamp slides into */
-    .strip::before {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      pointer-events: none;
-      left: 0;
-      right: 0;
-      top: calc(14px + 139px * 0.5);
-      height: calc(139px * 0.5 + 8px);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28));
-      border-top: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 -1px 0 rgba(28, 42, 51, 0.08);
-      border-radius: 2px;
-    }
 
     .trip-link {
       position: relative;
       display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
+      grid-template-columns: 128px minmax(0, 1fr);
       align-items: center;
       gap: 18px;
       text-decoration: none;
     }
 
     .trip-link .stamp {
-      width: 112px;
+      width: 128px;
     }
+
 
     .trip-link:hover .stamp,
     .trip-link:focus-visible .stamp {
@@ -550,7 +568,36 @@
 
       .trip-link .type-issue {
         inset: 0 0 32px;
-        padding: 8px;
+        padding: 12px 6px 8px;
+        gap: 4px;
+      }
+
+      /* phones: cancel spills past the perforation like a real one; code only, larger */
+      .cancel {
+        right: -26%;
+        bottom: 4px;
+        height: 45%;
+      }
+
+      .cancel .c-date {
+        display: none;
+      }
+
+      .cancel .c-code {
+        font-size: 24px;
+        transform: translateY(6px);
+      }
+
+      .strips {
+        padding: 12px 10px;
+      }
+
+      .strip {
+        padding: 16px 12px;
+      }
+
+      .trip-link {
+        gap: 14px;
       }
 
       .trip-link .type-issue b {
@@ -562,8 +609,29 @@
       }
     }
 
-    .type-issue b {
+    .type-issue b,
+    .type-issue span {
       white-space: nowrap;
+    }
+
+    @media (max-width: 719px) {
+      .trip-link .type-issue span {
+        letter-spacing: 0.02em;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .trip-link .type-issue {
+        gap: 10px;
+      }
+
+      .trip-link .type-issue b {
+        font-size: 1.75rem;
+      }
+
+      .trip-link .type-issue span {
+        font-size: 0.875rem;
+      }
     }
 
     /* ===== Wider screens ===== */
@@ -604,20 +672,14 @@
 
       .strips {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: 18px 12px;
-        gap: 12px;
+        padding: 16px;
+        gap: 14px;
       }
 
       .strip {
-        padding: 16px 14px 18px;
+        padding: 20px 18px 22px;
       }
 
-      .strip::before {
-        left: -6px;
-        right: -6px;
-        top: calc(16px + 238px * 0.55);
-        height: calc(238px * 0.45 + 6px);
-      }
 
       .trip-link {
         grid-template-columns: 1fr;
@@ -644,18 +706,6 @@
 </head>
 
 <body>
-  <!-- single-ink engraving filters for past issues -->
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-    <filter id="ink-taiwan" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues="0.42 0.62 0.86 0.96 0.985" />
-        <feFuncG type="table" tableValues="0.06 0.14 0.52 0.86 0.98" />
-        <feFuncB type="table" tableValues="0.07 0.15 0.52 0.85 0.965" />
-      </feComponentTransfer>
-    </filter>
-  </svg>
-
   <main class="album">
     <header class="album-head">
       <h1 class="album-title" lang="en">My Trips</h1>
@@ -718,9 +768,8 @@
           <a class="trip-link ink-taiwan" href="2026-taipei/">
             <span class="stamp engraved ink-taiwan" style="--tilt:-1.5deg">
               <span class="stamp-face">
-                <img src="2026-taipei/assets/spot-jiufen.webp" alt="" width="750" height="510" loading="lazy" style="object-position:58% 50%">
+                <span class="type-issue" lang="en"><b>Taiwan</b><span>6 – 12 DEC</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">TPE</text><text class="c-date" x="46" y="64" text-anchor="middle">12·XII·26</text></svg></span></span>
                 <span class="legend"></span>
-                <span class="stamp-country" lang="en">TAIWAN</span>
                 <span class="stamp-value">2026</span>
               </span>
             </span>
@@ -736,9 +785,8 @@
           <a class="trip-link ink-malaysia" href="2026-kuala-lumpur/">
             <span class="stamp engraved ink-malaysia" style="--tilt:1deg">
               <span class="stamp-face">
-                <span class="type-issue" lang="en"><b>Kuala<br>Lumpur</b><span>4 – 7 APR</span></span>
+                <span class="type-issue" lang="en"><b>Malaysia</b><span>4 – 7 APR</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">KUL</text><text class="c-date" x="46" y="64" text-anchor="middle">7·IV·26</text></svg></span></span>
                 <span class="legend"></span>
-                <span class="stamp-country" lang="en">MALAYSIA</span>
                 <span class="stamp-value">2026</span>
               </span>
             </span>
@@ -754,9 +802,8 @@
           <a class="trip-link ink-vietnam" href="2025-vietnam/">
             <span class="stamp engraved ink-vietnam" style="--tilt:-0.75deg">
               <span class="stamp-face">
-                <span class="type-issue" lang="vi"><b>Sài Gòn<br>Đà Lạt</b><span>MŨI NÉ</span></span>
+                <span class="type-issue" lang="vi"><b>Việt Nam</b><span>30 DEC – 4 JAN</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SGN</text><text class="c-date" x="46" y="64" text-anchor="middle">4·I·26</text></svg></span></span>
                 <span class="legend"></span>
-                <span class="stamp-country" lang="vi">VIỆT NAM</span>
                 <span class="stamp-value">2025</span>
               </span>
             </span>
