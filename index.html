@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- local-script greetings only: subset to the exact glyphs used -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Noto+Serif+JP:wght@600&text=%E4%BD%A0%E5%A5%BD%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&family=Noto+Serif+JP:wght@500&text=%E4%BD%A0%E5%A5%BD%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF&display=swap" rel="stylesheet">
   <style>
     :root {
       --page: #E7ECE9;
@@ -427,19 +427,21 @@
       right: 14px;
       bottom: 12px;
       max-width: 52%;
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 400;
-      line-height: 1.05;
+      /* a second voice under the country name: body face, smaller, ink muted toward slate */
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
       text-align: right;
       white-space: normal;
-      opacity: 0.92;
+      color: color-mix(in srgb, var(--ink-c) 55%, var(--ink-soft));
     }
 
     .type-issue .hello:lang(zh-Hant) {
       font-family: 'Noto Serif TC', serif;
-      font-weight: 600;
-      font-size: 1.625rem;
+      font-weight: 500;
+      font-size: 1.125rem;
       letter-spacing: 0.1em;
     }
 
@@ -450,14 +452,10 @@
 
     .type-issue .hello:lang(ja) {
       font-family: 'Noto Serif JP', serif;
-      font-weight: 600;
-      font-size: 1rem;
+      font-weight: 500;
+      font-size: 0.75rem;
       max-width: none;
       white-space: nowrap;
-    }
-
-    .br-phone {
-      display: none;
     }
 
     @media (max-width: 959px) {
@@ -472,22 +470,19 @@
       .trip-link .type-issue .hello {
         right: 8px;
         bottom: 6px;
-        font-size: 0.9375rem;
-        letter-spacing: 0;
+        font-size: 0.8125rem;
+        letter-spacing: 0.01em;
       }
 
       .trip-link .type-issue .hello:lang(zh-Hant) {
-        font-size: 1.25rem;
-      }
-
-      .trip-link .type-issue .hello:lang(ja) {
         font-size: 0.9375rem;
       }
 
-
-      .br-phone {
-        display: inline;
+      .trip-link .type-issue .hello:lang(ja) {
+        font-size: 0.75rem;
       }
+
+
     }
 
     /* country texture behind each past stamp, in the stamp's own ink */
@@ -905,15 +900,15 @@
       }
 
       .strip:first-child:nth-last-child(odd) .type-issue .hello {
-        font-size: 1.25rem;
+        font-size: 0.9375rem;
       }
 
       .strip:first-child:nth-last-child(odd) .type-issue .hello:lang(zh-Hant) {
-        font-size: 1.625rem;
+        font-size: 1.125rem;
       }
 
       .strip:first-child:nth-last-child(odd) .type-issue .hello:lang(ja) {
-        font-size: 1rem;
+        font-size: 0.875rem;
       }
     }
 
@@ -1060,7 +1055,7 @@
           <a class="trip-link" href="2025-vietnam/">
             <span class="stamp engraved ink-vietnam" style="--tilt:-0.75deg">
               <span class="stamp-face">
-                <span class="type-issue tex tex-vietnam" lang="vi"><b style="--chars:8">Việt Nam</b><span class="hello" lang="vi">Xin<br class="br-phone"> chào</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SGN</text><text class="c-date" x="46" y="64" text-anchor="middle">4·I·26</text></svg></span></span>
+                <span class="type-issue tex tex-vietnam" lang="vi"><b style="--chars:8">Việt Nam</b><span class="hello" lang="vi">Xin chào</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SGN</text><text class="c-date" x="46" y="64" text-anchor="middle">4·I·26</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2025</span>
               </span>
