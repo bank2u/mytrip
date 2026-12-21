@@ -2,146 +2,810 @@
 <html lang="th">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Trips</title>
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧳</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #F8F9FA;
-            --card: #FFFFFF;
-            --text: #264653;
-            --muted: #6c757d;
-            --line: #e3e6ea;
-            --accent: #2A9D8F;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#E7ECE9">
+  <title>My Trips</title>
+  <meta name="description" content="สมุดสะสมการเดินทางของเรา: ทริปถัดไปและทริปที่ผ่านมา">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='2' fill='%23FBFAF6' stroke='%230E6F78' stroke-width='2' stroke-dasharray='3 2'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%230E6F78'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page: #E7ECE9;
+      --page-deep: #D9E1DC;
+      --paper: #FBFAF6;
+      --ink: #1C2A33;
+      --ink-soft: #4A5C66;
+      --postmark: #23314F;
+      --air-red: #C33A32;
+      --air-blue: #2552A3;
+      --cebu: #0E6F78;
+      --taiwan: #A8272A;
+      --malaysia: #23408E;
+      --vietnam: #2F6B4E;
+      --font-display: 'Chonburi', 'Noto Sans Thai', serif;
+      --font-body: 'Noto Sans Thai', system-ui, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #14191c;
-                --card: #1d2428;
-                --text: #e6ecef;
-                --muted: #9aa7ae;
-                --line: #2c363b;
-                --accent: #4fc3b4;
-            }
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
 
-        body {
-            font-family: 'Kanit', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-            padding: 32px 16px;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(28, 42, 51, 0.035) 31px 32px),
+        var(--page);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
 
-        main {
-            max-width: 560px;
-            margin: 0 auto;
-        }
+    ::selection {
+      background: rgba(14, 111, 120, 0.22);
+    }
 
-        h1 {
-            font-weight: 600;
-            font-size: 1.75rem;
-            margin: 0 0 24px;
-        }
+    a {
+      color: inherit;
+    }
 
-        ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: grid;
-            gap: 12px;
-        }
+    a:focus-visible {
+      outline: 3px solid var(--air-blue);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
 
-        a.trip {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            min-height: 72px;
-            padding: 16px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            color: inherit;
-            text-decoration: none;
-        }
+    .album {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: max(28px, env(safe-area-inset-top)) 16px 56px;
+    }
 
-        a.trip:hover,
-        a.trip:focus-visible {
-            border-color: var(--accent);
-        }
+    /* ===== Album title ===== */
+    .album-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 4px 20px;
+    }
 
-        .flag {
-            font-size: 2rem;
-            line-height: 1;
-        }
+    .album-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2rem, 1.4rem + 3vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
 
-        .name {
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
+    .album-sub {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-align: right;
+    }
 
-        .meta {
-            color: var(--muted);
-            font-weight: 300;
-            font-size: 0.95rem;
-        }
-    </style>
+    /* ===== Airmail envelope: the next trip ===== */
+    .envelope {
+      position: relative;
+      display: block;
+      padding: 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      background: repeating-linear-gradient(-45deg,
+          var(--air-red) 0 14px,
+          var(--paper) 14px 21px,
+          var(--air-blue) 21px 35px,
+          var(--paper) 35px 42px);
+      box-shadow: 0 1px 2px rgba(28, 42, 51, 0.12), 0 14px 30px -12px rgba(28, 42, 51, 0.28);
+    }
+
+    .envelope-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr);
+      grid-template-areas:
+        "label stamp"
+        "addr  addr";
+      gap: 26px 10px;
+      padding: 16px 16px 20px;
+      background: var(--paper);
+      border-radius: 2px;
+    }
+
+    .stamp-slot {
+      grid-area: stamp;
+      position: relative;
+      justify-self: end;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .envelope .stamp {
+      --tilt: 1.5deg;
+    }
+
+    .envelope .stamp-face {
+      aspect-ratio: 5 / 4;
+    }
+
+    .envelope .stamp-face img {
+      object-position: 30% 72%;
+    }
+
+    /* Postmark = countdown */
+    .postmark {
+      position: absolute;
+      left: -54%;
+      bottom: -40%;
+      width: 86%;
+      aspect-ratio: 1;
+      color: var(--postmark);
+      pointer-events: none;
+      transform: rotate(-12deg);
+      mix-blend-mode: multiply;
+      animation: postmark-in 520ms var(--ease-out) 260ms backwards;
+    }
+
+    .postmark svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .postmark .pm-ring {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      opacity: 0.88;
+    }
+
+    .postmark .pm-ring-inner {
+      stroke-width: 1.4;
+    }
+
+    .postmark .pm-arc {
+      fill: currentColor;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
+      opacity: 0.88;
+    }
+
+    .postmark .pm-num {
+      fill: currentColor;
+      font-family: var(--font-display);
+      font-size: 35px;
+      opacity: 0.92;
+    }
+
+    .postmark .pm-unit {
+      fill: currentColor;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 15px;
+      opacity: 0.92;
+    }
+
+    .postmark .pm-wave {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      opacity: 0.7;
+    }
+
+    @keyframes postmark-in {
+      from {
+        opacity: 0;
+        transform: rotate(-4deg) scale(1.35);
+      }
+    }
+
+    .address {
+      grid-area: addr;
+      display: grid;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1.5px dashed rgba(28, 42, 51, 0.22);
+    }
+
+    .address h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 1.8rem + 4vw, 3.75rem);
+      line-height: 1.1;
+      color: var(--cebu);
+    }
+
+    .address h2 small {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+
+    .address-lines {
+      margin: 4px 0 0;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .address-lines .when {
+      display: block;
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+
+    .open-guide {
+      justify-self: start;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 20px 10px 22px;
+      border-radius: 999px;
+      background: var(--cebu);
+      color: #FFFFFF;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      transition: background-color 200ms var(--ease-out), gap 200ms var(--ease-out);
+    }
+
+    .open-guide svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .envelope:hover .open-guide {
+      background: #0A5A62;
+      gap: 14px;
+    }
+
+    /* ===== Perforated stamp ===== */
+    .stamp {
+      --tilt: 0deg;
+      position: relative;
+      display: block;
+      padding: 8px;
+      transform: rotate(var(--tilt));
+      filter: drop-shadow(0 1px 0.5px rgba(28, 42, 51, 0.22)) drop-shadow(0 5px 8px rgba(28, 42, 51, 0.14));
+      transition: transform 260ms var(--ease-out), filter 260ms var(--ease-out);
+    }
+
+    .stamp::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      -webkit-mask: radial-gradient(circle at center, transparent 3.4px, #000 3.9px) -6px -6px / 12px 12px round;
+      mask: radial-gradient(circle at center, transparent 3.4px, #000 3.9px) -6px -6px / 12px 12px round;
+    }
+
+    .stamp-face {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .stamp-face img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* engraved frame line + legend band */
+    .stamp-face::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(251, 250, 246, 0.85);
+      pointer-events: none;
+    }
+
+    .stamp-country,
+    .stamp-value {
+      position: absolute;
+      z-index: 1;
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      line-height: 1;
+    }
+
+    .stamp-country {
+      top: 12px;
+      left: 12px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .stamp-value {
+      right: 11px;
+      bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+    }
+
+    /* single-ink engraved issues (past trips) */
+    .stamp.engraved .stamp-face {
+      background: var(--paper);
+    }
+
+    .stamp.engraved .stamp-face::after {
+      border-color: var(--ink-c);
+      opacity: 0.55;
+    }
+
+    .stamp.engraved .stamp-country,
+    .stamp.engraved .stamp-value {
+      color: var(--paper);
+      text-shadow: none;
+    }
+
+    .stamp.engraved .legend {
+      position: absolute;
+      inset: auto 0 0;
+      height: 38px;
+      background: var(--ink-c);
+    }
+
+    .stamp.engraved .stamp-country {
+      top: auto;
+      bottom: 13px;
+      left: 11px;
+    }
+
+    .ink-taiwan { --ink-c: var(--taiwan); }
+    .ink-malaysia { --ink-c: var(--malaysia); }
+    .ink-vietnam { --ink-c: var(--vietnam); }
+
+    .ink-taiwan img { filter: url(#ink-taiwan); }
+
+    /* typographic issues for trips without art */
+    .type-issue {
+      position: absolute;
+      inset: 0 0 38px;
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      padding: 14px;
+      text-align: center;
+      color: var(--ink-c);
+      background:
+        repeating-radial-gradient(circle at 50% 120%, transparent 0 7px, color-mix(in srgb, var(--ink-c) 14%, transparent) 7px 8px),
+        var(--paper);
+    }
+
+    .type-issue b {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1.05;
+    }
+
+    .type-issue span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== Stockbook: past trips ===== */
+    .stockbook {
+      margin-top: 44px;
+    }
+
+    .stockbook h2 {
+      margin: 0 4px 14px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
+      line-height: 1.2;
+    }
+
+    .strips {
+      list-style: none;
+      margin: 0;
+      padding: 10px 0;
+      display: grid;
+      gap: 6px;
+      background: var(--page-deep);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 3px rgba(28, 42, 51, 0.12);
+    }
+
+    .strip {
+      position: relative;
+      padding: 14px 16px 16px;
+    }
+
+    /* the glassine pocket the stamp slides into */
+    .strip::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      left: 0;
+      right: 0;
+      top: calc(14px + 139px * 0.5);
+      height: calc(139px * 0.5 + 8px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28));
+      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 -1px 0 rgba(28, 42, 51, 0.08);
+      border-radius: 2px;
+    }
+
+    .trip-link {
+      position: relative;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      text-decoration: none;
+    }
+
+    .trip-link .stamp {
+      width: 112px;
+    }
+
+    .trip-link:hover .stamp,
+    .trip-link:focus-visible .stamp {
+      transform: rotate(0deg) translateY(-4px);
+      filter: drop-shadow(0 1px 0.5px rgba(28, 42, 51, 0.22)) drop-shadow(0 12px 14px rgba(28, 42, 51, 0.2));
+    }
+
+    .cap {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cap-name {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+
+    .cap-route {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cap-date {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cap-go {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-c);
+    }
+
+    .cap-go svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nw {
+      white-space: nowrap;
+    }
+
+
+    /* small stamps on phones: the caption names the country */
+    @media (max-width: 719px) {
+      .trip-link .stamp-country {
+        display: none;
+      }
+
+      .trip-link .stamp-value {
+        font-size: 1.125rem;
+      }
+
+      .trip-link .stamp.engraved .legend {
+        height: 32px;
+      }
+
+      .trip-link .type-issue {
+        inset: 0 0 32px;
+        padding: 8px;
+      }
+
+      .trip-link .type-issue b {
+        font-size: 1rem;
+      }
+
+      .trip-link .type-issue span {
+        font-size: 0.6875rem;
+      }
+    }
+
+    .type-issue b {
+      white-space: nowrap;
+    }
+
+    /* ===== Wider screens ===== */
+    @media (min-width: 720px) {
+      .album {
+        padding: 48px 28px 72px;
+      }
+
+      .envelope {
+        padding: 11px;
+      }
+
+      .envelope-body {
+        grid-template-columns: minmax(0, 1fr) 360px;
+        grid-template-areas:
+          "label stamp"
+          "addr  stamp";
+        gap: 18px 36px;
+        padding: 28px 32px 32px;
+      }
+
+      .stamp-slot {
+        max-width: none;
+        align-self: center;
+      }
+
+      .address {
+        align-self: end;
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .postmark {
+        left: -26%;
+        bottom: -14%;
+        width: 52%;
+      }
+
+      .strips {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 18px 12px;
+        gap: 12px;
+      }
+
+      .strip {
+        padding: 16px 14px 18px;
+      }
+
+      .strip::before {
+        left: -6px;
+        right: -6px;
+        top: calc(16px + 238px * 0.55);
+        height: calc(238px * 0.45 + 6px);
+      }
+
+      .trip-link {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        gap: 16px;
+      }
+
+      .trip-link .stamp {
+        width: min(100%, 190px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .postmark {
+        animation: none;
+      }
+
+      .stamp,
+      .open-guide {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
-    <main>
-        <h1>🧳 My Trips</h1>
-        <ul>
-            <!-- Newest first. One entry per published [yyyy]-[place]/index.html -->
-            <li>
-                <a class="trip" href="2027-cebu/">
-                    <span class="flag">🇵🇭</span>
-                    <span>
-                        <div class="name">เซบู · Moalboal – Oslob – Cebu City</div>
-                        <div class="meta">11–16 เม.ย. 2027 · 6 วัน 5 คืน</div>
-                    </span>
-                </a>
-            </li>
-            <li>
-                <a class="trip" href="2026-taipei/">
-                    <span class="flag">🇹🇼</span>
-                    <span>
-                        <div class="name">ไต้หวัน · Sun Moon Lake – Taipei</div>
-                        <div class="meta">6–12 ธ.ค. 2026 · 7 วัน 6 คืน</div>
-                    </span>
-                </a>
-            </li>
-            <li>
-                <a class="trip" href="2026-kuala-lumpur/">
-                    <span class="flag">🇲🇾</span>
-                    <span>
-                        <div class="name">กัวลาลัมเปอร์ · Kuala Lumpur</div>
-                        <div class="meta">4–7 เม.ย. 2026 · 4 วัน 3 คืน</div>
-                    </span>
-                </a>
-            </li>
-            <li>
-                <a class="trip" href="2025-vietnam/">
-                    <span class="flag">🇻🇳</span>
-                    <span>
-                        <div class="name">เวียดนาม · Saigon – Dalat – Mui Ne</div>
-                        <div class="meta">30 ธ.ค. 2025 – 4 ม.ค. 2026</div>
-                    </span>
-                </a>
-            </li>
-        </ul>
-    </main>
+  <!-- single-ink engraving filters for past issues -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <filter id="ink-taiwan" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.42 0.62 0.86 0.96 0.985" />
+        <feFuncG type="table" tableValues="0.06 0.14 0.52 0.86 0.98" />
+        <feFuncB type="table" tableValues="0.07 0.15 0.52 0.85 0.965" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <main class="album">
+    <header class="album-head">
+      <h1 class="album-title" lang="en">My Trips</h1>
+      <p class="album-sub">สมุดสะสมการเดินทาง</p>
+    </header>
+
+    <!-- Next trip. Update when a new trip page goes live. -->
+    <a class="envelope" href="2027-cebu/" data-start="2027-04-11" data-end="2027-04-16" aria-describedby="pm-text">
+      <div class="envelope-body">
+
+        <div class="stamp-slot">
+          <span class="stamp">
+            <span class="stamp-face">
+              <img src="2027-cebu/assets/hero-cebu.webp" alt="" width="960" height="540" fetchpriority="high">
+              <span class="stamp-country" lang="en">PILIPINAS</span>
+              <span class="stamp-value">2027</span>
+            </span>
+          </span>
+          <div class="postmark" aria-hidden="true">
+            <svg viewBox="-10 -10 180 140">
+              <defs>
+                <path id="pm-top" d="M 14 60 A 46 46 0 0 1 106 60" />
+                <path id="pm-bot" d="M 7 60 A 53 53 0 0 0 113 60" />
+              </defs>
+              <circle class="pm-ring" cx="60" cy="60" r="56" />
+              <circle class="pm-ring pm-ring-inner" cx="60" cy="60" r="43" />
+              <text class="pm-arc"><textPath href="#pm-top" startOffset="50%" text-anchor="middle">ทริปถัดไป</textPath></text>
+              <text class="pm-arc"><textPath href="#pm-bot" startOffset="50%" text-anchor="middle">CEBU · 11 IV 2027</textPath></text>
+              <text class="pm-unit" x="60" y="43" text-anchor="middle" data-pm="pre">อีก</text>
+              <text class="pm-num" x="60" y="77" text-anchor="middle" data-pm="num">–</text>
+              <text class="pm-unit" x="60" y="94" text-anchor="middle" data-pm="unit">วัน</text>
+              <path class="pm-wave" d="M 122 38 q 7 -6 14 0 t 14 0 t 14 0" />
+              <path class="pm-wave" d="M 122 52 q 7 -6 14 0 t 14 0 t 14 0" />
+              <path class="pm-wave" d="M 122 66 q 7 -6 14 0 t 14 0 t 14 0" />
+              <path class="pm-wave" d="M 122 80 q 7 -6 14 0 t 14 0 t 14 0" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="address">
+          <h2>เซบู<small lang="en">CEBU · PHILIPPINES</small></h2>
+          <p class="address-lines">
+            <span class="when">11–16 เม.ย. 2027 · 6 วัน 5 คืน</span>
+            <span class="nw">Moalboal ·</span> <span class="nw">Kawasan ·</span> <span class="nw">Oslob ·</span> <span class="nw">Cebu City ·</span> <span class="nw">Mactan</span>
+          </p>
+          <span class="open-guide">เปิดคู่มือทริป
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
+
+        <span class="sr-only" id="pm-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+      </div>
+    </a>
+
+    <!-- Past trips, newest first. One strip per published [yyyy]-[place]/index.html -->
+    <section class="stockbook" aria-labelledby="past-title">
+      <h2 id="past-title">ทริปที่ผ่านมา</h2>
+      <ul class="strips">
+        <li class="strip">
+          <a class="trip-link ink-taiwan" href="2026-taipei/">
+            <span class="stamp engraved ink-taiwan" style="--tilt:-1.5deg">
+              <span class="stamp-face">
+                <img src="2026-taipei/assets/spot-jiufen.webp" alt="" width="750" height="510" loading="lazy" style="object-position:58% 50%">
+                <span class="legend"></span>
+                <span class="stamp-country" lang="en">TAIWAN</span>
+                <span class="stamp-value">2026</span>
+              </span>
+            </span>
+            <span class="cap">
+              <span class="cap-name">ไต้หวัน</span>
+              <span class="cap-route"><span class="nw">Sun Moon Lake</span> – Taipei</span>
+              <span class="cap-date"><span class="nw">6–12 ธ.ค. 2026</span> · <span class="nw">7 วัน 6 คืน</span></span>
+              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="strip">
+          <a class="trip-link ink-malaysia" href="2026-kuala-lumpur/">
+            <span class="stamp engraved ink-malaysia" style="--tilt:1deg">
+              <span class="stamp-face">
+                <span class="type-issue" lang="en"><b>Kuala<br>Lumpur</b><span>4 – 7 APR</span></span>
+                <span class="legend"></span>
+                <span class="stamp-country" lang="en">MALAYSIA</span>
+                <span class="stamp-value">2026</span>
+              </span>
+            </span>
+            <span class="cap">
+              <span class="cap-name">กัวลาลัมเปอร์</span>
+              <span class="cap-route">Kuala Lumpur</span>
+              <span class="cap-date"><span class="nw">4–7 เม.ย. 2026</span> · <span class="nw">4 วัน 3 คืน</span></span>
+              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="strip">
+          <a class="trip-link ink-vietnam" href="2025-vietnam/">
+            <span class="stamp engraved ink-vietnam" style="--tilt:-0.75deg">
+              <span class="stamp-face">
+                <span class="type-issue" lang="vi"><b>Sài Gòn<br>Đà Lạt</b><span>MŨI NÉ</span></span>
+                <span class="legend"></span>
+                <span class="stamp-country" lang="vi">VIỆT NAM</span>
+                <span class="stamp-value">2025</span>
+              </span>
+            </span>
+            <span class="cap">
+              <span class="cap-name">เวียดนาม</span>
+              <span class="cap-route">Saigon – Dalat – <span class="nw">Mui Ne</span></span>
+              <span class="cap-date"><span class="nw">30 ธ.ค. 2025</span> – <span class="nw">4 ม.ค. 2026</span></span>
+              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Postmark countdown, counted in Thailand time.
+    (() => {
+      const env = document.querySelector('.envelope[data-start]');
+      if (!env) return;
+      const dayMs = 86400000;
+      const toDay = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
+      let todayIso;
+      try {
+        todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+      } catch (_) {
+        todayIso = new Date().toISOString().slice(0, 10);
+      }
+      const today = toDay(todayIso);
+      const start = toDay(env.dataset.start);
+      const end = toDay(env.dataset.end);
+      const set = (k, v) => { const el = env.querySelector(`[data-pm="${k}"]`); if (el) el.textContent = v; };
+      let spoken;
+      if (today < start) {
+        const n = Math.round((start - today) / dayMs);
+        set('pre', 'อีก'); set('num', String(n)); set('unit', 'วัน');
+        spoken = `อีก ${n} วันถึงทริป`;
+      } else if (today <= end) {
+        const k = Math.round((today - start) / dayMs) + 1;
+        set('pre', 'วันที่'); set('num', String(k)); set('unit', 'ของทริป');
+        spoken = `ตอนนี้วันที่ ${k} ของทริป`;
+      } else {
+        set('pre', 'ทริปนี้'); set('num', 'จบ'); set('unit', 'แล้ว');
+        spoken = 'ทริปนี้จบแล้ว';
+      }
+      const sr = document.getElementById('pm-text');
+      if (sr) sr.textContent = spoken;
+    })();
+  </script>
 </body>
 
 </html>
