@@ -412,42 +412,37 @@
       white-space: nowrap;
     }
 
+    /* Day facts read as plain lines with an icon, not pills */
     .day-meta {
       margin-top: 8px;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 8px;
+      gap: 4px 18px;
       align-items: center;
     }
 
     .meta-pill {
       display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 14px;
-      font-size: 0.8125rem;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.875rem;
       font-weight: 600;
-      background: var(--seafoam);
-      color: var(--ocean-deep);
-      border: 1px solid var(--line);
+      color: var(--ocean-mid);
+      line-height: 1.4;
     }
 
     .meta-pill.stay {
-      background: var(--lagoon-tint);
       color: #075959;
-      border-color: #B4E3E3;
     }
 
     .meta-pill.sun {
-      background: var(--sun-tint);
       color: #7A4700;
-      border-color: #F3D58D;
     }
 
     .meta-pill svg {
-      width: 14px;
-      height: 14px;
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -456,85 +451,89 @@
       flex: none;
     }
 
-    /* ===== Schedule Stop Rows (Flat Hairlines, Zero Nested Cards) ===== */
+    /* ===== Schedule: time gutter + timeline rail ===== */
     .stops {
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 10px 0 6px;
     }
 
-    /* Phone: Maps sits in the empty space right of the time pill.
-       Wide: time | body | Maps in three columns. */
     .stop {
+      --pad-l: 14px;
+      --time-w: 48px;
+      --gap: 30px;
+      --rail-x: calc(var(--pad-l) + var(--time-w) + var(--gap) / 2 - 1px);
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px 12px;
-      align-items: center;
-      padding: 16px 18px;
-      border-top: 1px solid var(--line-soft);
+      grid-template-columns: var(--time-w) minmax(0, 1fr);
+      column-gap: var(--gap);
+      padding: 12px 18px 14px var(--pad-l);
     }
 
-    .stop:first-child {
-      border-top: 0;
+    /* the rail runs through every row, so the day reads as one line */
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: var(--rail-x);
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #CFE3EC;
     }
 
-    .stop.highlight {
-      background: #FFFDF4;
+    .stop:first-child::before { top: 20px; }
+    .stop:last-child::before { bottom: auto; height: 20px; }
+
+    /* stop dot */
+    .stop::after {
+      content: "";
+      position: absolute;
+      left: calc(var(--rail-x) - 5px);
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2.5px solid var(--lagoon);
+      box-sizing: border-box;
+    }
+
+    .stop.highlight::after {
+      left: calc(var(--rail-x) - 7px);
+      top: 14px;
+      width: 16px;
+      height: 16px;
+      background: var(--sun-bright);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px var(--sun-gold);
     }
 
     .stop-time {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      align-self: flex-start;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--lagoon-tint);
-      border: 1px solid #C2E5E5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: 2px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      line-height: 1.25;
-    }
-
-    .stop > .stop-time {
-      grid-column: 1;
-      grid-row: 1;
-      justify-self: start;
-    }
-
-    .stop > .place-bar {
-      grid-column: 2;
-      grid-row: 1;
-      margin: 0;
-    }
-
-    .stop > .stop-body {
-      grid-column: 1 / -1;
-    }
-
-    .stop.highlight .stop-time {
-      background: var(--sun-tint);
-      border-color: #EED089;
+      line-height: 1.2;
+      text-align: right;
     }
 
     .t-start {
-      font-size: 1.0625rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--ocean-deep);
     }
 
     .stop.highlight .t-start {
-      color: #824700;
+      color: #8A4B00;
     }
 
     .t-end {
-      font-size: 0.875rem;
+      margin-top: 2px;
+      font-size: 0.8125rem;
       font-weight: 500;
       color: var(--ink-muted);
-    }
-
-    .t-end::before {
-      content: "– ";
     }
 
     .stop-body {
@@ -548,6 +547,11 @@
       font-weight: 700;
       line-height: 1.38;
       color: var(--ink);
+    }
+
+    .stop.highlight .stop-title {
+      font-size: 1.1875rem;
+      color: var(--ocean-deep);
     }
 
     .opt-tag {
@@ -574,7 +578,8 @@
     .stop-transit {
       margin-top: 6px;
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
+      line-height: 1.45;
       gap: 5px;
       font-size: 0.8125rem;
       font-weight: 600;
@@ -582,6 +587,7 @@
     }
 
     .stop-transit svg {
+      margin-top: 2px;
       width: 15px;
       height: 15px;
       stroke: currentColor;
@@ -615,6 +621,29 @@
       grid-row: 1;
       margin-top: 0;
       align-self: start;
+    }
+
+    /* Left gutter = when + where: Maps sits under the time */
+    .stop > .stop-time { grid-column: 1; grid-row: 1; }
+    .stop > .stop-body { grid-column: 2; grid-row: 1 / span 2; }
+
+    .stop > .place-bar {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .stop > .place-bar .maps-btn {
+      flex-direction: column;
+      gap: 2px;
+      width: 48px;
+      min-height: 0;
+      padding: 6px 0 5px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      justify-content: center;
     }
 
     .place-bar {
@@ -673,12 +702,12 @@
 
     .day-note {
       margin: 0;
-      padding: 13px 18px;
-      background: var(--coral-tint);
-      border-top: 1px solid #F3CFC4;
-      color: #6E2212;
+      padding: 14px 18px;
+      background: var(--sun-tint);
+      border-top: 1px solid #F1DFAE;
+      color: #5A3A00;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 500;
       display: flex;
       align-items: flex-start;
       gap: 9px;
@@ -704,7 +733,7 @@
     .day-note svg {
       width: 18px;
       height: 18px;
-      stroke: var(--coral);
+      stroke: var(--sun-gold);
       fill: none;
       stroke-width: 2.2;
       stroke-linecap: round;
@@ -822,47 +851,59 @@
       border: 1px solid var(--line);
       border-radius: var(--radius-sheet);
       overflow: hidden;
-      box-shadow: var(--shadow-sheet);
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 116px minmax(0, 1fr);
     }
 
     .shop-card img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
+      min-height: 140px;
       object-fit: cover;
       background: #FAF5EB;
     }
 
     .shop-body {
-      padding: 15px 18px 16px;
+      padding: 14px 16px 15px;
     }
 
     .shop-body h3 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.125rem;
+      font-size: 1.0625rem;
       font-weight: 700;
       color: var(--ocean-deep);
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .shop-body p {
       margin: 6px 0 0;
-      font-size: 1rem;
+      font-size: 0.9375rem;
+      line-height: 1.55;
       color: var(--ink-muted);
     }
 
-    .shop-where {
-      margin-top: 10px;
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--sun-tint);
+    .shop-body .shop-where {
+      margin-top: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
       color: #7A4700;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       font-weight: 700;
-      border: 1px solid #EED089;
+      line-height: 1.4;
+    }
+
+    .shop-body .shop-where svg {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* ===== Checklist ===== */
@@ -1102,30 +1143,21 @@
     /* ===== Responsive Tablet & Desktop Refinement ===== */
     @media (min-width: 560px) {
       .stop {
-        grid-template-columns: 112px minmax(0, 1fr) auto;
-        gap: 16px;
-        align-items: start;
+        --time-w: 72px;
+        --gap: 40px;
       }
 
-      .stop > .stop-body {
-        grid-column: 2;
-        grid-row: 1;
+      .stop > .place-bar .maps-btn {
+        flex-direction: row;
+        gap: 4px;
+        width: auto;
+        padding: 5px 10px 5px 8px;
+        border-radius: 999px;
+        font-size: 0.8125rem;
       }
 
-      .stop > .place-bar {
-        grid-column: 3;
-      }
-
-      .stop-time {
-        flex-direction: column;
-        gap: 2px;
-        padding: 6px 10px;
-        border-radius: 12px;
-        width: 100%;
-      }
-
-      .t-end::before {
-        content: "";
+      .t-start {
+        font-size: 1.0625rem;
       }
     }
 
@@ -1166,7 +1198,8 @@
       }
 
       .stop {
-        padding: 17px 24px;
+        --pad-l: 20px;
+        padding-right: 24px;
       }
 
       .day-note {
@@ -1175,6 +1208,17 @@
 
       .shop-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .shop-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+
+      .shop-card img {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 3 / 2;
       }
     }
 
@@ -1241,6 +1285,70 @@
 
       .shell {
         padding-bottom: 48px;
+      }
+    }
+
+    /* Wide screens: each day is a spread — illustration, title and tip
+       on the left, the timeline on the right. */
+    @media (min-width: 1024px) {
+      .shell {
+        max-width: 1120px;
+      }
+
+      .ocean-hero-inner {
+        max-width: 1120px;
+      }
+
+      .bottom-dock {
+        padding-inline: max(24px, calc((100% - 1072px) / 2));
+      }
+
+      #panel-stay .panel-inner,
+      #panel-check .panel-inner {
+        max-width: 820px;
+        margin-inline: auto;
+      }
+
+      .day-sheet {
+        display: grid;
+        grid-template-columns: 400px minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+      }
+
+      .day-banner {
+        grid-column: 1;
+        grid-row: 1;
+        aspect-ratio: 4 / 3;
+        max-height: none;
+      }
+
+      .day-header {
+        grid-column: 1;
+        grid-row: 2;
+        border-bottom: 0;
+        background: none;
+        padding: 20px 24px 18px;
+      }
+
+      .day-note {
+        grid-column: 1;
+        grid-row: 3;
+        align-self: start;
+        margin: 0 24px 24px;
+        border: 1px solid #F1DFAE;
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+
+      .stops {
+        grid-column: 2;
+        grid-row: 1 / -1;
+        border-left: 1px solid var(--line-soft);
+        padding: 14px 0 18px;
+      }
+
+      .shop-grid {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -1994,7 +2102,7 @@
             <div class="shop-body">
               <h3>มะม่วงอบแห้งเซบู · Cebu Dried Mangoes</h3>
               <p>ของฝากอันดับหนึ่งของเกาะเซบู รสหวานอมเปรี้ยวหนึบกำลังดี แนะนำแบรนด์ 7D หรือ Cebu Brand ซื้อแบบแพ็กใหญ่ที่ซูเปอร์มาร์เก็ตได้ราคาคุ้มกว่าสนามบิน</p>
-              <span class="shop-where">ซื้อที่: Ayala Center Cebu (D5)</span>
+              <p class="shop-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>ซื้อที่: Ayala Center Cebu (D5)</span></p>
             </div>
           </article>
           <article class="shop-card">
@@ -2002,7 +2110,7 @@
             <div class="shop-body">
               <h3>หมูหันเซบู · Cebu Lechon</h3>
               <p>หมูย่างสมุนไพรตะไคร้-กระเทียม หนังกรอบเนื้อนุ่มไม่ต้องจิ้มน้ำจิ้มก็หอมเข้มข้น แนะนำชิมสดๆ มื้อเที่ยงที่ House of Lechon หรือ Rico's</p>
-              <span class="shop-where">ชิมที่: โซน Ayala Center (D5)</span>
+              <p class="shop-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>ชิมที่: โซน Ayala Center (D5)</span></p>
             </div>
           </article>
           <article class="shop-card">
@@ -2010,7 +2118,7 @@
             <div class="shop-body">
               <h3>ขนมกรอบ Otap &amp; คุกกี้ Rosquillos</h3>
               <p>Otap พายกรอบเคลือบน้ำตาลหอมเนย และ Rosquillos คุกกี้วงแหวนตำรับเมือง Liloan กินคู่โกโก้ร้อน Sikwate เข้ากันมาก (แนะนำเจ้าดัง Shamrock / Titay's)</p>
-              <span class="shop-where">ซื้อที่: Ayala Center Cebu / Shamrock</span>
+              <p class="shop-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>ซื้อที่: Ayala Center Cebu / Shamrock</span></p>
             </div>
           </article>
           <article class="shop-card">
@@ -2018,7 +2126,7 @@
             <div class="shop-body">
               <h3>แคบหมู Carcar Chicharon &amp; กีตาร์จิ๋วเซบู</h3>
               <p>แคบหมูทอดกรอบของดีเมือง Carcar (ทางผ่าน D1/D4) และพวงกุญแจ/อูคูเลเล่งานไม้ฝีมือช่างเกาะมักตัน</p>
-              <span class="shop-where">แวะที่: Carcar (D1/D4) · Ayala / Mactan</span>
+              <p class="shop-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>แวะที่: Carcar (D1/D4) · Ayala / Mactan</span></p>
             </div>
           </article>
         </div>
