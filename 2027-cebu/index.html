@@ -463,10 +463,13 @@
       padding: 0;
     }
 
+    /* Phone: Maps sits in the empty space right of the time pill.
+       Wide: time | body | Maps in three columns. */
     .stop {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 12px;
+      align-items: center;
       padding: 16px 18px;
       border-top: 1px solid var(--line-soft);
     }
@@ -491,6 +494,22 @@
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
+    }
+
+    .stop > .stop-time {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+    }
+
+    .stop > .place-bar {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+    }
+
+    .stop > .stop-body {
+      grid-column: 1 / -1;
     }
 
     .stop.highlight .stop-time {
@@ -518,28 +537,8 @@
       content: "– ";
     }
 
-    /* Title and notes span the row; the transit note and the Maps link
-       share one line so the map doesn't cost a row of its own. */
     .stop-body {
       min-width: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      column-gap: 12px;
-      align-items: center;
-    }
-
-    .stop-body > * {
-      grid-column: 1 / -1;
-    }
-
-    .stop-body > .stop-transit {
-      grid-column: 1;
-      justify-self: start;
-    }
-
-    .stop-body > .place-bar {
-      grid-column: 2;
-      margin-top: 6px;
     }
 
     .stop-title {
@@ -626,34 +625,44 @@
       align-items: center;
     }
 
+    /* Compact pill, same height as the time pill; the hit area
+       is stretched to 44px by ::after so it stays easy to tap. */
     .maps-btn {
+      position: relative;
       flex: none;
       white-space: nowrap;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 8px 14px;
-      background: var(--coral);
-      color: #FFFFFF;
-      border: 1.5px solid var(--coral);
-      border-radius: var(--radius-ctl);
-      font-size: 0.9375rem;
+      min-height: 32px;
+      padding: 5px 12px 5px 10px;
+      background: var(--coral-tint);
+      color: #A83A22;
+      border: 1px solid #F1C2B4;
+      border-radius: 999px;
+      font-size: 0.875rem;
       font-weight: 700;
+      line-height: 1;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+      gap: 5px;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
     }
 
-    .maps-btn:hover {
-      background: var(--ocean-deep);
-      border-color: var(--ocean-deep);
+    .maps-btn::after {
+      content: "";
+      position: absolute;
+      inset: -6px -4px;
+    }
+
+    .maps-btn:hover,
+    .maps-btn:active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
     }
 
     .maps-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.1;
@@ -1093,10 +1102,18 @@
     /* ===== Responsive Tablet & Desktop Refinement ===== */
     @media (min-width: 560px) {
       .stop {
-        display: grid;
-        grid-template-columns: 112px 1fr;
+        grid-template-columns: 112px minmax(0, 1fr) auto;
         gap: 16px;
         align-items: start;
+      }
+
+      .stop > .stop-body {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .stop > .place-bar {
+        grid-column: 3;
       }
 
       .stop-time {
@@ -1403,18 +1420,18 @@
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">11:40</span><span class="t-end">13:30</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Mactan+Commercial+Arcade+Airport+Road+Lapu-Lapu+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Mactan Commercial Arcade">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ตม. ซื้อซิม แลกเงิน · รับรถเช่า &amp; ซื้อข้าวเที่ยง</h3>
                   <p class="stop-sub">ซื้อซิมและแลกเปโซย่อยที่สนามบิน รับรถเช่าที่ Mactan Commercial Arcade และซื้ออาหารเที่ยงแบบเร็วใกล้สนามบิน</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     Grab/แท็กซี่ ~5 นาทีไปจุดรับรถ
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Mactan+Commercial+Arcade+Airport+Road+Lapu-Lapu+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Mactan Commercial Arcade">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
@@ -1431,15 +1448,15 @@
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">17:30</span><span class="t-end">19:30</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Pescadores+Seaview+Suites+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Pescadores Seaview Suites Moalboal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">เช็กอินชมอาทิตย์ตกริมทะเล + มื้อเย็นแถว Panagsama</h3>
                   <p class="stop-sub">เดินเล่นหาร้านอาหารสบายๆ ใกล้ที่พักแล้วพักผ่อน</p>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Pescadores+Seaview+Suites+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Pescadores Seaview Suites Moalboal">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
-                  </div>
                 </div>
               </li>
             </ol>
@@ -1470,18 +1487,18 @@
             <ol class="stops">
               <li class="stop highlight">
                 <div class="stop-time"><span class="t-start">07:00</span><span class="t-end">08:30</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Panagsama+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Panagsama Beach">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ฝูงปลาซาร์ดีน + เต่าทะเล · หาด Panagsama</h3>
                   <p class="stop-sub">ลงดูฝูงซาร์ดีนและเต่าจากชายหาดพร้อมไกด์ท้องถิ่น หรือนั่งคาเฟ่ชมวิวทะเลริมหาด</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M11 9l-2 4h5"/></svg>
                     เดินจากที่พัก
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Panagsama+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Panagsama Beach">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
@@ -1501,18 +1518,18 @@
               </li>
               <li class="stop highlight">
                 <div class="stop-time"><span class="t-start">15:30</span><span class="t-end">19:00</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Basdaku+White+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ White Beach Basdaku">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">หาดไวต์บีช · White Beach (Basdaku) &amp; ซีฟู้ดริมหาด</h3>
                   <p class="stop-sub">เล่นน้ำตื้นด้วยกัน ชมพระอาทิตย์ตกริมหาด และมื้อเย็นซีฟู้ด</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     ขับเอง ~15 นาที
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Basdaku+White+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ White Beach Basdaku">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
@@ -1551,15 +1568,15 @@
               </li>
               <li class="stop highlight">
                 <div class="stop-time"><span class="t-start">07:45</span><span class="t-end">11:00</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Kawasan+Falls+Badian+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Kawasan Falls">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">น้ำตกคาวาซัน · Kawasan Falls + แพไม้ไผ่ใต้ม่านน้ำตก</h3>
                   <p class="stop-sub">เดินริมลำธารทางราบ ~15–20 นาทีสู่ชั้นแรก แล้วนั่งแพไม้ไผ่ชมม่านน้ำตกพร้อมชูชีพ</p>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Kawasan+Falls+Badian+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Kawasan Falls">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
-                  </div>
                 </div>
               </li>
               <li class="stop">
@@ -1581,15 +1598,15 @@
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">14:30</span><span class="t-end">19:00</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Way+Shack+Hostel+Tan-awan+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Way Shack Hostel Oslob">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">เช็กอินพักผ่อนริมทะเล · มื้อเย็นและนอนเร็ว</h3>
                   <p class="stop-sub">ที่พักเดิน ~150 ม. ถึงจุดลงทะเบียนดูฉลามวาฬ เตรียมตื่นเช้าวันพรุ่งนี้</p>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Way+Shack+Hostel+Tan-awan+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Way Shack Hostel Oslob">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
-                  </div>
                 </div>
               </li>
             </ol>
@@ -1616,18 +1633,18 @@
             <ol class="stops">
               <li class="stop highlight">
                 <div class="stop-time"><span class="t-start">05:30</span><span class="t-end">08:00</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Oslob+Whale+Shark+Watching+Tan-awan+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Oslob Whale Shark Watching">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ชมฉลามวาฬ · Oslob Whale Shark Watching</h3>
                   <p class="stop-sub">ลงทะเบียน 05:30 ขึ้นเรือพายชมฉลามวาฬใกล้ชิด (ลงว่ายน้ำหรือชมจากบนเรือพายได้)</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M11 9l-2 4h5"/></svg>
                     เดิน ~150 ม. จากที่พัก · เรือพาย 30 นาที
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Oslob+Whale+Shark+Watching+Tan-awan+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Oslob Whale Shark Watching">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
@@ -1639,18 +1656,18 @@
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">09:15</span><span class="t-end">10:00</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cuartel+Ruins+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cuartel Ruins">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ป้อมเก่า Cuartel Ruins + โบสถ์ Oslob ริมทะเล</h3>
                   <p class="stop-sub">แวะชมโบราณสถานหินปะการังริมทะเลทางผ่านขึ้นเหนือ</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     ขับเอง ~15–20 นาที
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cuartel+Ruins+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cuartel Ruins">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
@@ -1666,6 +1683,12 @@
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">13:15</span><span class="t-end">14:45</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Simala+Shrine+Sibonga+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Simala Shrine">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">โบสถ์สิมาลา · Simala Shrine <span class="opt-tag">ตัวเลือก</span></h3>
                   <p class="stop-sub">Monastery of the Holy Eucharist · แต่งกายสุภาพ ห้ามกางเกงขาสั้นและเสื้อแขนกุด</p>
@@ -1673,28 +1696,22 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     ขับเอง ~25–30 นาที
                   </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Simala+Shrine+Sibonga+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Simala Shrine">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
-                  </div>
                 </div>
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">14:45</span><span class="t-end">17:45</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cebu+Parklane+International+Hotel+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cebu Parklane International Hotel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ขับข้าม CCLEX คืนรถเช่ามักตัน → เช็กอิน Cebu Parklane</h3>
                   <p class="stop-sub">คืนรถที่ Mactan Commercial Arcade ก่อน 18:00 แล้วนั่ง Grab เข้าโรงแรมพักผ่อน</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     ขับเอง ~2 ชม. · ต่อ Grab 6 ที่นั่ง ~40 นาที
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cebu+Parklane+International+Hotel+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cebu Parklane International Hotel">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
@@ -1732,6 +1749,12 @@
             <ol class="stops">
               <li class="stop">
                 <div class="stop-time"><span class="t-start">08:45</span><span class="t-end">10:30</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Magellan's+Cross+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Magellan's Cross">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ไม้กางเขนมาเจลลัน · Magellan's Cross &amp; Basilica del Santo Niño</h3>
                   <p class="stop-sub">ชมศาลาไม้กางเขนประวัติศาสตร์และวิหารเก่าแก่ที่สุดในฟิลิปปินส์ (ติดกัน)</p>
@@ -1739,16 +1762,16 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     Grab ~20 นาทีจากโรงแรม
                   </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Magellan's+Cross+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Magellan's Cross">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
-                  </div>
                 </div>
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">10:30</span><span class="t-end">11:30</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Fort+San+Pedro+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Fort San Pedro">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ป้อมซานเปโดร · Fort San Pedro</h3>
                   <p class="stop-sub">ป้อมหินปะการังยุคสเปนและสวนร่มรื่นริมท่าเรือ</p>
@@ -1756,16 +1779,16 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 20l2-6 3 2v4M11 9l-2 4h5"/></svg>
                     เดิน ~5 นาที
                   </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Fort+San+Pedro+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Fort San Pedro">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
-                  </div>
                 </div>
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">11:45</span><span class="t-end">15:30</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Ayala Center Cebu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">มื้อเที่ยงหมูหันเลชอน + เดินห้างแอร์ Ayala Center Cebu</h3>
                   <p class="stop-sub">ชิมเลชอนขึ้นชื่อ (House of Lechon) แล้วเดินตากแอร์ซื้อมะม่วงอบแห้งและของฝาก (แวะเก็บของที่โรงแรมก่อนขึ้นเขาได้)</p>
@@ -1773,28 +1796,22 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     Grab จากเมืองเก่า → เดินเชื่อม Ayala
                   </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Ayala Center Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
-                  </div>
                 </div>
               </li>
               <li class="stop highlight">
                 <div class="stop-time"><span class="t-start">15:30</span><span class="t-end">19:45</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Tops+Cebu+Busay+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Tops Lookout Cebu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">ขึ้นเขา Busay · Temple of Leah &amp; Tops Lookout</h3>
                   <p class="stop-sub">แวะชมสถาปัตยกรรม Temple of Leah แล้วขึ้นจุดชมวิว Tops ดูพระอาทิตย์ตกและมื้อเย็นบนเขา ก่อนกลับโรงแรม</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     รถเหมาขึ้น-ลงเขา Busay (~30–45 นาที)
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Tops+Cebu+Busay+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Tops Lookout Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
@@ -1829,18 +1846,18 @@
               </li>
               <li class="stop">
                 <div class="stop-time"><span class="t-start">10:30</span><span class="t-end">13:15</span></div>
+                <div class="place-bar">
+                  <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=The+Mactan+Newtown+Lapu-Lapu+City+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ The Mactan Newtown">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Maps
+                  </a>
+                </div>
                 <div class="stop-body">
                   <h3 class="stop-title">Lapu-Lapu Shrine &amp; มื้อเที่ยงร้านแอร์ Mactan Newtown</h3>
                   <p class="stop-sub">แวะถ่ายรูปสั้นๆ ที่ Mactan Shrine แล้วทานมื้อเที่ยงในห้องแอร์ที่ Mactan Newtown</p>
                   <div class="stop-transit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
                     Grab 6 ที่นั่ง ~45 นาทีจากโรงแรม
-                  </div>
-                  <div class="place-bar">
-                    <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=The+Mactan+Newtown+Lapu-Lapu+City+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ The Mactan Newtown">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-                      Maps
-                    </a>
                   </div>
                 </div>
               </li>
