@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#121C27">
+  <title>สิงคโปร์ 2024 · 10–13 ต.ค. 2024</title>
+  <meta name="description" content="แผนทริปสิงคโปร์ 10–13 ต.ค. 2024 (4 วัน 3 คืน) พร้อมลิงก์แผนที่ เที่ยวบิน ที่พัก และรอบโชว์ Marina Bay">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121C27'/%3E%3Cpath d='M16 5L27 16L16 27L5 16Z' fill='none' stroke='%2319B37A' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%230E4DA4' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&text=%E4%BD%9B%E7%89%99%E5%AF%BA%E9%BE%99%E5%8D%8E%E9%99%A2&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F6F8FB;
+      --surface: #FFFFFF;
+      --surface-sub: #EEF3F8;
+      --titanium: #121C27;
+      --titanium-elev: #1B2938;
+      --titanium-line: rgba(216, 225, 235, 0.16);
+      --ink: #121C27;
+      --ink-2: #445568;
+      --ink-on-dark: #F7FAFD;
+      --ink-on-dark-muted: #B6C7D8;
+      --sapphire: #0E4DA4;
+      --sapphire-hover: #0B3E86;
+      --sapphire-soft: #EAF2FC;
+      --sapphire-border: #B8CEE8;
+      --emerald: #0D7A52;
+      --emerald-bright: #19B37A;
+      --emerald-ink: #0A6141;
+      --emerald-soft: #E5F5EE;
+      --amber-ink: #8C4F08;
+      --amber-soft: #FDF3E2;
+      --amber-border: #E8C78E;
+      --rule: #D8E1EB;
+      --rule-soft: #E7EEF5;
+      --rule-strong: #121C27;
+      --font-display: 'Anuphan', 'Noto Sans Thai', system-ui, sans-serif;
+      --font-body: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      --font-sc: 'Noto Sans SC', 'Noto Sans Thai', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scrollbar-color: #9FB1C4 var(--canvas);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(14, 77, 164, 0.18);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sapphire);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sc {
+      font-family: var(--font-sc);
+    }
+
+    /* ===== App Shell ===== */
+    .shell {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ===== Monolith Header ===== */
+    .monolith-head {
+      position: relative;
+      overflow: hidden;
+      background: var(--titanium);
+      color: var(--ink-on-dark);
+      padding: max(18px, env(safe-area-inset-top)) 16px 16px;
+      border-bottom: 3px solid var(--emerald);
+    }
+
+    .monolith-lattice {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 240px;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .head-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .head-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 6vw, 2.125rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .head-dates {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-on-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .head-route {
+      margin: 8px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9375rem;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.4;
+    }
+
+    .beacon {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+
+    .head-meta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--titanium-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .head-code-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .code-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--titanium-elev);
+      border: 1px solid rgba(216, 225, 235, 0.24);
+      color: var(--ink-on-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 4px;
+      margin: -10px 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-on-dark);
+      text-decoration: none;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .back-link:hover {
+      color: #8FC0FF;
+    }
+
+    .back-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ===== Today Jump Banner ===== */
+    .today-jump {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--emerald-soft);
+      border-bottom: 1px solid #B5DEC9;
+      color: var(--emerald-ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .today-jump[hidden] {
+      display: none;
+    }
+
+    .today-jump-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out);
+    }
+
+    .today-jump-btn:hover {
+      background: var(--emerald-ink);
+    }
+
+    /* ===== Mobile Sticky Monolith Rail ===== */
+    .rail-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 1px 0 rgba(18, 28, 39, 0.04);
+    }
+
+    .day-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .day-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rail-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 6px 4px 8px;
+      border-right: 1px solid var(--rule-soft);
+      color: var(--ink-2);
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .rail-tab:last-child {
+      border-right: none;
+    }
+
+    .rail-tab:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .rail-tab .tab-code {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .rail-tab .tab-sub {
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .rail-tab .tab-title-wide {
+      display: none;
+    }
+
+    .rail-tab[aria-selected="true"] {
+      background: var(--sapphire-soft);
+      color: var(--sapphire);
+    }
+
+    .rail-tab[aria-selected="true"] .tab-sub {
+      color: var(--sapphire);
+      font-weight: 600;
+    }
+
+    .rail-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--sapphire);
+    }
+
+    .today-pip {
+      display: none;
+      margin-top: 2px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .rail-tab.is-today .today-pip {
+      display: inline-block;
+    }
+
+    .rail-tab.is-today .tab-sub {
+      display: none;
+    }
+
+    .desktop-only-bar,
+    .rail-ref {
+      display: none;
+    }
+
+    /* ===== Main Reading Column (full-bleed edge-to-edge on mobile) ===== */
+    .main-stage {
+      padding: 0 0 24px;
+    }
+
+    .panel {
+      margin: 0;
+    }
+
+    .panel[hidden="until-found"] {
+      content-visibility: hidden;
+    }
+
+    .panel-sheet {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      padding: 18px 16px 20px;
+    }
+
+    @keyframes sheet-settle {
+      from { transform: translateY(4px); }
+      to { transform: translateY(0); }
+    }
+
+    .panel.is-settling .panel-sheet {
+      animation: sheet-settle 180ms var(--ease-out);
+    }
+
+    .day-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--rule-strong);
+    }
+
+    .day-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 4.8vw, 1.625rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .day-date-sub {
+      margin: 3px 0 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .zone-badge {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--emerald-soft);
+      color: var(--emerald-ink);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* ===== Open Vertical Route Track (per-row connector terminates cleanly at final node) ===== */
+    .route-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0 0 0 22px;
+      position: relative;
+    }
+
+    .stop-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "period map"
+        "body map";
+      gap: 2px 12px;
+      align-items: start;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .stop-row:last-child {
+      border-bottom: none;
+      padding-bottom: 6px;
+    }
+
+    /* Per-row downward spine: stops cleanly at the last waypoint node with zero overshoot */
+    .stop-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: -17px;
+      top: 25px;
+      bottom: -19px;
+      width: 2px;
+      background: var(--rule);
+      pointer-events: none;
+    }
+
+    .stop-row::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 19px;
+      z-index: 1;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sapphire);
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--sapphire);
+    }
+
+    .stop-row.is-flight::before,
+    .stop-row.is-hotel::before {
+      background: var(--surface);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px var(--surface);
+    }
+
+    .stop-row.is-show::before {
+      background: var(--amber-ink);
+      box-shadow: 0 0 0 1.5px var(--amber-ink);
+    }
+
+    .stop-period {
+      grid-area: period;
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--sapphire);
+      line-height: 1.3;
+    }
+
+    .stop-row.is-flight .stop-period,
+    .stop-row.is-hotel .stop-period {
+      color: var(--emerald-ink);
+    }
+
+    .stop-body {
+      grid-area: body;
+      min-width: 0;
+      max-width: 66ch;
+    }
+
+    .stop-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .stop-local {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .stop-meta {
+      margin: 5px 0 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .stop-meta svg {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      stroke: var(--ink-2);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mrt-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .show-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .show-pill svg {
+      flex: none;
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Map action button (≥44×44px) */
+    .map-btn {
+      grid-area: map;
+      justify-self: end;
+      align-self: start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--sapphire-soft);
+      border: 1px solid var(--sapphire-border);
+      color: var(--sapphire);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .map-btn:hover {
+      background: var(--sapphire);
+      border-color: var(--sapphire);
+      color: #FFFFFF;
+    }
+
+    .map-btn svg {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Day Pager */
+    .day-pager {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .pager-btn:hover {
+      background: var(--sapphire-soft);
+      border-color: var(--sapphire-border);
+      color: var(--sapphire);
+    }
+
+    .pager-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pager-spacer {
+      flex: 1;
+    }
+
+    /* ===== Info Panel (Open hairline ledger — zero nested cards) ===== */
+    .info-section {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .info-section:first-of-type {
+      padding-top: 16px;
+    }
+
+    .info-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .info-heading {
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .info-heading svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--sapphire);
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ledger-rows {
+      display: grid;
+    }
+
+    .ledger-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-row:first-child {
+      padding-top: 4px;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .flight-meta {
+      display: grid;
+      gap: 4px;
+    }
+
+    .flight-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flight-dir {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--sapphire);
+    }
+
+    .flight-code {
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--titanium);
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .flight-times {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flight-detail {
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+    }
+
+    .hotel-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hotel-sub {
+      margin: 4px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+    }
+
+    .show-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .show-times {
+      margin: 4px 0 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--amber-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .transit-note {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-2);
+      max-width: 68ch;
+    }
+
+    /* ===== Page Footer (quiet colophon — no duplicate back link or repeated date) ===== */
+    .page-foot {
+      padding: 14px 16px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    /* ===== Desktop Architectural Monolith Spread (960px+) ===== */
+    @media (min-width: 960px) {
+      .shell {
+        max-width: 1260px;
+        padding: 28px 32px 48px;
+        display: grid;
+        grid-template-columns: 348px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        gap: 0 32px;
+        align-items: start;
+      }
+
+      .monolith-column {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        position: sticky;
+        top: 24px;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        box-shadow: 0 10px 28px -18px rgba(18, 28, 39, 0.24);
+      }
+
+      .monolith-head {
+        padding: 24px 22px 20px;
+      }
+
+      .site-title {
+        font-size: 2rem;
+      }
+
+      .rail-wrap {
+        position: static;
+        box-shadow: none;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .day-rail {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .rail-tab {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 10px 18px;
+        border-right: none;
+        border-bottom: 1px solid var(--rule-soft);
+        text-align: left;
+      }
+
+      .rail-tab:last-child {
+        border-bottom: none;
+      }
+
+      .rail-tab .tab-left {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .rail-tab .tab-title-wide {
+        display: inline;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .rail-tab[aria-selected="true"] .tab-title-wide {
+        color: var(--sapphire);
+      }
+
+      .rail-tab .tab-sub {
+        font-size: 0.8125rem;
+      }
+
+      #tab-info .tab-sub {
+        display: none;
+      }
+
+      .rail-tab[aria-selected="true"]::after {
+        inset: 0 auto 0 0;
+        border-block-end: none;
+        border-inline-start: 4px solid var(--sapphire);
+      }
+
+      .rail-ref {
+        display: block;
+        padding: 16px 20px 18px;
+        background: var(--canvas);
+        border-top: 1px solid var(--rule);
+        font-size: 0.875rem;
+      }
+
+      .rail-ref-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .rail-ref-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .rail-ref-label {
+        color: var(--ink-2);
+        font-weight: 600;
+      }
+
+      .rail-ref-val {
+        color: var(--ink);
+        font-weight: 700;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .main-stage {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        padding: 0;
+      }
+
+      .desktop-only-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+        padding: 8px 16px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-md);
+      }
+
+      .desktop-status {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+
+      .view-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: var(--radius-sm);
+        background: var(--canvas);
+        border: 1px solid var(--rule);
+        gap: 4px;
+      }
+
+      .view-btn {
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--ink-2);
+        transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+      }
+
+      .view-btn[aria-pressed="true"] {
+        background: var(--titanium);
+        color: #FFFFFF;
+      }
+
+      .panel-sheet {
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-md);
+        padding: 28px 34px 30px;
+      }
+
+      .is-all-days .panel[data-day] {
+        margin-bottom: 24px;
+      }
+
+      .is-all-days .panel[data-day]:last-of-type {
+        margin-bottom: 0;
+      }
+
+      .is-all-days .panel[data-day] .day-pager {
+        display: none;
+      }
+
+      .route-list {
+        padding-left: 28px;
+      }
+
+      .stop-row {
+        grid-template-columns: 128px minmax(0, 1fr) auto;
+        grid-template-areas: "period body map";
+        gap: 18px;
+        align-items: start;
+        padding: 18px 0;
+      }
+
+      .stop-row::before {
+        left: -28px;
+        top: 24px;
+      }
+
+      .stop-row:not(:last-child)::after {
+        left: -23px;
+        top: 30px;
+        bottom: -24px;
+      }
+
+      .stop-period {
+        font-size: 0.9375rem;
+        padding-top: 3px;
+      }
+
+      .stop-name {
+        font-size: 1.125rem;
+      }
+
+      .ledger-rows.is-flights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 32px;
+      }
+
+      .ledger-rows.is-flights .ledger-row {
+        border-bottom: none;
+        padding: 6px 0;
+      }
+
+      .page-foot {
+        grid-column: 2;
+        padding: 18px 4px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="app-shell">
+    <div class="monolith-column">
+      <header class="monolith-head">
+        <svg class="monolith-lattice" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+          <path d="M40 0L130 180M90 0L180 180M140 0L230 180M190 0L240 100" stroke="#2D4359" stroke-width="1"/>
+          <path d="M240 18L80 180M240 68L130 180M240 118L180 180M190 0L30 180" stroke="#2D4359" stroke-width="1"/>
+          <path d="M0 144H240" stroke="#0D7A52" stroke-width="1.2" stroke-opacity="0.55"/>
+        </svg>
+        <div class="head-inner">
+          <div class="head-top">
+            <h1 class="site-title">สิงคโปร์ 2024</h1>
+            <span class="head-dates">10–13 ต.ค. 2024</span>
+          </div>
+          <p class="head-route">
+            <span class="beacon" aria-hidden="true"></span>
+            <span>Jewel · Marina Bay · USS · ไชนาทาวน์ · Gardens by the Bay</span>
+          </p>
+          <div class="head-meta">
+            <span class="head-code-group">
+              <span class="code-chip mono">SIN · 4 วัน 3 คืน</span>
+              <span class="mono">3K512 / 3K513</span>
+            </span>
+            <a class="back-link" href="../">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span>ทริปทั้งหมด</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <div class="today-jump" id="today-jump" hidden>
+        <span id="today-jump-label">กำลังดูวันอื่น · วันนี้คือวัน 1</span>
+        <button type="button" class="today-jump-btn" id="today-jump-btn">กลับไปวันนี้</button>
+      </div>
+
+      <nav class="rail-wrap" aria-label="เลือกวันและข้อมูลทริป">
+        <div class="day-rail" role="tablist" aria-label="แผนรายวันและข้อมูลทริป">
+          <button type="button" class="rail-tab" role="tab" id="tab-d1" data-target="panel-d1" data-date="2024-10-10" aria-selected="true">
+            <span class="tab-left">
+              <span class="tab-code">D1</span>
+              <span class="tab-title-wide">ถึงสิงคโปร์</span>
+            </span>
+            <span class="tab-sub">10 ต.ค.</span>
+            <span class="today-pip">วันนี้</span>
+          </button>
+          <button type="button" class="rail-tab" role="tab" id="tab-d2" data-target="panel-d2" data-date="2024-10-11" aria-selected="false" tabindex="-1">
+            <span class="tab-left">
+              <span class="tab-code">D2</span>
+              <span class="tab-title-wide">USS · Flyer</span>
+            </span>
+            <span class="tab-sub">11 ต.ค.</span>
+            <span class="today-pip">วันนี้</span>
+          </button>
+          <button type="button" class="rail-tab" role="tab" id="tab-d3" data-target="panel-d3" data-date="2024-10-12" aria-selected="false" tabindex="-1">
+            <span class="tab-left">
+              <span class="tab-code">D3</span>
+              <span class="tab-title-wide">ไชนาทาวน์ · อ่าว</span>
+            </span>
+            <span class="tab-sub">12 ต.ค.</span>
+            <span class="today-pip">วันนี้</span>
+          </button>
+          <button type="button" class="rail-tab" role="tab" id="tab-d4" data-target="panel-d4" data-date="2024-10-13" aria-selected="false" tabindex="-1">
+            <span class="tab-left">
+              <span class="tab-code">D4</span>
+              <span class="tab-title-wide">วันกลับ</span>
+            </span>
+            <span class="tab-sub">13 ต.ค.</span>
+            <span class="today-pip">วันนี้</span>
+          </button>
+          <button type="button" class="rail-tab" role="tab" id="tab-info" data-target="panel-info" aria-selected="false" tabindex="-1">
+            <span class="tab-left">
+              <span class="tab-code">ข้อมูล</span>
+              <span class="tab-title-wide">บิน · พัก · โชว์</span>
+            </span>
+            <span class="tab-sub">บิน·พัก</span>
+          </button>
+        </div>
+      </nav>
+
+      <aside class="rail-ref" aria-label="สรุปเที่ยวบิน ที่พัก และรอบโชว์">
+        <div class="rail-ref-row">
+          <span class="rail-ref-label">ขาไป 10 ต.ค.</span>
+          <span class="rail-ref-val mono">3K512 · 09:25–12:50</span>
+        </div>
+        <div class="rail-ref-row">
+          <span class="rail-ref-label">ขากลับ 13 ต.ค.</span>
+          <span class="rail-ref-val mono">3K513 · 19:15–20:40</span>
+        </div>
+        <div class="rail-ref-row">
+          <span class="rail-ref-label">ที่พัก 3 คืน</span>
+          <span class="rail-ref-val">ibis Sapphire · <span class="mrt-tag mono">EW9</span></span>
+        </div>
+        <div class="rail-ref-row">
+          <span class="rail-ref-label">Spectra</span>
+          <span class="rail-ref-val mono">20:00 · 21:00</span>
+        </div>
+        <div class="rail-ref-row">
+          <span class="rail-ref-label">Garden Rhapsody</span>
+          <span class="rail-ref-val mono">19:45 · 20:45</span>
+        </div>
+      </aside>
+    </div>
+
+    <main class="main-stage" id="main-stage">
+      <div class="desktop-only-bar">
+        <span class="desktop-status" id="desktop-status">บันทึกเส้นทางจริง · เลือกดูรายวันหรือแสดงต่อเนื่องครบ 4 วัน</span>
+        <div class="view-switch" role="group" aria-label="รูปแบบการแสดงผลบนเดสก์ท็อป">
+          <button type="button" class="view-btn" id="view-single" aria-pressed="true">ทีละวัน</button>
+          <button type="button" class="view-btn" id="view-all" aria-pressed="false">ดูครบทั้ง 4 วัน</button>
+        </div>
+      </div>
+
+      <!-- ===== DAY 1 ===== -->
+      <section class="panel" role="tabpanel" id="panel-d1" aria-labelledby="tab-d1" data-day="1">
+        <div class="panel-sheet">
+          <div class="day-header">
+            <div>
+              <h2 class="day-heading">วัน 1 · ถึงสิงคโปร์</h2>
+              <p class="day-date-sub">พฤหัสบดี 10 ต.ค. · Jewel และอ่าว Marina Bay</p>
+            </div>
+            <span class="zone-badge mono">CHANGI → BAY</span>
+          </div>
+          <ol class="route-list">
+            <li class="stop-row is-flight">
+              <div class="stop-period mono">09:25–12:50</div>
+              <div class="stop-body">
+                <h3 class="stop-name">บินไปสนามบินชางงี T4</h3>
+                <span class="stop-local">Changi Airport Terminal 4</span>
+                <p class="stop-meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+                  <span>Jetstar <span class="mono">3K512</span> จากสุวรรณภูมิ</span>
+                </p>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Changi+Airport+Terminal+4+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-period">บ่ายต้น</div>
+              <div class="stop-body">
+                <h3 class="stop-name">Song Fa Bak Kut Teh และ Jewel</h3>
+                <span class="stop-local">Jewel Changi Airport</span>
+                <p class="stop-meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2M16 17v2"/></svg>
+                  <span>รถเมล์จาก T4 ไป Jewel</span>
+                </p>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jewel+Changi+Airport+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row is-hotel">
+              <div class="stop-period">บ่าย</div>
+              <div class="stop-body">
+                <h3 class="stop-name">เช็กอิน ibis budget Singapore Sapphire</h3>
+                <p class="stop-meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+                  <span>ใกล้ MRT Aljunied</span>
+                  <span class="mrt-tag mono">EW9</span>
+                </p>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=ibis+budget+Singapore+Sapphire" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-period">เย็น</div>
+              <div class="stop-body">
+                <h3 class="stop-name">เมอร์ไลออน · Merlion</h3>
+                <span class="stop-local">Merlion Park</span>
+                <p class="stop-meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2M16 17v2"/></svg>
+                  <span>รถเมล์สาย <span class="mono">100</span> ลง Esplanade</span>
+                </p>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Merlion+Park+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row is-show">
+              <div class="stop-period">ค่ำ</div>
+              <div class="stop-body">
+                <h3 class="stop-name">Marina Bay Sands และโชว์ Spectra</h3>
+                <span class="stop-local">Marina Bay Sands Event Plaza</span>
+                <span class="show-pill">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+                  <span>Spectra พฤ. 20:00, 21:00</span>
+                </span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Marina+Bay+Sands+Event+Plaza+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+          </ol>
+
+          <div class="day-pager">
+            <span class="pager-spacer"></span>
+            <button type="button" class="pager-btn" data-jump="tab-d2">
+              <span>วัน 2 · USS &amp; Flyer</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DAY 2 ===== -->
+      <section class="panel" role="tabpanel" id="panel-d2" aria-labelledby="tab-d2" data-day="2" hidden="until-found">
+        <div class="panel-sheet">
+          <div class="day-header">
+            <div>
+              <h2 class="day-heading">วัน 2 · Sentosa และ Marina Bay</h2>
+              <p class="day-date-sub">ศุกร์ 11 ต.ค. · Universal Studios Singapore และ Singapore Flyer</p>
+            </div>
+            <span class="zone-badge mono">SENTOSA → BAY</span>
+          </div>
+          <ol class="route-list">
+            <li class="stop-row">
+              <div class="stop-period">เช้า–บ่าย</div>
+              <div class="stop-body">
+                <h3 class="stop-name">Universal Studios Singapore</h3>
+                <span class="stop-local">Resorts World Sentosa</span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Universal+Studios+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-period">เย็น</div>
+              <div class="stop-body">
+                <h3 class="stop-name">Singapore Flyer</h3>
+                <span class="stop-local">30 Raffles Avenue · Marina Bay</span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Singapore+Flyer" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+          </ol>
+
+          <div class="day-pager">
+            <button type="button" class="pager-btn" data-jump="tab-d1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span>วัน 1</span>
+            </button>
+            <button type="button" class="pager-btn" data-jump="tab-d3">
+              <span>วัน 3 · ไชนาทาวน์ &amp; อ่าว</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DAY 3 ===== -->
+      <section class="panel" role="tabpanel" id="panel-d3" aria-labelledby="tab-d3" data-day="3" hidden="until-found">
+        <div class="panel-sheet">
+          <div class="day-header">
+            <div>
+              <h2 class="day-heading">วัน 3 · ไชนาทาวน์และ Gardens by the Bay</h2>
+              <p class="day-date-sub">เสาร์ 12 ต.ค. · เริ่มเที่ยง Maxwell ปิดท้ายสะเต๊ะ Lau Pa Sat</p>
+            </div>
+            <span class="zone-badge mono">CHINATOWN → BAY</span>
+          </div>
+          <ol class="route-list">
+            <li class="stop-row">
+              <div class="stop-period">เที่ยง</div>
+              <div class="stop-body">
+                <h3 class="stop-name">Maxwell Food Centre</h3>
+                <span class="stop-local">1 Kadayanallur Street · Chinatown</span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Maxwell+Food+Centre+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-period">บ่ายต้น</div>
+              <div class="stop-body">
+                <h3 class="stop-name">วัดพระเขี้ยวแก้ว</h3>
+                <span class="stop-local">Buddha Tooth Relic Temple · <span class="sc" lang="zh-Hans">佛牙寺龙华院</span></span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%9B%E7%89%99%E5%AF%BA%E9%BE%99%E5%8D%8E%E9%99%A2+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row is-show">
+              <div class="stop-period">บ่าย–ค่ำ</div>
+              <div class="stop-body">
+                <h3 class="stop-name">Gardens by the Bay</h3>
+                <span class="stop-local">18 Marina Gardens Drive</span>
+                <span class="show-pill">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+                  <span>Garden Rhapsody ทุกวัน 19:45, 20:45</span>
+                </span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gardens+by+the+Bay+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-period">ค่ำ</div>
+              <div class="stop-body">
+                <h3 class="stop-name">สะเต๊ะที่ Lau Pa Sat</h3>
+                <span class="stop-local">Lau Pa Sat · Satay Street</span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lau+Pa+Sat+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+          </ol>
+
+          <div class="day-pager">
+            <button type="button" class="pager-btn" data-jump="tab-d2">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span>วัน 2</span>
+            </button>
+            <button type="button" class="pager-btn" data-jump="tab-d4">
+              <span>วัน 4 · วันกลับ</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DAY 4 ===== -->
+      <section class="panel" role="tabpanel" id="panel-d4" aria-labelledby="tab-d4" data-day="4" hidden="until-found">
+        <div class="panel-sheet">
+          <div class="day-header">
+            <div>
+              <h2 class="day-heading">วัน 4 · วันกลับ</h2>
+              <p class="day-date-sub">อาทิตย์ 13 ต.ค. · Suntec City ช็อปปิ้ง และบินกลับ</p>
+            </div>
+            <span class="zone-badge mono">SUNTEC → CHANGI</span>
+          </div>
+          <ol class="route-list">
+            <li class="stop-row">
+              <div class="stop-period">เช้า–สาย</div>
+              <div class="stop-body">
+                <h3 class="stop-name">น้ำพุแห่งความมั่งคั่ง · Fountain of Wealth</h3>
+                <span class="stop-local">Suntec City</span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fountain+of+Wealth+Suntec+City+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-period">เที่ยง–บ่าย</div>
+              <div class="stop-body">
+                <h3 class="stop-name">ABC Bargain Centre</h3>
+                <span class="stop-local">Singapore</span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=ABC+Bargain+Centre+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row is-hotel">
+              <div class="stop-period">บ่าย</div>
+              <div class="stop-body">
+                <h3 class="stop-name">กลับโรงแรมรับกระเป๋า ไปสนามบินชางงี T4</h3>
+                <span class="stop-local">ibis budget Singapore Sapphire → Changi Terminal 4</span>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Changi+Airport+Terminal+4+Singapore" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+
+            <li class="stop-row is-flight">
+              <div class="stop-period mono">19:15–20:40</div>
+              <div class="stop-body">
+                <h3 class="stop-name">บินกลับสุวรรณภูมิ</h3>
+                <p class="stop-meta">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+                  <span>Jetstar <span class="mono">3K513</span> จากชางงี T4</span>
+                </p>
+              </div>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Suvarnabhumi+Airport" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>แผนที่</span>
+              </a>
+            </li>
+          </ol>
+
+          <div class="day-pager">
+            <button type="button" class="pager-btn" data-jump="tab-d3">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span>วัน 3</span>
+            </button>
+            <button type="button" class="pager-btn" data-jump="tab-info">
+              <span>เที่ยวบิน · ที่พัก · รอบโชว์</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== INFO PANEL: FLIGHTS, HOTEL, SHOWS, TRANSIT ===== -->
+      <section class="panel" role="tabpanel" id="panel-info" aria-labelledby="tab-info" hidden="until-found">
+        <div class="panel-sheet">
+          <div class="day-header">
+            <div>
+              <h2 class="day-heading">เที่ยวบิน ที่พัก และรอบโชว์</h2>
+              <p class="day-date-sub">พักที่เดียวตลอด 3 คืน · ระบบรถเมล์และ MRT</p>
+            </div>
+            <span class="zone-badge mono">SIN · UTC+8</span>
+          </div>
+
+          <div class="info-section">
+            <h3 class="info-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+              <span>เที่ยวบิน (Jetstar)</span>
+            </h3>
+            <div class="ledger-rows is-flights">
+              <div class="ledger-row">
+                <div class="flight-meta">
+                  <div class="flight-head">
+                    <span class="flight-dir">ขาไป · พฤ. 10 ต.ค.</span>
+                    <span class="flight-code mono">3K512</span>
+                  </div>
+                  <div class="flight-times mono">09:25 BKK → 12:50 SIN</div>
+                  <div class="flight-detail">สุวรรณภูมิ → ชางงี Terminal 4</div>
+                </div>
+              </div>
+              <div class="ledger-row">
+                <div class="flight-meta">
+                  <div class="flight-head">
+                    <span class="flight-dir">ขากลับ · อา. 13 ต.ค.</span>
+                    <span class="flight-code mono">3K513</span>
+                  </div>
+                  <div class="flight-times mono">19:15 SIN → 20:40 BKK</div>
+                  <div class="flight-detail">ชางงี Terminal 4 → สุวรรณภูมิ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h3 class="info-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
+              <span>ที่พัก</span>
+            </h3>
+            <div class="ledger-rows">
+              <div class="ledger-row">
+                <div>
+                  <h4 class="hotel-name">ibis budget Singapore Sapphire</h4>
+                  <p class="hotel-sub">
+                    <span>10–12 ต.ค. 2024 (3 คืน) · ใกล้ MRT Aljunied</span>
+                    <span class="mrt-tag mono">EW9</span>
+                  </p>
+                </div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=ibis+budget+Singapore+Sapphire" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <span>แผนที่</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h3 class="info-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+              <span>รอบโชว์กลางคืน (Marina Bay)</span>
+            </h3>
+            <div class="ledger-rows">
+              <div class="ledger-row">
+                <div>
+                  <h4 class="show-title">Spectra · Marina Bay Sands</h4>
+                  <p class="show-times">อา.–พฤ. 20:00, 21:00 · ศ.–ส. 20:00, 21:00, 22:00</p>
+                </div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Marina+Bay+Sands+Event+Plaza+Singapore" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <span>แผนที่</span>
+                </a>
+              </div>
+              <div class="ledger-row">
+                <div>
+                  <h4 class="show-title">Garden Rhapsody · Gardens by the Bay</h4>
+                  <p class="show-times">ทุกวัน 19:45, 20:45</p>
+                </div>
+                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Supertree+Grove+Gardens+by+the+Bay+Singapore" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <span>แผนที่</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-section">
+            <h3 class="info-heading">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2M16 17v2"/></svg>
+              <span>การเดินทางในเมือง</span>
+            </h3>
+            <p class="transit-note">เดินทางด้วยรถเมล์ MRT และแท็กซี่ จาก Marina Bay กลับโรงแรมขึ้น MRT Bayfront → Bugis → Aljunied แล้วต่อรถเมล์สาย 158 / 100 / 62 / 63 / 80 หรือรถเมล์สาย 133 จากหน้า Marina Bay Sands Theatre</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      <span>บันทึกเส้นทางจริง · ชางงี · Marina Bay · Sentosa · ไชนาทาวน์</span>
+      <span class="mono">SIN · UTC+8</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const shell = document.getElementById('app-shell');
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const dayPanels = panels.filter((p) => p.hasAttribute('data-day'));
+      const todayJump = document.getElementById('today-jump');
+      const todayJumpLabel = document.getElementById('today-jump-label');
+      const todayJumpBtn = document.getElementById('today-jump-btn');
+      const viewSingle = document.getElementById('view-single');
+      const viewAll = document.getElementById('view-all');
+
+      let todayTabId = null;
+
+      function getSingaporeIsoDate() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore' }).format(new Date());
+        } catch (_) {
+          return new Date().toISOString().slice(0, 10);
+        }
+      }
+
+      function triggerSettle(panel) {
+        panel.classList.remove('is-settling');
+        void panel.offsetWidth;
+        panel.classList.add('is-settling');
+      }
+
+      function selectTab(tab, options = {}) {
+        const { focus = false, scrollTop = false, animate = true } = options;
+        if (!tab) return;
+
+        if (shell.classList.contains('is-all-days')) {
+          setAllDays(false, false);
+        }
+
+        const targetId = tab.dataset.target;
+        tabs.forEach((btn) => {
+          const isSelected = btn === tab;
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.tabIndex = isSelected ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+          const show = panel.id === targetId;
+          if (show) {
+            panel.removeAttribute('hidden');
+            if (animate) triggerSettle(panel);
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+          }
+        });
+
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (focus) tab.focus({ preventScroll: true });
+
+        if (todayTabId && todayJump) {
+          todayJump.hidden = tab.id === todayTabId;
+        }
+
+        if (scrollTop) {
+          const stageTop = document.getElementById('main-stage').getBoundingClientRect().top + window.scrollY - 64;
+          if (window.scrollY > stageTop && window.innerWidth < 960) {
+            window.scrollTo({ top: Math.max(0, stageTop), behavior: 'smooth' });
+          }
+        }
+      }
+
+      function setAllDays(enabled, restorePanels = true) {
+        shell.classList.toggle('is-all-days', enabled);
+        if (viewSingle && viewAll) {
+          viewSingle.setAttribute('aria-pressed', String(!enabled));
+          viewAll.setAttribute('aria-pressed', String(enabled));
+        }
+        if (enabled) {
+          dayPanels.forEach((panel) => panel.removeAttribute('hidden'));
+          document.getElementById('panel-info').setAttribute('hidden', 'until-found');
+        } else if (restorePanels) {
+          const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+          const targetId = active.dataset.target;
+          panels.forEach((panel) => {
+            if (panel.id === targetId) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', 'until-found');
+            }
+          });
+        }
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab, { scrollTop: true }));
+        tab.addEventListener('keydown', (e) => {
+          const isVertical = window.innerWidth >= 960;
+          const prevKeys = isVertical ? ['ArrowUp', 'ArrowLeft'] : ['ArrowLeft'];
+          const nextKeys = isVertical ? ['ArrowDown', 'ArrowRight'] : ['ArrowRight'];
+          let nextIdx = null;
+          if (nextKeys.includes(e.key)) nextIdx = (idx + 1) % tabs.length;
+          else if (prevKeys.includes(e.key)) nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], { focus: true });
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = document.getElementById(btn.dataset.jump);
+          selectTab(targetTab, { scrollTop: true });
+        });
+      });
+
+      panels.forEach((panel) => {
+        panel.addEventListener('beforematch', () => {
+          const ownerTab = tabs.find((t) => t.dataset.target === panel.id);
+          if (ownerTab) selectTab(ownerTab, { animate: false });
+        });
+      });
+
+      if (viewSingle && viewAll) {
+        viewSingle.addEventListener('click', () => setAllDays(false));
+        viewAll.addEventListener('click', () => setAllDays(true));
+      }
+
+      const sgToday = getSingaporeIsoDate();
+      const matchingTab = tabs.find((t) => t.dataset.date === sgToday);
+      if (matchingTab) {
+        todayTabId = matchingTab.id;
+        matchingTab.classList.add('is-today');
+        const dayNum = matchingTab.querySelector('.tab-code')?.textContent || '';
+        if (todayJumpLabel) todayJumpLabel.textContent = `กำลังดูวันอื่น · วันนี้คือ ${dayNum}`;
+        if (todayJumpBtn) {
+          todayJumpBtn.addEventListener('click', () => selectTab(matchingTab, { scrollTop: true }));
+        }
+        selectTab(matchingTab, { animate: false });
+      }
+    })();
+  </script>
+</body>
+</html>

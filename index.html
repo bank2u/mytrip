@@ -30,6 +30,7 @@
       --malaysia: #23408E;
       --vietnam: #2F6B4E;
       --japan: #5E4A86;
+      --singapore: #12537A;
       --bali: #8A4A08;
       --cebu-ink: #0E6F78;
       --font-display: 'Chonburi', 'Noto Sans Thai', serif;
@@ -406,6 +407,7 @@
     .ink-malaysia { --ink-c: var(--malaysia); }
     .ink-vietnam { --ink-c: var(--vietnam); }
     .ink-japan { --ink-c: var(--japan); }
+    .ink-singapore { --ink-c: var(--singapore); }
     .ink-bali { --ink-c: var(--bali); }
     .ink-cebu { --ink-c: var(--cebu-ink); }
 
@@ -506,6 +508,7 @@
     }
 
     .tex-taiwan { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 .6H24M.6 0V24%22/%3E%3Crect x=%226%22 y=%226%22 width=%2212%22 height=%2212%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%224%22 height=%224%22/%3E%3C/svg%3E"); --tex-size: 26px; }
+    .tex-singapore { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cpath d=%22M0 12L12 0L24 12L12 24Z%22/%3E%3Cpath d=%22M0 0L24 24M24 0L0 24%22 stroke-opacity=%220.55%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E"); --tex-size: 22px; }
     .tex-bali { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cellipse cx=%226.6%22 cy=%226.6%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(45 6.6 6.6)%22/%3E%3Cellipse cx=%2217.4%22 cy=%2217.4%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(45 17.4 17.4)%22/%3E%3Cellipse cx=%2217.4%22 cy=%226.6%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(-45 17.4 6.6)%22/%3E%3Cellipse cx=%226.6%22 cy=%2217.4%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(-45 6.6 17.4)%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%220%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%2224%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E"); --tex-size: 22px; }
     .tex-cebu { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 3H12M0 6.5H12M0 10H12M12 15H24M12 18.5H24M12 22H24M15 0V12M18.5 0V12M22 0V12M3 12V24M6.5 12V24M10 12V24%22/%3E%3C/svg%3E"); --tex-size: 20px; }
     .tex-malaysia { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cpath d=%22M12 0 24 12 12 24 0 12Z%22/%3E%3Cpath d=%22M12 6.5 17.5 12 12 17.5 6.5 12Z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E"); --tex-size: 22px; }
@@ -1080,6 +1083,22 @@
               <span class="cap-name">ญี่ปุ่น</span>
               <span class="cap-route" lang="en"><span class="stop">Fuji<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Hakone<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Tokyo</span></span>
               <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">14–22 พ.ย. 2025</span></span> <span class="dur"><b>9</b> วัน <b>8</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
+            </span>
+          </a>
+        </li>
+        <li class="strip ink-singapore">
+          <a class="trip-link" href="2024-singapore/">
+            <span class="stamp engraved ink-singapore" style="--tilt:-0.75deg">
+              <span class="stamp-face">
+                <span class="type-issue tex tex-singapore" lang="en"><b style="--chars:9">Singapore</b><span class="hello" lang="en">Hello</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SIN</text><text class="c-date" x="46" y="64" text-anchor="middle">13·X·24</text></svg></span></span>
+                <span class="legend"></span>
+                <span class="stamp-value">2024</span>
+              </span>
+            </span>
+            <span class="cap">
+              <span class="cap-name">สิงคโปร์</span>
+              <span class="cap-route" lang="en"><span class="stop">Marina Bay<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Sentosa<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Chinatown</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">10–13 ต.ค. 2024</span></span> <span class="dur"><b>4</b> วัน <b>3</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
             </span>
           </a>
         </li>
