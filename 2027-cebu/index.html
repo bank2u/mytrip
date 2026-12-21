@@ -180,19 +180,35 @@
 
     .hero-route {
       margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 12px;
+      gap: 4px 8px;
       font-size: 0.875rem;
       font-weight: 500;
       color: #ECF9FF;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
     }
 
-    .hero-route span {
+    .hero-route li {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
+    }
+
+    @media (max-width: 379px) {
+      .hero-sub { font-size: 0.875rem; }
+      .hero-route { font-size: 0.8125rem; gap: 4px 6px; }
+      .hero-route li { gap: 6px; }
+    }
+
+    .hero-route li + li::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--sun-bright);
     }
 
     /* ===== Main Reading Shell ===== */
@@ -353,8 +369,8 @@
 
     .day-banner {
       position: relative;
-      aspect-ratio: 16 / 9;
-      max-height: 320px;
+      aspect-ratio: 11 / 5;
+      max-height: 260px;
       width: 100%;
       overflow: hidden;
       background: var(--ocean-deep);
@@ -368,11 +384,11 @@
     }
 
     .day-banner .focal-d1 { object-position: 50% 62%; }
-    .day-banner .focal-d2 { object-position: 50% 62%; }
-    .day-banner .focal-d3 { object-position: 50% 72%; }
-    .day-banner .focal-d4 { object-position: 55% 96%; }
-    .day-banner .focal-d5 { object-position: 50% 66%; }
-    .day-banner .focal-d6 { object-position: 50% 58%; }
+    .day-banner .focal-d2 { object-position: 50% 56%; }
+    .day-banner .focal-d3 { object-position: 50% 62%; }
+    .day-banner .focal-d4 { object-position: 55% 85%; }
+    .day-banner .focal-d5 { object-position: 50% 60%; }
+    .day-banner .focal-d6 { object-position: 50% 52%; }
 
     .day-header {
       padding: 16px 18px 14px;
@@ -390,6 +406,12 @@
       text-wrap: balance;
     }
 
+    /* Break only between phrases, never inside a Thai word */
+    .day-heading > span,
+    .nw {
+      white-space: nowrap;
+    }
+
     .day-meta {
       margin-top: 8px;
       display: flex;
@@ -403,7 +425,7 @@
       align-items: center;
       gap: 5px;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 14px;
       font-size: 0.8125rem;
       font-weight: 600;
       background: var(--seafoam);
@@ -702,14 +724,24 @@
     }
 
     .flight-code {
-      font-family: var(--font-mono);
       font-weight: 700;
       font-size: 0.9375rem;
       color: var(--lagoon);
+    }
+
+    .flight-no {
+      font-family: var(--font-mono);
+      white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
+    .flight-grid > div:first-child {
+      display: contents;
+    }
+
     .flight-route {
+      grid-column: 1 / -1;
+      grid-row: 2;
       font-family: var(--font-display);
       font-size: 1.125rem;
       font-weight: 700;
@@ -717,6 +749,9 @@
     }
 
     .flight-time {
+      grid-column: 2;
+      grid-row: 1;
+      white-space: nowrap;
       font-family: var(--font-mono);
       font-size: 0.9375rem;
       font-weight: 700;
@@ -850,7 +885,6 @@
     }
 
     .check-prog {
-      font-family: var(--font-mono);
       font-size: 0.9375rem;
       font-weight: 700;
       color: var(--ocean-deep);
@@ -1296,15 +1330,16 @@
         fetchpriority="high"
       >
       <div class="ocean-hero-inner">
-        <div class="hero-copy">
-          <h1 class="hero-title">เซบู 2027 · ทริปทะเลครอบครัว</h1>
-          <p class="hero-sub">11–16 เม.ย. 2027 · 6 วัน 5 คืน · ฟิลิปปินส์</p>
-          <div class="hero-route" aria-label="เส้นทางหลักของทริป">
-            <span>Moalboal ซาร์ดีน</span>
-            <span>Kawasan แพน้ำตก</span>
-            <span>Oslob ฉลามวาฬ</span>
-            <span>เมืองเก่าเซบู &amp; Busay</span>
-          </div>
+        <div class="hero-copy" lang="en">
+          <h1 class="hero-title">Cebu 2027</h1>
+          <p class="hero-sub">11–16 Apr 2027 · 6 days, 5 nights · Philippines</p>
+          <ul class="hero-route" aria-label="Towns on the route">
+            <li>Moalboal</li>
+            <li>Kawasan</li>
+            <li>Oslob</li>
+            <li>Cebu City</li>
+            <li>Mactan</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1409,11 +1444,11 @@
               <img class="focal-d1" src="assets/spot-d1-arrival.webp" alt="พระอาทิตย์ตกสีทองริมทะเลหาด Panagsama เมือง Moalboal เกาะเซบู" width="960" height="540">
             </div>
             <div class="day-header">
-              <h2 class="day-heading">D1 อา. 11 เม.ย. · บินเช้า → Moalboal</h2>
+              <h2 class="day-heading"><span>D1 อา. 11 เม.ย. ·</span> <span>บินเช้า</span> <span>→ Moalboal</span></h2>
               <div class="day-meta">
                 <span class="meta-pill stay">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
-                  Pescadores Seaview Suites (คืน 1/2)
+                  <span>Pescadores Seaview Suites <span class="nw">(คืน 1/2)</span></span>
                 </span>
                 <span class="meta-pill">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 12l2-5h8l2 5M5 12h14v5H5z"/></svg>
@@ -1498,11 +1533,11 @@
               <img class="focal-d2" src="assets/spot-moalboal.webp" alt="ฝูงปลาซาร์ดีนและเต่าทะเลใต้แสงแดดหน้าร้อนที่หาด Panagsama เมือง Moalboal" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
-              <h2 class="day-heading">D2 จ. 12 เม.ย. · Moalboal ทะเลทั้งวัน</h2>
+              <h2 class="day-heading"><span>D2 จ. 12 เม.ย. ·</span> <span>Moalboal</span> <span>ทะเลทั้งวัน</span></h2>
               <div class="day-meta">
                 <span class="meta-pill stay">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
-                  Pescadores Seaview Suites (คืน 2/2)
+                  <span>Pescadores Seaview Suites <span class="nw">(คืน 2/2)</span></span>
                 </span>
                 <span class="meta-pill sun">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
@@ -1580,7 +1615,7 @@
               <img class="focal-d3" src="assets/spot-kawasan.webp" alt="น้ำตก Kawasan Falls ชั้นแรกและแพไม้ไผ่ในสระน้ำสีฟ้าเทอร์ควอยซ์กลางป่าเขตร้อน" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
-              <h2 class="day-heading">D3 อ. 13 เม.ย. · Kawasan → Oslob</h2>
+              <h2 class="day-heading"><span>D3 อ. 13 เม.ย. ·</span> <span>Kawasan</span> <span>→ Oslob</span></h2>
               <div class="day-meta">
                 <span class="meta-pill stay">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
@@ -1664,11 +1699,11 @@
               <img class="focal-d4" src="assets/spot-oslob.webp" alt="แสงเช้าสีทองที่หาด Tan-awan เมือง Oslob พร้อมเรือบังกาและฉลามวาฬใต้ผิวน้ำใส" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
-              <h2 class="day-heading">D4 พ. 14 เม.ย. · ฉลามวาฬ → Simala → เมืองเซบู</h2>
+              <h2 class="day-heading"><span>D4 พ. 14 เม.ย. ·</span> <span>ฉลามวาฬ</span> <span>→ Simala</span> <span>→ เมืองเซบู</span></h2>
               <div class="day-meta">
                 <span class="meta-pill stay">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
-                  Cebu Parklane International Hotel (คืน 1/2)
+                  <span>Cebu Parklane International Hotel <span class="nw">(คืน 1/2)</span></span>
                 </span>
               </div>
             </div>
@@ -1796,11 +1831,11 @@
               <img class="focal-d5" src="assets/spot-oldcebu.webp" alt="ไม้กางเขนมาเจลลันและวิหาร Basilica del Santo Nino ยามเย็นในเมืองเก่าเซบู" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
-              <h2 class="day-heading">D5 พฤ. 15 เม.ย. · เมืองเก่าเซบู + Busay พระอาทิตย์ตก</h2>
+              <h2 class="day-heading"><span>D5 พฤ. 15 เม.ย. ·</span> <span>เมืองเก่าเซบู</span> <span>+ Busay</span> <span>พระอาทิตย์ตก</span></h2>
               <div class="day-meta">
                 <span class="meta-pill stay">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18"/></svg>
-                  Cebu Parklane International Hotel (คืน 2/2)
+                  <span>Cebu Parklane International Hotel <span class="nw">(คืน 2/2)</span></span>
                 </span>
               </div>
             </div>
@@ -1902,7 +1937,7 @@
               <img class="focal-d6" src="assets/spot-mactan.webp" alt="ชายฝั่งเกาะมักตันและอนุสรณ์สถาน Lapu-Lapu ใต้ท้องฟ้าแจ่มใสเดือนเมษายน" width="960" height="540" loading="lazy">
             </div>
             <div class="day-header">
-              <h2 class="day-heading">D6 ศ. 16 เม.ย. · มักตัน → บินกลับไทย</h2>
+              <h2 class="day-heading"><span>D6 ศ. 16 เม.ย. ·</span> <span>มักตัน</span> <span>→ บินกลับไทย</span></h2>
               <div class="day-meta">
                 <span class="meta-pill">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-5-7-3-3-6-3 7-7 2z"/></svg>
@@ -1982,8 +2017,8 @@
           <div class="info-row">
             <div class="flight-grid">
               <div>
-                <div class="flight-code">ขาไป · 5J 5959</div>
-                <div class="flight-route">ดอนเมือง (DMK) → เซบู (CEB)</div>
+                <div class="flight-code">ขาไป · <span class="flight-no">5J 5959</span></div>
+                <div class="flight-route"><span class="nw">ดอนเมือง (DMK)</span> <span class="nw">→ เซบู (CEB)</span></div>
               </div>
               <div class="flight-time">06:35 – 11:40</div>
             </div>
@@ -1992,8 +2027,8 @@
           <div class="info-row">
             <div class="flight-grid">
               <div>
-                <div class="flight-code">ขากลับช่วง 1 · 5J 4080</div>
-                <div class="flight-route">เซบู (CEB) → อิโลอิโล (ILO)</div>
+                <div class="flight-code">ขากลับช่วง 1 · <span class="flight-no">5J 4080</span></div>
+                <div class="flight-route"><span class="nw">เซบู (CEB)</span> <span class="nw">→ อิโลอิโล (ILO)</span></div>
               </div>
               <div class="flight-time">17:05 – 18:00</div>
             </div>
@@ -2002,8 +2037,8 @@
           <div class="info-row">
             <div class="flight-grid">
               <div>
-                <div class="flight-code">ขากลับช่วง 2 · 5J 5970</div>
-                <div class="flight-route">อิโลอิโล (ILO) → ดอนเมือง (DMK)</div>
+                <div class="flight-code">ขากลับช่วง 2 · <span class="flight-no">5J 5970</span></div>
+                <div class="flight-route"><span class="nw">อิโลอิโล (ILO)</span> <span class="nw">→ ดอนเมือง (DMK)</span></div>
               </div>
               <div class="flight-time">21:30 – 00:25</div>
             </div>
