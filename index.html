@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- local-script greetings only: subset to the exact glyphs used -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&text=%E4%BD%A0%E5%A5%BD&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Noto+Serif+JP:wght@600&text=%E4%BD%A0%E5%A5%BD%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF&display=swap" rel="stylesheet">
   <style>
     :root {
       --page: #E7ECE9;
@@ -29,6 +29,7 @@
       --taiwan: #A8272A;
       --malaysia: #23408E;
       --vietnam: #2F6B4E;
+      --japan: #5E4A86;
       --font-display: 'Chonburi', 'Noto Sans Thai', serif;
       --font-body: 'Noto Sans Thai', system-ui, sans-serif;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -391,6 +392,7 @@
     .ink-taiwan { --ink-c: var(--taiwan); }
     .ink-malaysia { --ink-c: var(--malaysia); }
     .ink-vietnam { --ink-c: var(--vietnam); }
+    .ink-japan { --ink-c: var(--japan); }
 
     .trip-link .type-issue {
       place-content: start center;
@@ -428,6 +430,14 @@
     }
 
 
+    .type-issue .hello:lang(ja) {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      max-width: none;
+      white-space: nowrap;
+    }
+
     .br-phone {
       display: none;
     }
@@ -450,6 +460,10 @@
 
       .trip-link .type-issue .hello:lang(zh-Hant) {
         font-size: 1.125rem;
+      }
+
+      .trip-link .type-issue .hello:lang(ja) {
+        font-size: 0.8125rem;
       }
 
 
@@ -480,9 +494,11 @@
 
     .tex-taiwan { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 .6H24M.6 0V24%22/%3E%3Crect x=%226%22 y=%226%22 width=%2212%22 height=%2212%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%224%22 height=%224%22/%3E%3C/svg%3E"); --tex-size: 26px; }
     .tex-malaysia { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cpath d=%22M12 0 24 12 12 24 0 12Z%22/%3E%3Cpath d=%22M12 6.5 17.5 12 12 17.5 6.5 12Z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E"); --tex-size: 22px; }
+    .tex-japan { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 62%22 width=%2236%22 height=%2262%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cpath d=%22M18 0v20.7M18 41.3V62M0 10.3l18 10.4 18-10.4M0 51.7l18-10.4 18 10.4M0 10.3v41.4M36 10.3v41.4M18 20.7 0 31l18 10.3L36 31z%22/%3E%3Cpath d=%22M0 10.3 18 41.3 36 10.3M0 51.7 18 20.7 36 51.7M18 0 0 31 18 62 36 31 18 0%22/%3E%3C/svg%3E"); --tex-size: 22px 38px; }
     .tex-vietnam { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 width=%2240%22 height=%2240%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 3 C14 8 14 14 10 17 C6 14 6 8 10 3Z%22/%3E%3Cpath d=%22M9 17 C3 15 0 10 0 6 C4 7 7 10 8 13%22/%3E%3Cpath d=%22M11 17 C17 15 20 10 20 6 C16 7 13 10 12 13%22/%3E%3Cpath d=%22M2 20 Q10 17 18 20%22/%3E%3Cpath d=%22M30 23 C34 28 34 34 30 37 C26 34 26 28 30 23Z%22/%3E%3Cpath d=%22M29 37 C23 35 20 30 20 26 C24 27 27 30 28 33%22/%3E%3Cpath d=%22M31 37 C37 35 40 30 40 26 C36 27 33 30 32 33%22/%3E%3Cpath d=%22M22 40 Q30 37 38 40%22/%3E%3Cpath d=%22M-10 23 C-6 28 -6 34 -10 37 C-14 34 -14 28 -10 23Z%22/%3E%3Cpath d=%22M-11 37 C-17 35 -20 30 -20 26 C-16 27 -13 30 -12 33%22/%3E%3Cpath d=%22M-9 37 C-3 35 0 30 0 26 C-4 27 -7 30 -8 33%22/%3E%3Cpath d=%22M-18 40 Q-10 37 -2 40%22/%3E%3Cpath d=%22M50 23 C54 28 54 34 50 37 C46 34 46 28 50 23Z%22/%3E%3Cpath d=%22M49 37 C43 35 40 30 40 26 C44 27 47 30 48 33%22/%3E%3Cpath d=%22M51 37 C57 35 60 30 60 26 C56 27 53 30 52 33%22/%3E%3Cpath d=%22M42 40 Q50 37 58 40%22/%3E%3Cpath d=%22M30 -17 C34 -12 34 -6 30 -3 C26 -6 26 -12 30 -17Z%22/%3E%3Cpath d=%22M29 -3 C23 -5 20 -10 20 -14 C24 -13 27 -10 28 -7%22/%3E%3Cpath d=%22M31 -3 C37 -5 40 -10 40 -14 C36 -13 33 -10 32 -7%22/%3E%3Cpath d=%22M22 0 Q30 -3 38 0%22/%3E%3Cpath d=%22M-10 -17 C-6 -12 -6 -6 -10 -3 C-14 -6 -14 -12 -10 -17Z%22/%3E%3Cpath d=%22M-11 -3 C-17 -5 -20 -10 -20 -14 C-16 -13 -13 -10 -12 -7%22/%3E%3Cpath d=%22M-9 -3 C-3 -5 0 -10 0 -14 C-4 -13 -7 -10 -8 -7%22/%3E%3Cpath d=%22M-18 0 Q-10 -3 -2 0%22/%3E%3C/svg%3E"); --tex-size: 34px; }
 
     .tex-taiwan::before { opacity: 0.09; }
+    .tex-japan::before { opacity: 0.16; }
 
 
     /* the cancellation: sits below the country/date text, above the year band */
@@ -696,6 +712,12 @@
       white-space: nowrap;
     }
 
+    @media (min-width: 960px) {
+      .strips {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+    }
+
     /* ===== Wider screens ===== */
     @media (min-width: 720px) {
       .album {
@@ -733,7 +755,7 @@
       }
 
       .strips {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         padding: 16px;
         gap: 14px;
       }
@@ -873,6 +895,23 @@
               <span class="cap-name">เวียดนาม</span>
               <span class="cap-route">Saigon – Dalat – <span class="nw">Mui Ne</span></span>
               <span class="cap-date"><span class="nw">30 ธ.ค. 2025</span> – <span class="nw">4 ม.ค. 2026</span></span>
+              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </span>
+          </a>
+        </li>
+        <li class="strip">
+          <a class="trip-link ink-japan" href="2025-japan/">
+            <span class="stamp engraved ink-japan" style="--tilt:1.25deg">
+              <span class="stamp-face">
+                <span class="type-issue tex tex-japan" lang="en"><b>Japan</b><span class="hello" lang="ja">こんにちは</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">NRT</text><text class="c-date" x="46" y="64" text-anchor="middle">22·XI·25</text></svg></span></span>
+                <span class="legend"></span>
+                <span class="stamp-value">2025</span>
+              </span>
+            </span>
+            <span class="cap">
+              <span class="cap-name">ญี่ปุ่น</span>
+              <span class="cap-route">Fuji – Hakone – Tokyo</span>
+              <span class="cap-date"><span class="nw">14–22 พ.ย. 2025</span> · <span class="nw">9 วัน 8 คืน</span></span>
               <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </span>
           </a>
