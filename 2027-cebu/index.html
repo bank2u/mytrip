@@ -107,13 +107,7 @@
     /* ===== Ocean-Window Hero Masthead ===== */
     .ocean-hero {
       position: relative;
-      background: linear-gradient(
-        175deg,
-        #0B5880 0%,
-        #0A496E 38%,
-        #083A5C 74%,
-        #062B47 100%
-      );
+      background: var(--ocean-deep);
       color: #FFFFFF;
       overflow: hidden;
     }
@@ -123,14 +117,30 @@
       display: flex;
       align-items: center;
       overflow: hidden;
+      min-height: 172px;
     }
 
-    .ocean-hero-rays {
+    .hero-bg-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      object-fit: cover;
+      object-position: 50% 62%;
+      z-index: 0;
+    }
+
+    .ocean-hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        105deg,
+        rgba(6, 39, 64, 0.84) 0%,
+        rgba(10, 61, 98, 0.68) 56%,
+        rgba(11, 102, 114, 0.36) 100%
+      );
     }
 
     .ocean-hero-inner {
@@ -139,67 +149,44 @@
       width: 100%;
       max-width: 860px;
       margin: 0 auto;
-      padding: 14px 18px 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .hero-art {
-      order: -1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-shark-img {
-      width: min(100%, 290px);
-      height: auto;
-      object-fit: contain;
-      animation: shark-glide 5.5s ease-in-out infinite;
-    }
-
-    @keyframes shark-glide {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-6px) rotate(-0.8deg);
-      }
+      padding: 18px 16px 20px;
     }
 
     .hero-copy {
       min-width: 0;
+      max-width: 560px;
     }
 
     .hero-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 1.15rem + 2.6vw, 2.65rem);
+      font-size: clamp(1.55rem, 1.1rem + 2.2vw, 2.35rem);
       font-weight: 800;
-      line-height: 1.12;
+      line-height: 1.14;
       letter-spacing: -0.02em;
       color: #FFFFFF;
       text-wrap: balance;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
     .hero-sub {
-      margin: 8px 0 0;
-      font-size: 1rem;
+      margin: 6px 0 0;
+      font-size: 0.9375rem;
       font-weight: 700;
       color: #FFE799;
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
     }
 
     .hero-route {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
-      font-size: 0.9375rem;
+      gap: 4px 12px;
+      font-size: 0.875rem;
       font-weight: 500;
-      color: #E3F7FF;
+      color: #ECF9FF;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
     }
 
     .hero-route span {
@@ -208,21 +195,12 @@
       gap: 5px;
     }
 
-    .hero-wave {
-      display: block;
-      width: 100%;
-      height: 22px;
-      margin-top: -21px;
-      position: relative;
-      z-index: 3;
-    }
-
     /* ===== Main Reading Shell ===== */
     .shell {
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
-      padding: 6px 14px 108px;
+      padding: 0 14px 108px;
     }
 
     /* ===== Sticky Horizontal Island-Stamp Day Strip ===== */
@@ -230,47 +208,32 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      margin: 0 -14px 18px;
-      padding: 10px 14px 12px;
-      background: rgba(242, 248, 250, 0.94);
+      margin: 0 -14px 14px;
+      padding: 10px 10px;
+      background: rgba(242, 248, 250, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
 
     .stamp-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scroll-snap-type: inline proximity;
-      scroll-padding-inline: 14px;
-      padding-bottom: 2px;
-      scrollbar-width: thin;
-      scrollbar-color: #9CC2D3 transparent;
-    }
-
-    .stamp-strip::-webkit-scrollbar {
-      height: 5px;
-    }
-
-    .stamp-strip::-webkit-scrollbar-thumb {
-      background: #9CC2D3;
-      border-radius: 999px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
     }
 
     .stamp-btn {
-      flex: 0 0 auto;
-      min-width: 86px;
-      min-height: 62px;
-      padding: 8px 11px;
+      min-width: 0;
+      min-height: 48px;
+      padding: 6px 2px;
       background: var(--paper);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
-      text-align: left;
+      border-radius: 10px;
+      text-align: center;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
       gap: 2px;
-      scroll-snap-align: start;
       position: relative;
       transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
     }
@@ -283,13 +246,13 @@
       background: var(--ocean-deep);
       border-color: var(--ocean-deep);
       color: #FFFFFF;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
     .stamp-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -299,6 +262,7 @@
       font-weight: 700;
       color: var(--lagoon);
       font-variant-numeric: tabular-nums;
+      line-height: 1.15;
     }
 
     .stamp-btn[aria-pressed="true"] .stamp-code {
@@ -306,6 +270,7 @@
     }
 
     .stamp-icon {
+      display: none;
       width: 16px;
       height: 16px;
       stroke: var(--ocean-mid);
@@ -321,6 +286,7 @@
     }
 
     .stamp-name {
+      display: none;
       font-size: 0.875rem;
       font-weight: 700;
       line-height: 1.2;
@@ -328,25 +294,35 @@
     }
 
     .stamp-date {
+      display: none;
       font-size: 0.75rem;
       color: var(--ink-muted);
       line-height: 1.2;
       white-space: nowrap;
     }
 
-    .stamp-btn[aria-pressed="true"] .stamp-date {
+    .stamp-short {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .stamp-btn[aria-pressed="true"] .stamp-date,
+    .stamp-btn[aria-pressed="true"] .stamp-short {
       color: #CBEAF4;
     }
 
     .today-flag {
       position: absolute;
-      top: -8px;
-      right: 8px;
+      top: -7px;
+      right: 2px;
       background: var(--coral);
       color: #FFFFFF;
-      font-size: 0.75rem;
+      font-size: 0.625rem;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 0 5px;
       border-radius: 999px;
       line-height: 1.4;
       border: 1.5px solid #FFFFFF;
@@ -391,7 +367,7 @@
       object-position: 50% 55%;
     }
 
-    .day-banner .focal-d1 { object-position: 50% 55%; }
+    .day-banner .focal-d1 { object-position: 50% 62%; }
     .day-banner .focal-d2 { object-position: 50% 62%; }
     .day-banner .focal-d3 { object-position: 50% 72%; }
     .day-banner .focal-d4 { object-position: 55% 96%; }
@@ -1183,28 +1159,35 @@
     }
 
     @media (min-width: 680px) {
+      .ocean-hero-media {
+        min-height: 196px;
+      }
+
+      .hero-bg-img {
+        object-position: 50% 78%;
+      }
+
+      .ocean-hero-media::after {
+        background: linear-gradient(
+          95deg,
+          rgba(6, 39, 64, 0.88) 0%,
+          rgba(10, 61, 98, 0.72) 48%,
+          rgba(10, 61, 98, 0.22) 82%,
+          rgba(10, 61, 98, 0.14) 100%
+        );
+      }
+
       .ocean-hero-inner {
-        padding: 34px 24px 46px;
-        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.95fr);
-        gap: 24px;
-      }
-
-      .hero-art {
-        order: 0;
-        justify-content: flex-end;
-      }
-
-      .hero-shark-img {
-        width: min(100%, 380px);
+        padding: 24px 24px 24px;
       }
 
       .shell {
-        padding: 10px 24px 116px;
+        padding: 0 24px 116px;
       }
 
       .stamp-wrap {
-        margin: 0 -24px 22px;
-        padding: 12px 24px 14px;
+        margin: 0 -24px 20px;
+        padding: 12px 24px;
       }
 
       .day-header {
@@ -1226,13 +1209,36 @@
 
     @media (min-width: 840px) {
       .stamp-strip {
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-        overflow-x: visible;
+        gap: 8px;
       }
 
       .stamp-btn {
-        min-width: 0;
+        min-height: 62px;
+        padding: 8px 11px;
+        border-radius: 14px;
+        text-align: left;
+        align-items: stretch;
+      }
+
+      .stamp-top {
+        justify-content: space-between;
+      }
+
+      .stamp-icon,
+      .stamp-name,
+      .stamp-date {
+        display: block;
+      }
+
+      .stamp-short {
+        display: none;
+      }
+
+      .today-flag {
+        top: -8px;
+        right: 8px;
+        font-size: 0.75rem;
+        padding: 1px 7px;
       }
     }
 
@@ -1248,7 +1254,7 @@
         border: 0;
         border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         padding: 8px max(24px, calc((100% - 772px) / 2));
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.12);
       }
 
       .dock-btn {
@@ -1281,19 +1287,14 @@
 <body>
   <header class="ocean-hero">
     <div class="ocean-hero-media">
-      <svg class="ocean-hero-rays" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="sunbeam-g" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#E0FAFF" stop-opacity="0.18"/>
-            <stop offset="65%" stop-color="#7DD3FC" stop-opacity="0.06"/>
-            <stop offset="100%" stop-color="#0B527C" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <polygon points="180,0 320,0 210,360 40,360" fill="url(#sunbeam-g)"/>
-        <polygon points="540,0 740,0 590,360 390,360" fill="url(#sunbeam-g)"/>
-        <polygon points="920,0 1160,0 1010,360 770,360" fill="url(#sunbeam-g)"/>
-        <polygon points="1240,0 1400,0 1320,360 1140,360" fill="url(#sunbeam-g)"/>
-      </svg>
+      <img
+        class="hero-bg-img"
+        src="assets/hero-cebu.webp"
+        alt="ภาพวาดสรุปรวมทริปเซบู ฉลามวาฬ ฝูงปลาซาร์ดีน เรือบังก้า น้ำตกคาวาซาน และโบสถ์เมืองเก่าเซบู"
+        width="960"
+        height="540"
+        fetchpriority="high"
+      >
       <div class="ocean-hero-inner">
         <div class="hero-copy">
           <h1 class="hero-title">เซบู 2027 · ทริปทะเลครอบครัว</h1>
@@ -1305,21 +1306,8 @@
             <span>เมืองเก่าเซบู &amp; Busay</span>
           </div>
         </div>
-        <div class="hero-art">
-          <img
-            class="hero-shark-img"
-            src="assets/hero-whaleshark.svg"
-            alt="ฉลามวาฬการ์ตูน 2D น่ารักสดใสพร้อมฝูงปลาซาร์ดีนในทะเลเซบู"
-            width="560"
-            height="280"
-            fetchpriority="high"
-          >
-        </div>
       </div>
     </div>
-    <svg class="hero-wave" viewBox="0 0 1440 22" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,12 C280,0 560,22 860,10 C1120,0 1300,16 1440,8 L1440,22 L0,22 Z" fill="#F2F8FA"/>
-    </svg>
   </header>
 
   <!-- ===== Adaptive Navigation: Sticky Top Bar on Desktop (>=900px), Floating Thumb Dock on Mobile ===== -->
@@ -1355,6 +1343,7 @@
               </span>
               <span class="stamp-name">ทุกวัน</span>
               <span class="stamp-date">D1–D6</span>
+              <span class="stamp-short">ทุกวัน</span>
             </button>
             <button type="button" class="stamp-btn" data-day="d1" data-iso="2027-04-11" aria-pressed="false">
               <span class="stamp-top">
@@ -1363,6 +1352,7 @@
               </span>
               <span class="stamp-name">ไป Moalboal</span>
               <span class="stamp-date">อา. 11 เม.ย.</span>
+              <span class="stamp-short">อา 11</span>
             </button>
             <button type="button" class="stamp-btn" data-day="d2" data-iso="2027-04-12" aria-pressed="false">
               <span class="stamp-top">
@@ -1371,6 +1361,7 @@
               </span>
               <span class="stamp-name">ซาร์ดีน &amp; เต่า</span>
               <span class="stamp-date">จ. 12 เม.ย.</span>
+              <span class="stamp-short">จ 12</span>
             </button>
             <button type="button" class="stamp-btn" data-day="d3" data-iso="2027-04-13" aria-pressed="false">
               <span class="stamp-top">
@@ -1379,6 +1370,7 @@
               </span>
               <span class="stamp-name">แพน้ำตก</span>
               <span class="stamp-date">อ. 13 เม.ย.</span>
+              <span class="stamp-short">อ 13</span>
             </button>
             <button type="button" class="stamp-btn" data-day="d4" data-iso="2027-04-14" aria-pressed="false">
               <span class="stamp-top">
@@ -1387,6 +1379,7 @@
               </span>
               <span class="stamp-name">ฉลามวาฬ</span>
               <span class="stamp-date">พ. 14 เม.ย.</span>
+              <span class="stamp-short">พ 14</span>
             </button>
             <button type="button" class="stamp-btn" data-day="d5" data-iso="2027-04-15" aria-pressed="false">
               <span class="stamp-top">
@@ -1395,6 +1388,7 @@
               </span>
               <span class="stamp-name">เมืองเก่า &amp; เขา</span>
               <span class="stamp-date">พฤ. 15 เม.ย.</span>
+              <span class="stamp-short">พฤ 15</span>
             </button>
             <button type="button" class="stamp-btn" data-day="d6" data-iso="2027-04-16" aria-pressed="false">
               <span class="stamp-top">
@@ -1403,6 +1397,7 @@
               </span>
               <span class="stamp-name">มักตัน &amp; กลับ</span>
               <span class="stamp-date">ศ. 16 เม.ย.</span>
+              <span class="stamp-short">ศ 16</span>
             </button>
           </div>
         </div>
@@ -1411,7 +1406,7 @@
           <!-- D1 -->
           <article class="day-sheet" data-day-card="d1">
             <div class="day-banner">
-              <img class="focal-d1" src="assets/spot-d1-arrival.svg" alt="พระอาทิตย์ตกสีทองริมทะเลหาด Panagsama เมือง Moalboal เกาะเซบู" width="960" height="400">
+              <img class="focal-d1" src="assets/spot-d1-arrival.webp" alt="พระอาทิตย์ตกสีทองริมทะเลหาด Panagsama เมือง Moalboal เกาะเซบู" width="960" height="540">
             </div>
             <div class="day-header">
               <h2 class="day-heading">D1 อา. 11 เม.ย. · บินเช้า → Moalboal</h2>
@@ -1754,9 +1749,6 @@
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
                     </a>
-                  </div>
-                  <div class="stop-photo">
-                    <img src="assets/spot-simala.webp" alt="ป้อมหินปะการัง Cuartel Ruins ริมทะเลและโบสถ์ปราสาท Simala Shrine บนเนินเขาเซบูใต้" width="960" height="540" loading="lazy">
                   </div>
                 </div>
               </li>
