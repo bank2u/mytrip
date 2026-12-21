@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- local-script greetings only: subset to the exact glyphs used -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&text=%E4%BD%A0%E5%A5%BD&display=swap" rel="stylesheet">
   <style>
     :root {
       --page: #E7ECE9;
@@ -394,6 +396,68 @@
       place-content: start center;
     }
 
+    /* "hello" in the local language: tucked at the bottom right, the cancel may run over it */
+    .trip-link .type-issue {
+      padding: 34px 8px 10px;
+    }
+
+    .trip-link .type-issue b {
+      font-size: 1.875rem;
+      line-height: 1;
+    }
+
+    .type-issue .hello {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      max-width: 52%;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.05;
+      text-align: right;
+      white-space: normal;
+      opacity: 0.62;
+    }
+
+    .type-issue .hello:lang(zh-Hant) {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 600;
+      font-size: 1.625rem;
+      letter-spacing: 0.1em;
+    }
+
+
+    .br-phone {
+      display: none;
+    }
+
+    @media (max-width: 719px) {
+      .trip-link .type-issue {
+        padding: 20px 6px 8px;
+      }
+
+      .trip-link .type-issue b {
+        font-size: 1.25rem;
+      }
+
+      .trip-link .type-issue .hello {
+        right: 8px;
+        bottom: 6px;
+        font-size: 0.8125rem;
+        letter-spacing: 0;
+      }
+
+      .trip-link .type-issue .hello:lang(zh-Hant) {
+        font-size: 1.125rem;
+      }
+
+
+      .br-phone {
+        display: inline;
+      }
+    }
+
     /* the cancellation: sits below the country/date text, above the year band */
     .cancel {
       position: absolute;
@@ -402,6 +466,7 @@
       bottom: 3px;
       height: 48%;
       color: var(--postmark);
+      z-index: 1;
       mix-blend-mode: multiply;
       pointer-events: none;
     }
@@ -568,15 +633,14 @@
 
       .trip-link .type-issue {
         inset: 0 0 32px;
-        padding: 12px 6px 8px;
-        gap: 4px;
+        padding: 20px 6px 8px;
       }
 
       /* phones: cancel spills past the perforation like a real one; code only, larger */
       .cancel {
         right: -26%;
         bottom: 4px;
-        height: 45%;
+        height: 40%;
       }
 
       .cancel .c-date {
@@ -599,39 +663,10 @@
       .trip-link {
         gap: 14px;
       }
-
-      .trip-link .type-issue b {
-        font-size: 1rem;
-      }
-
-      .trip-link .type-issue span {
-        font-size: 0.6875rem;
-      }
     }
 
-    .type-issue b,
-    .type-issue span {
+    .type-issue b {
       white-space: nowrap;
-    }
-
-    @media (max-width: 719px) {
-      .trip-link .type-issue span {
-        letter-spacing: 0.02em;
-      }
-    }
-
-    @media (min-width: 720px) {
-      .trip-link .type-issue {
-        gap: 10px;
-      }
-
-      .trip-link .type-issue b {
-        font-size: 1.75rem;
-      }
-
-      .trip-link .type-issue span {
-        font-size: 0.875rem;
-      }
     }
 
     /* ===== Wider screens ===== */
@@ -768,7 +803,7 @@
           <a class="trip-link ink-taiwan" href="2026-taipei/">
             <span class="stamp engraved ink-taiwan" style="--tilt:-1.5deg">
               <span class="stamp-face">
-                <span class="type-issue" lang="en"><b>Taiwan</b><span>6 – 12 DEC</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">TPE</text><text class="c-date" x="46" y="64" text-anchor="middle">12·XII·26</text></svg></span></span>
+                <span class="type-issue" lang="en"><b>Taiwan</b><span class="hello" lang="zh-Hant">你好</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">TPE</text><text class="c-date" x="46" y="64" text-anchor="middle">12·XII·26</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2026</span>
               </span>
@@ -785,7 +820,7 @@
           <a class="trip-link ink-malaysia" href="2026-kuala-lumpur/">
             <span class="stamp engraved ink-malaysia" style="--tilt:1deg">
               <span class="stamp-face">
-                <span class="type-issue" lang="en"><b>Malaysia</b><span>4 – 7 APR</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">KUL</text><text class="c-date" x="46" y="64" text-anchor="middle">7·IV·26</text></svg></span></span>
+                <span class="type-issue" lang="en"><b>Malaysia</b><span class="hello" lang="ms">Salam</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">KUL</text><text class="c-date" x="46" y="64" text-anchor="middle">7·IV·26</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2026</span>
               </span>
@@ -802,7 +837,7 @@
           <a class="trip-link ink-vietnam" href="2025-vietnam/">
             <span class="stamp engraved ink-vietnam" style="--tilt:-0.75deg">
               <span class="stamp-face">
-                <span class="type-issue" lang="vi"><b>Việt Nam</b><span>30 DEC – 4 JAN</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SGN</text><text class="c-date" x="46" y="64" text-anchor="middle">4·I·26</text></svg></span></span>
+                <span class="type-issue" lang="vi"><b>Việt Nam</b><span class="hello" lang="vi">Xin<br class="br-phone"> chào</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SGN</text><text class="c-date" x="46" y="64" text-anchor="middle">4·I·26</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2025</span>
               </span>
