@@ -31,6 +31,7 @@
       --vietnam: #2F6B4E;
       --japan: #5E4A86;
       --bali: #8A4A08;
+      --cebu-ink: #0E6F78;
       --font-display: 'Chonburi', 'Noto Sans Thai', serif;
       --font-body: 'Noto Sans Thai', system-ui, sans-serif;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -62,6 +63,15 @@
 
     a {
       color: inherit;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     a:focus-visible {
@@ -145,6 +155,7 @@
 
     .envelope .stamp-face {
       aspect-ratio: 5 / 4;
+      background: var(--cebu);
     }
 
     .envelope .stamp-face img {
@@ -318,6 +329,7 @@
       aspect-ratio: 4 / 5;
       overflow: hidden;
       background: var(--paper);
+      container-type: inline-size;
     }
 
     .stamp-face img {
@@ -349,7 +361,7 @@
     .stamp-country {
       top: 12px;
       left: 12px;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.14em;
     }
@@ -395,18 +407,18 @@
     .ink-vietnam { --ink-c: var(--vietnam); }
     .ink-japan { --ink-c: var(--japan); }
     .ink-bali { --ink-c: var(--bali); }
-
-    .trip-link .type-issue {
-      place-content: start center;
-    }
+    .ink-cebu { --ink-c: var(--cebu-ink); }
 
     /* "hello" in the local language: tucked at the bottom right, the cancel may run over it */
     .trip-link .type-issue {
-      padding: 34px 8px 10px;
+      place-content: start center;
+      padding: 26px 8px 10px;
     }
 
+    /* the country name always sits inside the frame line: shrink by its own length */
     .trip-link .type-issue b {
-      font-size: 1.875rem;
+      --fs: 1.875rem;
+      font-size: min(var(--fs), calc((100cqi - 26px) / (var(--chars, 6) * 0.62)));
       line-height: 1;
     }
 
@@ -421,7 +433,7 @@
       line-height: 1.05;
       text-align: right;
       white-space: normal;
-      opacity: 0.75;
+      opacity: 0.92;
     }
 
     .type-issue .hello:lang(zh-Hant) {
@@ -431,6 +443,10 @@
       letter-spacing: 0.1em;
     }
 
+
+    .type-issue .hello:lang(fil) {
+      max-width: 68%;
+    }
 
     .type-issue .hello:lang(ja) {
       font-family: 'Noto Serif JP', serif;
@@ -444,28 +460,28 @@
       display: none;
     }
 
-    @media (max-width: 719px) {
+    @media (max-width: 959px) {
       .trip-link .type-issue {
         padding: 20px 6px 8px;
       }
 
       .trip-link .type-issue b {
-        font-size: 1.25rem;
+        --fs: 1.25rem;
       }
 
       .trip-link .type-issue .hello {
         right: 8px;
         bottom: 6px;
-        font-size: 0.8125rem;
+        font-size: 0.9375rem;
         letter-spacing: 0;
       }
 
       .trip-link .type-issue .hello:lang(zh-Hant) {
-        font-size: 1.125rem;
+        font-size: 1.25rem;
       }
 
       .trip-link .type-issue .hello:lang(ja) {
-        font-size: 0.8125rem;
+        font-size: 0.9375rem;
       }
 
 
@@ -496,7 +512,7 @@
 
     .tex-taiwan { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 .6H24M.6 0V24%22/%3E%3Crect x=%226%22 y=%226%22 width=%2212%22 height=%2212%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%224%22 height=%224%22/%3E%3C/svg%3E"); --tex-size: 26px; }
     .tex-bali { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cellipse cx=%226.6%22 cy=%226.6%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(45 6.6 6.6)%22/%3E%3Cellipse cx=%2217.4%22 cy=%2217.4%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(45 17.4 17.4)%22/%3E%3Cellipse cx=%2217.4%22 cy=%226.6%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(-45 17.4 6.6)%22/%3E%3Cellipse cx=%226.6%22 cy=%2217.4%22 rx=%226.2%22 ry=%223.4%22 transform=%22rotate(-45 6.6 17.4)%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%220%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%2224%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%221.3%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E"); --tex-size: 22px; }
-    .tex-bali b { font-size: 1.25rem; }
+    .tex-cebu { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 3H12M0 6.5H12M0 10H12M12 15H24M12 18.5H24M12 22H24M15 0V12M18.5 0V12M22 0V12M3 12V24M6.5 12V24M10 12V24%22/%3E%3C/svg%3E"); --tex-size: 20px; }
     .tex-malaysia { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cpath d=%22M12 0 24 12 12 24 0 12Z%22/%3E%3Cpath d=%22M12 6.5 17.5 12 12 17.5 6.5 12Z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E"); --tex-size: 22px; }
     .tex-japan { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 16%22 width=%2232%22 height=%2216%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cdefs%3E%3Cmask id=%22m0%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%22-8%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m1%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%22-8%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%22-8%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m2%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2216%22 cy=%22-8%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%22-8%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m3%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2248%22 cy=%22-8%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%22-8%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m4%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-32%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m5%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m6%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m7%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m8%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m9%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m10%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m11%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m12%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m13%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m14%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m15%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m16%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m17%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m18%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m19%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m20%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m21%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m22%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m23%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m24%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m25%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m26%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m27%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2216%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cmask id=%22m28%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3C/mask%3E%3Cmask id=%22m29%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3C/mask%3E%3Cmask id=%22m30%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3C/mask%3E%3Cmask id=%22m31%22 maskUnits=%22userSpaceOnUse%22 x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22%3E%3Crect x=%22-40%22 y=%22-40%22 width=%22120%22 height=%22120%22 fill=%22%23fff%22/%3E%3C/mask%3E%3C/defs%3E%3Cg mask=%22url%28%23m0%29%22%3E%3Ccircle cx=%22-32%22 cy=%22-16%22 r=%2215%22/%3E%3Ccircle cx=%22-32%22 cy=%22-16%22 r=%2211%22/%3E%3Ccircle cx=%22-32%22 cy=%22-16%22 r=%227%22/%3E%3Ccircle cx=%22-32%22 cy=%22-16%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m1%29%22%3E%3Ccircle cx=%220%22 cy=%22-16%22 r=%2215%22/%3E%3Ccircle cx=%220%22 cy=%22-16%22 r=%2211%22/%3E%3Ccircle cx=%220%22 cy=%22-16%22 r=%227%22/%3E%3Ccircle cx=%220%22 cy=%22-16%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m2%29%22%3E%3Ccircle cx=%2232%22 cy=%22-16%22 r=%2215%22/%3E%3Ccircle cx=%2232%22 cy=%22-16%22 r=%2211%22/%3E%3Ccircle cx=%2232%22 cy=%22-16%22 r=%227%22/%3E%3Ccircle cx=%2232%22 cy=%22-16%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m3%29%22%3E%3Ccircle cx=%2264%22 cy=%22-16%22 r=%2215%22/%3E%3Ccircle cx=%2264%22 cy=%22-16%22 r=%2211%22/%3E%3Ccircle cx=%2264%22 cy=%22-16%22 r=%227%22/%3E%3Ccircle cx=%2264%22 cy=%22-16%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m4%29%22%3E%3Ccircle cx=%22-16%22 cy=%22-8%22 r=%2215%22/%3E%3Ccircle cx=%22-16%22 cy=%22-8%22 r=%2211%22/%3E%3Ccircle cx=%22-16%22 cy=%22-8%22 r=%227%22/%3E%3Ccircle cx=%22-16%22 cy=%22-8%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m5%29%22%3E%3Ccircle cx=%2216%22 cy=%22-8%22 r=%2215%22/%3E%3Ccircle cx=%2216%22 cy=%22-8%22 r=%2211%22/%3E%3Ccircle cx=%2216%22 cy=%22-8%22 r=%227%22/%3E%3Ccircle cx=%2216%22 cy=%22-8%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m6%29%22%3E%3Ccircle cx=%2248%22 cy=%22-8%22 r=%2215%22/%3E%3Ccircle cx=%2248%22 cy=%22-8%22 r=%2211%22/%3E%3Ccircle cx=%2248%22 cy=%22-8%22 r=%227%22/%3E%3Ccircle cx=%2248%22 cy=%22-8%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m7%29%22%3E%3Ccircle cx=%2280%22 cy=%22-8%22 r=%2215%22/%3E%3Ccircle cx=%2280%22 cy=%22-8%22 r=%2211%22/%3E%3Ccircle cx=%2280%22 cy=%22-8%22 r=%227%22/%3E%3Ccircle cx=%2280%22 cy=%22-8%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m8%29%22%3E%3Ccircle cx=%22-32%22 cy=%220%22 r=%2215%22/%3E%3Ccircle cx=%22-32%22 cy=%220%22 r=%2211%22/%3E%3Ccircle cx=%22-32%22 cy=%220%22 r=%227%22/%3E%3Ccircle cx=%22-32%22 cy=%220%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m9%29%22%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2215%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2211%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%227%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m10%29%22%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%2215%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%2211%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%227%22/%3E%3Ccircle cx=%2232%22 cy=%220%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m11%29%22%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%2215%22/%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%2211%22/%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%227%22/%3E%3Ccircle cx=%2264%22 cy=%220%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m12%29%22%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2215%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%2211%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%227%22/%3E%3Ccircle cx=%22-16%22 cy=%228%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m13%29%22%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2215%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%2211%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%227%22/%3E%3Ccircle cx=%2216%22 cy=%228%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m14%29%22%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2215%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%2211%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%227%22/%3E%3Ccircle cx=%2248%22 cy=%228%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m15%29%22%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%2215%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%2211%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%227%22/%3E%3Ccircle cx=%2280%22 cy=%228%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m16%29%22%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2215%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%2211%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%227%22/%3E%3Ccircle cx=%22-32%22 cy=%2216%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m17%29%22%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2215%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%2211%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%227%22/%3E%3Ccircle cx=%220%22 cy=%2216%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m18%29%22%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2215%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%2211%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%227%22/%3E%3Ccircle cx=%2232%22 cy=%2216%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m19%29%22%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2215%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%2211%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%227%22/%3E%3Ccircle cx=%2264%22 cy=%2216%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m20%29%22%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2215%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%2211%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%227%22/%3E%3Ccircle cx=%22-16%22 cy=%2224%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m21%29%22%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2215%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%2211%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%227%22/%3E%3Ccircle cx=%2216%22 cy=%2224%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m22%29%22%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2215%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%2211%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%227%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m23%29%22%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2215%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%2211%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%227%22/%3E%3Ccircle cx=%2280%22 cy=%2224%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m24%29%22%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2215%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%2211%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%227%22/%3E%3Ccircle cx=%22-32%22 cy=%2232%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m25%29%22%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2215%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%2211%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%227%22/%3E%3Ccircle cx=%220%22 cy=%2232%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m26%29%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2215%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2211%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%227%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m27%29%22%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2215%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%2211%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%227%22/%3E%3Ccircle cx=%2264%22 cy=%2232%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m28%29%22%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2215%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%2211%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%227%22/%3E%3Ccircle cx=%22-16%22 cy=%2240%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m29%29%22%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2215%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%2211%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%227%22/%3E%3Ccircle cx=%2216%22 cy=%2240%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m30%29%22%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2215%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%2211%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%227%22/%3E%3Ccircle cx=%2248%22 cy=%2240%22 r=%223%22/%3E%3C/g%3E%3Cg mask=%22url%28%23m31%29%22%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2215%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%2211%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%227%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%223%22/%3E%3C/g%3E%3C/svg%3E"); --tex-size: 28px 14px; }
     .tex-vietnam { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 width=%2240%22 height=%2240%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 3 C14 8 14 14 10 17 C6 14 6 8 10 3Z%22/%3E%3Cpath d=%22M9 17 C3 15 0 10 0 6 C4 7 7 10 8 13%22/%3E%3Cpath d=%22M11 17 C17 15 20 10 20 6 C16 7 13 10 12 13%22/%3E%3Cpath d=%22M2 20 Q10 17 18 20%22/%3E%3Cpath d=%22M30 23 C34 28 34 34 30 37 C26 34 26 28 30 23Z%22/%3E%3Cpath d=%22M29 37 C23 35 20 30 20 26 C24 27 27 30 28 33%22/%3E%3Cpath d=%22M31 37 C37 35 40 30 40 26 C36 27 33 30 32 33%22/%3E%3Cpath d=%22M22 40 Q30 37 38 40%22/%3E%3Cpath d=%22M-10 23 C-6 28 -6 34 -10 37 C-14 34 -14 28 -10 23Z%22/%3E%3Cpath d=%22M-11 37 C-17 35 -20 30 -20 26 C-16 27 -13 30 -12 33%22/%3E%3Cpath d=%22M-9 37 C-3 35 0 30 0 26 C-4 27 -7 30 -8 33%22/%3E%3Cpath d=%22M-18 40 Q-10 37 -2 40%22/%3E%3Cpath d=%22M50 23 C54 28 54 34 50 37 C46 34 46 28 50 23Z%22/%3E%3Cpath d=%22M49 37 C43 35 40 30 40 26 C44 27 47 30 48 33%22/%3E%3Cpath d=%22M51 37 C57 35 60 30 60 26 C56 27 53 30 52 33%22/%3E%3Cpath d=%22M42 40 Q50 37 58 40%22/%3E%3Cpath d=%22M30 -17 C34 -12 34 -6 30 -3 C26 -6 26 -12 30 -17Z%22/%3E%3Cpath d=%22M29 -3 C23 -5 20 -10 20 -14 C24 -13 27 -10 28 -7%22/%3E%3Cpath d=%22M31 -3 C37 -5 40 -10 40 -14 C36 -13 33 -10 32 -7%22/%3E%3Cpath d=%22M22 0 Q30 -3 38 0%22/%3E%3Cpath d=%22M-10 -17 C-6 -12 -6 -6 -10 -3 C-14 -6 -14 -12 -10 -17Z%22/%3E%3Cpath d=%22M-11 -3 C-17 -5 -20 -10 -20 -14 C-16 -13 -13 -10 -12 -7%22/%3E%3Cpath d=%22M-9 -3 C-3 -5 0 -10 0 -14 C-4 -13 -7 -10 -8 -7%22/%3E%3Cpath d=%22M-18 0 Q-10 -3 -2 0%22/%3E%3C/svg%3E"); --tex-size: 34px; }
@@ -583,29 +599,32 @@
       box-shadow: inset 0 1px 3px rgba(28, 42, 51, 0.12);
     }
 
-    /* each past trip = a cover that has been through the post */
+    /* each past trip = a cover that has been through the post, washed faintly in its own ink */
     .strip {
       position: relative;
-      padding: 18px 14px;
-      background: var(--paper);
+      padding: 16px 14px 16px 12px;
+      background: color-mix(in srgb, var(--ink-c) 6%, var(--paper));
       border-radius: 3px;
       box-shadow: 0 1px 1px rgba(28, 42, 51, 0.12), 0 8px 18px -10px rgba(28, 42, 51, 0.3);
+      transition: box-shadow 260ms var(--ease-out);
     }
 
+    .strip:has(.trip-link:hover) {
+      box-shadow: 0 1px 1px rgba(28, 42, 51, 0.12), 0 14px 24px -12px rgba(28, 42, 51, 0.36);
+    }
 
     .trip-link {
       position: relative;
       display: grid;
       grid-template-columns: 128px minmax(0, 1fr);
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       text-decoration: none;
     }
 
     .trip-link .stamp {
       width: 128px;
     }
-
 
     .trip-link:hover .stamp,
     .trip-link:focus-visible .stamp {
@@ -617,46 +636,143 @@
       position: relative;
       z-index: 3;
       display: grid;
-      gap: 2px;
+      gap: 4px;
       min-width: 0;
     }
 
+    /* name in the stamp's ink */
+    /* name in the stamp's ink */
     .cap-name {
+      justify-self: start;
       font-family: var(--font-display);
-      font-size: 1.375rem;
-      line-height: 1.25;
-    }
-
-    .cap-route {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .cap-date {
-      font-size: 1rem;
-      color: var(--ink-soft);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cap-go {
-      margin-top: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.2;
       color: var(--ink-c);
     }
 
+    .cap-go {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in srgb, var(--ink-c) 45%, transparent);
+      color: var(--ink-c);
+      transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
     .cap-go svg {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.4;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    .trip-link:hover .cap-go,
+    .trip-link:focus-visible .cap-go {
+      background: var(--ink-c);
+      border-color: var(--ink-c);
+      color: var(--paper);
+    }
+
+    /* the route: a plane in the trip's ink, then the cities in address capitals, joined by ink dots */
+    .cap-route {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      line-height: 1.6;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* the plane travels with the first city, so it never sits alone on a line */
+    .stop:first-child::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+      vertical-align: -0.2em;
+      background: var(--ink-c);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(90 12 12)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(90 12 12)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .stop {
+      white-space: normal;
+    }
+
+    .leg::before {
+      content: "\00B7";
+      margin: 0 0.45em;
+      font-weight: 700;
+      color: var(--ink-c);
+    }
+
+    /* a perforation in the stamp's ink between where and when; the arrow closes the row */
+    .cap-date {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 2px dotted color-mix(in srgb, var(--ink-c) 40%, transparent);
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cap-date > span:first-child {
+      min-width: 0;
+    }
+
+    /* how long comes first: the numbers in the stamps' lettering and the trip's ink, the dates beneath */
+    .when-d {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dur {
+      order: -1;
+      display: flex;
+      align-items: baseline;
+      gap: 0.3em;
+      margin-bottom: 2px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .dur b {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--ink-c);
+    }
+
+    .dates {
+      font-size: 0.9375rem;
+    }
+
+    /* after a trip ends and before the next is published */
+    .next-empty {
+      margin: 0;
+      padding: 28px 20px;
+      border: 2px dashed rgba(28, 42, 51, 0.22);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--ink-soft);
     }
 
     .nw {
@@ -665,7 +781,7 @@
 
 
     /* small stamps on phones: the caption names the country */
-    @media (max-width: 719px) {
+    @media (max-width: 959px) {
       .trip-link .stamp-country {
         display: none;
       }
@@ -710,16 +826,14 @@
       .trip-link {
         gap: 14px;
       }
+
+      .cap-name {
+        font-size: 1.375rem;
+      }
     }
 
     .type-issue b {
       white-space: nowrap;
-    }
-
-    @media (min-width: 960px) {
-      .strips {
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      }
     }
 
     /* ===== Wider screens ===== */
@@ -734,9 +848,7 @@
 
       .envelope-body {
         grid-template-columns: minmax(0, 1fr) 360px;
-        grid-template-areas:
-          "label stamp"
-          "addr  stamp";
+        grid-template-areas: "addr stamp";
         gap: 18px 36px;
         padding: 28px 32px 32px;
       }
@@ -747,7 +859,7 @@
       }
 
       .address {
-        align-self: end;
+        align-self: center;
         border-top: 0;
         padding-top: 0;
       }
@@ -765,18 +877,54 @@
       }
 
       .strip {
-        padding: 20px 18px 22px;
+        padding: 20px 20px 20px 16px;
       }
 
+      /* odd number of trips: the newest takes the whole first row, so no stamp is left alone */
+      .strip:first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
+      }
 
+      .strip:first-child:nth-last-child(odd) .trip-link {
+        grid-template-columns: 176px minmax(0, 26rem);
+        justify-content: center;
+        gap: 32px;
+      }
+
+      .strip:first-child:nth-last-child(odd) .stamp {
+        width: 176px;
+      }
+
+      .strip:first-child:nth-last-child(odd) .cap-name {
+        font-size: 2rem;
+      }
+
+      /* the large stamp keeps large lettering at every width */
+      .strip:first-child:nth-last-child(odd) .type-issue b {
+        --fs: 1.875rem;
+      }
+
+      .strip:first-child:nth-last-child(odd) .type-issue .hello {
+        font-size: 1.25rem;
+      }
+
+      .strip:first-child:nth-last-child(odd) .type-issue .hello:lang(zh-Hant) {
+        font-size: 1.625rem;
+      }
+
+      .strip:first-child:nth-last-child(odd) .type-issue .hello:lang(ja) {
+        font-size: 1rem;
+      }
+    }
+
+    @media (min-width: 960px) {
       .trip-link {
-        grid-template-columns: 1fr;
-        justify-items: start;
-        gap: 16px;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 20px;
       }
 
       .trip-link .stamp {
-        width: min(100%, 190px);
+        width: 150px;
       }
     }
 
@@ -786,6 +934,8 @@
       }
 
       .stamp,
+      .strip,
+      .cap-go,
       .open-guide {
         transition: none;
       }
@@ -801,13 +951,13 @@
     </header>
 
     <!-- Next trip. Update when a new trip page goes live. -->
-    <a class="envelope" href="2027-cebu/" data-start="2027-04-11" data-end="2027-04-16" aria-describedby="pm-text">
+    <a class="envelope" href="2027-cebu/" data-start="2027-04-11" data-end="2027-04-16" data-place="CEBU">
       <div class="envelope-body">
 
         <div class="stamp-slot">
           <span class="stamp">
             <span class="stamp-face">
-              <img src="2027-cebu/assets/hero-cebu.webp" alt="" width="960" height="540" fetchpriority="high">
+              <img src="2027-cebu/assets/hero-cebu.webp" alt="" width="960" height="540" fetchpriority="high" onerror="this.remove()">
               <span class="stamp-country" lang="en">PILIPINAS</span>
               <span class="stamp-value">2027</span>
             </span>
@@ -820,11 +970,11 @@
               </defs>
               <circle class="pm-ring" cx="60" cy="60" r="56" />
               <circle class="pm-ring pm-ring-inner" cx="60" cy="60" r="43" />
-              <text class="pm-arc"><textPath href="#pm-top" startOffset="50%" text-anchor="middle">ทริปถัดไป</textPath></text>
-              <text class="pm-arc"><textPath href="#pm-bot" startOffset="50%" text-anchor="middle">CEBU · 11 IV 2027</textPath></text>
-              <text class="pm-unit" x="60" y="43" text-anchor="middle" data-pm="pre">อีก</text>
-              <text class="pm-num" x="60" y="77" text-anchor="middle" data-pm="num">–</text>
-              <text class="pm-unit" x="60" y="94" text-anchor="middle" data-pm="unit">วัน</text>
+              <text class="pm-arc"><textPath data-pm="arc-top" href="#pm-top" startOffset="50%" text-anchor="middle">ทริปถัดไป</textPath></text>
+              <text class="pm-arc"><textPath data-pm="arc-bot" href="#pm-bot" startOffset="50%" text-anchor="middle">CEBU · 11 IV 2027</textPath></text>
+              <text class="pm-unit" x="60" y="43" text-anchor="middle" data-pm="pre">ออก</text>
+              <text class="pm-num" x="60" y="77" text-anchor="middle" data-pm="num">11</text>
+              <text class="pm-unit" x="60" y="94" text-anchor="middle" data-pm="unit">เม.ย.</text>
               <path class="pm-wave" d="M 122 38 q 7 -6 14 0 t 14 0 t 14 0" />
               <path class="pm-wave" d="M 122 52 q 7 -6 14 0 t 14 0 t 14 0" />
               <path class="pm-wave" d="M 122 66 q 7 -6 14 0 t 14 0 t 14 0" />
@@ -836,104 +986,121 @@
         <div class="address">
           <h2>เซบู<small lang="en">CEBU · PHILIPPINES</small></h2>
           <p class="address-lines">
-            <span class="when">11–16 เม.ย. 2027 · 6 วัน 5 คืน</span>
+            <span class="when" data-pm="when">11–16 เม.ย. 2027 · 6 วัน 5 คืน</span>
             <span class="nw">Moalboal ·</span> <span class="nw">Kawasan ·</span> <span class="nw">Oslob ·</span> <span class="nw">Cebu City ·</span> <span class="nw">Mactan</span>
           </p>
-          <span class="open-guide">เปิดคู่มือทริป
+          <span class="open-guide"><span data-pm="cta">เปิดคู่มือทริป</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </span>
         </div>
 
-        <span class="sr-only" id="pm-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+        <span class="sr-only" data-pm="spoken">ออกเดินทาง 11 เม.ย. 2027</span>
       </div>
     </a>
+
+    <p class="next-empty" hidden>ทริปถัดไปกำลังวางแผนอยู่</p>
+
+    <!-- The next trip's cover, moved into the stockbook by the script once the trip has ended. -->
+    <template id="returned-trip">
+        <li class="strip ink-cebu">
+          <a class="trip-link" href="2027-cebu/">
+            <span class="stamp engraved ink-cebu" style="--tilt:1deg">
+              <span class="stamp-face">
+                <span class="type-issue tex tex-cebu" lang="fil"><b style="--chars:9">Pilipinas</b><span class="hello" lang="fil">Kumusta</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">CEB</text><text class="c-date" x="46" y="64" text-anchor="middle">16·IV·27</text></svg></span></span>
+                <span class="legend"></span>
+                <span class="stamp-value">2027</span>
+              </span>
+            </span>
+            <span class="cap">
+              <span class="cap-name">เซบู</span>
+              <span class="cap-route" lang="en"><span class="stop">Moalboal<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Oslob<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Cebu City</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">11–16 เม.ย. 2027</span></span> <span class="dur"><b>6</b> วัน <b>5</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
+            </span>
+          </a>
+        </li>
+    </template>
 
     <!-- Past trips, newest first. One strip per published [yyyy]-[place]/index.html -->
     <section class="stockbook" aria-labelledby="past-title">
       <h2 id="past-title">ทริปที่ผ่านมา</h2>
       <ul class="strips">
-        <li class="strip">
-          <a class="trip-link ink-taiwan" href="2026-taipei/">
+        <li class="strip ink-taiwan">
+          <a class="trip-link" href="2026-taipei/">
             <span class="stamp engraved ink-taiwan" style="--tilt:-1.5deg">
               <span class="stamp-face">
-                <span class="type-issue tex tex-taiwan" lang="en"><b>Taiwan</b><span class="hello" lang="zh-Hant">你好</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">TPE</text><text class="c-date" x="46" y="64" text-anchor="middle">12·XII·26</text></svg></span></span>
+                <span class="type-issue tex tex-taiwan" lang="en"><b style="--chars:6">Taiwan</b><span class="hello" lang="zh-Hant">你好</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">TPE</text><text class="c-date" x="46" y="64" text-anchor="middle">12·XII·26</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2026</span>
               </span>
             </span>
             <span class="cap">
               <span class="cap-name">ไต้หวัน</span>
-              <span class="cap-route"><span class="nw">Sun Moon Lake</span> – Taipei</span>
-              <span class="cap-date"><span class="nw">6–12 ธ.ค. 2026</span> · <span class="nw">7 วัน 6 คืน</span></span>
-              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <span class="cap-route" lang="en"><span class="stop">Sun Moon Lake<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Taipei</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">6–12 ธ.ค. 2026</span></span> <span class="dur"><b>7</b> วัน <b>6</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
             </span>
           </a>
         </li>
-        <li class="strip">
-          <a class="trip-link ink-malaysia" href="2026-kuala-lumpur/">
+        <li class="strip ink-malaysia">
+          <a class="trip-link" href="2026-kuala-lumpur/">
             <span class="stamp engraved ink-malaysia" style="--tilt:1deg">
               <span class="stamp-face">
-                <span class="type-issue tex tex-malaysia" lang="en"><b>Malaysia</b><span class="hello" lang="ms">Salam</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">KUL</text><text class="c-date" x="46" y="64" text-anchor="middle">7·IV·26</text></svg></span></span>
+                <span class="type-issue tex tex-malaysia" lang="en"><b style="--chars:8">Malaysia</b><span class="hello" lang="ms">Salam</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">KUL</text><text class="c-date" x="46" y="64" text-anchor="middle">7·IV·26</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2026</span>
               </span>
             </span>
             <span class="cap">
               <span class="cap-name">กัวลาลัมเปอร์</span>
-              <span class="cap-route">Kuala Lumpur</span>
-              <span class="cap-date"><span class="nw">4–7 เม.ย. 2026</span> · <span class="nw">4 วัน 3 คืน</span></span>
-              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <span class="cap-route" lang="en"><span class="stop">Kuala Lumpur</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">4–7 เม.ย. 2026</span></span> <span class="dur"><b>4</b> วัน <b>3</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
             </span>
           </a>
         </li>
-        <li class="strip">
-          <a class="trip-link ink-vietnam" href="2025-vietnam/">
+        <li class="strip ink-vietnam">
+          <a class="trip-link" href="2025-vietnam/">
             <span class="stamp engraved ink-vietnam" style="--tilt:-0.75deg">
               <span class="stamp-face">
-                <span class="type-issue tex tex-vietnam" lang="vi"><b>Việt Nam</b><span class="hello" lang="vi">Xin<br class="br-phone"> chào</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SGN</text><text class="c-date" x="46" y="64" text-anchor="middle">4·I·26</text></svg></span></span>
+                <span class="type-issue tex tex-vietnam" lang="vi"><b style="--chars:8">Việt Nam</b><span class="hello" lang="vi">Xin<br class="br-phone"> chào</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">SGN</text><text class="c-date" x="46" y="64" text-anchor="middle">4·I·26</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2025</span>
               </span>
             </span>
             <span class="cap">
               <span class="cap-name">เวียดนาม</span>
-              <span class="cap-route">Saigon – Dalat – <span class="nw">Mui Ne</span></span>
-              <span class="cap-date"><span class="nw">30 ธ.ค. 2025</span> – <span class="nw">4 ม.ค. 2026</span></span>
-              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <span class="cap-route" lang="en"><span class="stop">Saigon<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Dalat<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Mui Ne</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">30 ธ.ค. 2025 –</span> <span class="nw">4 ม.ค. 2026</span></span> <span class="dur"><b>6</b> วัน <b>5</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
             </span>
           </a>
         </li>
-        <li class="strip">
-          <a class="trip-link ink-japan" href="2025-japan/">
+        <li class="strip ink-japan">
+          <a class="trip-link" href="2025-japan/">
             <span class="stamp engraved ink-japan" style="--tilt:1.25deg">
               <span class="stamp-face">
-                <span class="type-issue tex tex-japan" lang="en"><b>Japan</b><span class="hello" lang="ja">こんにちは</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">NRT</text><text class="c-date" x="46" y="64" text-anchor="middle">22·XI·25</text></svg></span></span>
+                <span class="type-issue tex tex-japan" lang="en"><b style="--chars:5">Japan</b><span class="hello" lang="ja">こんにちは</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">NRT</text><text class="c-date" x="46" y="64" text-anchor="middle">22·XI·25</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2025</span>
               </span>
             </span>
             <span class="cap">
               <span class="cap-name">ญี่ปุ่น</span>
-              <span class="cap-route">Fuji – Hakone – Tokyo</span>
-              <span class="cap-date"><span class="nw">14–22 พ.ย. 2025</span> · <span class="nw">9 วัน 8 คืน</span></span>
-              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <span class="cap-route" lang="en"><span class="stop">Fuji<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Hakone<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Tokyo</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">14–22 พ.ย. 2025</span></span> <span class="dur"><b>9</b> วัน <b>8</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
             </span>
           </a>
         </li>
-        <li class="strip">
-          <a class="trip-link ink-bali" href="2024-bali/">
+        <li class="strip ink-bali">
+          <a class="trip-link" href="2024-bali/">
             <span class="stamp engraved ink-bali" style="--tilt:-1deg">
               <span class="stamp-face">
-                <span class="type-issue tex tex-bali" lang="en"><b>Indonesia</b><span class="hello" lang="id">Halo</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">DPS</text><text class="c-date" x="46" y="64" text-anchor="middle">3·VIII·24</text></svg></span></span>
+                <span class="type-issue tex tex-bali" lang="en"><b style="--chars:9">Indonesia</b><span class="hello" lang="id">Halo</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">DPS</text><text class="c-date" x="46" y="64" text-anchor="middle">3·VIII·24</text></svg></span></span>
                 <span class="legend"></span>
                 <span class="stamp-value">2024</span>
               </span>
             </span>
             <span class="cap">
               <span class="cap-name">บาหลี</span>
-              <span class="cap-route">Ubud – <span class="nw">Nusa Penida</span> – Lovina – Kuta</span>
-              <span class="cap-date"><span class="nw">28 ก.ค. – 3 ส.ค. 2024</span> · <span class="nw">7 วัน 6 คืน</span></span>
-              <span class="cap-go">เปิดดู<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              <span class="cap-route" lang="en"><span class="stop">Ubud<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Nusa Penida<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Lovina<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Kuta</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">28 ก.ค. –</span> <span class="nw">3 ส.ค. 2024</span></span> <span class="dur"><b>7</b> วัน <b>6</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
             </span>
           </a>
         </li>
@@ -942,7 +1109,8 @@
   </main>
 
   <script>
-    // Postmark countdown, counted in Thailand time.
+    // The envelope through a trip's life, counted in Thailand time:
+    // before = countdown, during = today's ticket, after = the cover drops into the stockbook.
     (() => {
       const env = document.querySelector('.envelope[data-start]');
       if (!env) return;
@@ -958,21 +1126,35 @@
       const start = toDay(env.dataset.start);
       const end = toDay(env.dataset.end);
       const set = (k, v) => { const el = env.querySelector(`[data-pm="${k}"]`); if (el) el.textContent = v; };
-      let spoken;
+
       if (today < start) {
         const n = Math.round((start - today) / dayMs);
         set('pre', 'อีก'); set('num', String(n)); set('unit', 'วัน');
-        spoken = `อีก ${n} วันถึงทริป`;
+        set('spoken', `ทริปถัดไป อีก ${n} วัน`);
       } else if (today <= end) {
         const k = Math.round((today - start) / dayMs) + 1;
-        set('pre', 'วันที่'); set('num', String(k)); set('unit', 'ของทริป');
-        spoken = `ตอนนี้วันที่ ${k} ของทริป`;
+        const total = Math.round((end - start) / dayMs) + 1;
+        const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+        const d = new Date(today);
+        let thaiDay = '';
+        try {
+          thaiDay = new Intl.DateTimeFormat('th-TH', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+        } catch (_) {}
+        env.classList.add('is-today');
+        set('arc-top', 'ระหว่างทริป');
+        set('arc-bot', `${env.dataset.place || ''} · ${d.getUTCDate()} ${roman[d.getUTCMonth()]} ${d.getUTCFullYear()}`);
+        set('pre', 'วันที่'); set('num', String(k)); set('unit', `จาก ${total}`);
+        set('when', `วันนี้ วันที่ ${k} จาก ${total}${thaiDay ? ' · ' + thaiDay : ''}`);
+        set('cta', 'ดูแผนวันนี้');
+        set('spoken', `ระหว่างทริป วันนี้วันที่ ${k} จาก ${total}`);
       } else {
-        set('pre', 'ทริปนี้'); set('num', 'จบ'); set('unit', 'แล้ว');
-        spoken = 'ทริปนี้จบแล้ว';
+        const tpl = document.getElementById('returned-trip');
+        const list = document.querySelector('.strips');
+        if (tpl && list) list.prepend(tpl.content.cloneNode(true));
+        const empty = document.querySelector('.next-empty');
+        if (empty) empty.hidden = false;
+        env.remove();
       }
-      const sr = document.getElementById('pm-text');
-      if (sr) sr.textContent = spoken;
     })();
   </script>
 </body>
