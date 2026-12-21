@@ -518,8 +518,28 @@
       content: "– ";
     }
 
+    /* Title and notes span the row; the transit note and the Maps link
+       share one line so the map doesn't cost a row of its own. */
     .stop-body {
       min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 12px;
+      align-items: center;
+    }
+
+    .stop-body > * {
+      grid-column: 1 / -1;
+    }
+
+    .stop-body > .stop-transit {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    .stop-body > .place-bar {
+      grid-column: 2;
+      margin-top: 6px;
     }
 
     .stop-title {
@@ -573,37 +593,37 @@
       flex: none;
     }
 
-    /* ===== Place Action Row (Driver Plaque + 44x44 Maps Pin) ===== */
+    /* ===== Place Action Row (44px Maps link) ===== */
+    /* Hotel rows: Maps sits beside the hotel name */
+    .info-row:has(> .stay-name) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 12px;
+    }
+
+    .info-row:has(> .stay-name) > * {
+      grid-column: 1 / -1;
+    }
+
+    .info-row > .stay-name {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+    }
+
+    .info-row > .stay-name ~ .place-bar {
+      grid-column: 2;
+      grid-row: 1;
+      margin-top: 0;
+      align-self: start;
+    }
+
     .place-bar {
       margin-top: 10px;
       display: flex;
       flex-wrap: nowrap;
       gap: 8px;
       align-items: center;
-    }
-
-    .plaque-btn {
-      min-width: 0;
-      flex: 0 1 auto;
-      min-height: 44px;
-      padding: 8px 12px;
-      background: var(--seafoam);
-      color: var(--ocean-deep);
-      border: 1.5px solid #9EC3D4;
-      border-radius: var(--radius-ctl);
-      font-size: 0.875rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      text-align: left;
-      line-height: 1.25;
-      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
-    }
-
-    .plaque-btn:hover {
-      background: #E2F1F7;
-      border-color: var(--ocean-deep);
     }
 
     .maps-btn {
@@ -631,8 +651,7 @@
       border-color: var(--ocean-deep);
     }
 
-    .maps-btn svg,
-    .plaque-btn svg {
+    .maps-btn svg {
       width: 16px;
       height: 16px;
       stroke: currentColor;
@@ -1048,105 +1067,6 @@
       border-radius: 999px;
     }
 
-    /* ===== Native Modal Driver Plaque Dialog ===== */
-    dialog.plaque-dialog {
-      width: min(calc(100% - 24px), 440px);
-      padding: 0;
-      border: 1.5px solid var(--ocean-deep);
-      border-radius: 20px;
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.32);
-      overflow: hidden;
-    }
-
-    dialog.plaque-dialog::backdrop {
-      background: rgba(6, 30, 48, 0.62);
-      backdrop-filter: blur(3px);
-    }
-
-    .dlg-head {
-      background: var(--ocean-deep);
-      color: #FFFFFF;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .dlg-head h2 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.4375rem;
-      font-weight: 700;
-    }
-
-    .dlg-close {
-      min-width: 44px;
-      min-height: 44px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      border: 0;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-    }
-
-    .dlg-close:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .dlg-body {
-      padding: 22px 20px 20px;
-      text-align: center;
-    }
-
-    .dlg-place {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 6vw, 2rem);
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--ocean-deep);
-      word-break: break-word;
-    }
-
-    .dlg-area {
-      margin: 8px 0 0;
-      font-size: 0.9375rem;
-      color: var(--ink-muted);
-    }
-
-    .dlg-actions {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .dlg-copy {
-      min-height: 48px;
-      background: var(--seafoam);
-      color: var(--ocean-deep);
-      border: 1.5px solid var(--ocean-deep);
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.9375rem;
-    }
-
-    .dlg-map {
-      min-height: 48px;
-      background: var(--coral);
-      color: #FFFFFF;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.9375rem;
-      text-decoration: none;
-      display: grid;
-      place-items: center;
-    }
-
     .page-foot {
       margin-top: 32px;
       padding: 18px 4px 12px;
@@ -1491,10 +1411,6 @@
                     Grab/แท็กซี่ ~5 นาทีไปจุดรับรถ
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Mactan Commercial Arcade" data-area="Airport Road, Brgy. Pusok, Lapu-Lapu City">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Mactan Commercial Arcade
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Mactan+Commercial+Arcade+Airport+Road+Lapu-Lapu+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Mactan Commercial Arcade">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1519,10 +1435,6 @@
                   <h3 class="stop-title">เช็กอินชมอาทิตย์ตกริมทะเล + มื้อเย็นแถว Panagsama</h3>
                   <p class="stop-sub">เดินเล่นหาร้านอาหารสบายๆ ใกล้ที่พักแล้วพักผ่อน</p>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Pescadores Seaview Suites Moalboal" data-area="Francisco Rd, Basdiot, Moalboal, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Pescadores Seaview Suites
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Pescadores+Seaview+Suites+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Pescadores Seaview Suites Moalboal">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1566,10 +1478,6 @@
                     เดินจากที่พัก
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Panagsama Beach, Moalboal" data-area="Basdiot, Moalboal, Cebu (Sardine Run)">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Panagsama Beach
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Panagsama+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Panagsama Beach">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1601,10 +1509,6 @@
                     ขับเอง ~15 นาที
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="White Beach (Basdaku), Moalboal" data-area="Saavedra, Moalboal, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      White Beach · Basdaku
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Basdaku+White+Beach+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ White Beach Basdaku">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1651,10 +1555,6 @@
                   <h3 class="stop-title">น้ำตกคาวาซัน · Kawasan Falls + แพไม้ไผ่ใต้ม่านน้ำตก</h3>
                   <p class="stop-sub">เดินริมลำธารทางราบ ~15–20 นาทีสู่ชั้นแรก แล้วนั่งแพไม้ไผ่ชมม่านน้ำตกพร้อมชูชีพ</p>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Kawasan Falls, Badian" data-area="Matutinao, Badian, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Kawasan Falls · Badian
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Kawasan+Falls+Badian+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Kawasan Falls">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1685,10 +1585,6 @@
                   <h3 class="stop-title">เช็กอินพักผ่อนริมทะเล · มื้อเย็นและนอนเร็ว</h3>
                   <p class="stop-sub">ที่พักเดิน ~150 ม. ถึงจุดลงทะเบียนดูฉลามวาฬ เตรียมตื่นเช้าวันพรุ่งนี้</p>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Way Shack Hostel, Oslob" data-area="N. Bacalso Ave, Tan-awan, Oslob, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Way Shack Hostel · Tan-awan
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Way+Shack+Hostel+Tan-awan+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Way Shack Hostel Oslob">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1728,10 +1624,6 @@
                     เดิน ~150 ม. จากที่พัก · เรือพาย 30 นาที
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Oslob Whale Shark Watching" data-area="Tan-awan, Oslob, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Oslob Whale Shark · Tan-awan
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Oslob+Whale+Shark+Watching+Tan-awan+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Oslob Whale Shark Watching">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1755,10 +1647,6 @@
                     ขับเอง ~15–20 นาที
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Cuartel Ruins, Oslob" data-area="Poblacion, Oslob, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Cuartel Ruins · Oslob
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cuartel+Ruins+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cuartel Ruins">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1786,10 +1674,6 @@
                     ขับเอง ~25–30 นาที
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Simala Shrine (Monastery of the Holy Eucharist)" data-area="Lindogon, Sibonga, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Simala Shrine · Sibonga
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Simala+Shrine+Sibonga+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Simala Shrine">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1807,10 +1691,6 @@
                     ขับเอง ~2 ชม. · ต่อ Grab 6 ที่นั่ง ~40 นาที
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Cebu Parklane International Hotel" data-area="N. Escario St & Archbishop Reyes Ave, Cebu City">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Cebu Parklane Hotel
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cebu+Parklane+International+Hotel+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cebu Parklane International Hotel">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1860,10 +1740,6 @@
                     Grab ~20 นาทีจากโรงแรม
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Magellan's Cross & Basilica del Santo Niño" data-area="Osmeña Blvd, Cebu City">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Magellan's Cross · Basilica
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Magellan's+Cross+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Magellan's Cross">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1881,10 +1757,6 @@
                     เดิน ~5 นาที
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Fort San Pedro, Cebu" data-area="Plaza Independencia, Cebu City">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Fort San Pedro
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Fort+San+Pedro+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Fort San Pedro">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1902,10 +1774,6 @@
                     Grab จากเมืองเก่า → เดินเชื่อม Ayala
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="House of Lechon & Ayala Center Cebu" data-area="Acacia St / Cebu Business Park, Cebu City">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      House of Lechon · Ayala
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Ayala Center Cebu">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1923,10 +1791,6 @@
                     รถเหมาขึ้น-ลงเขา Busay (~30–45 นาที)
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Temple of Leah & Tops Lookout" data-area="Cebu Tops Rd, Busay, Cebu City">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Temple of Leah · Tops
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Tops+Cebu+Busay+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Tops Lookout Cebu">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -1973,10 +1837,6 @@
                     Grab 6 ที่นั่ง ~45 นาทีจากโรงแรม
                   </div>
                   <div class="place-bar">
-                    <button type="button" class="plaque-btn" data-place="Mactan Shrine & The Mactan Newtown" data-area="Mactan, Lapu-Lapu City, Cebu">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                      Mactan Newtown
-                    </button>
                     <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=The+Mactan+Newtown+Lapu-Lapu+City+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ The Mactan Newtown">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                       Maps
@@ -2063,11 +1923,10 @@
             <p class="stay-dates">อา. 11 – อ. 13 เม.ย. 2027 · 2 คืน</p>
             <p class="info-note">โซน Panagsama ใต้ (Francisco Rd, Basdiot) · ติดทะเลชมพระอาทิตย์ตกได้ มีที่จอดรถในที่พัก</p>
             <div class="place-bar">
-              <button type="button" class="plaque-btn" data-place="Pescadores Seaview Suites Moalboal" data-area="Francisco Rd, Basdiot, Moalboal, Cebu">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                โชว์ชื่อที่พัก
-              </button>
-              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Pescadores+Seaview+Suites+Moalboal+Cebu" target="_blank" rel="noopener noreferrer">Maps</a>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Pescadores+Seaview+Suites+Moalboal+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Pescadores Seaview Suites Moalboal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                Maps
+              </a>
             </div>
           </div>
           <div class="info-row">
@@ -2075,11 +1934,10 @@
             <p class="stay-dates">อ. 13 – พ. 14 เม.ย. 2027 · 1 คืน (เช็กอิน 14:00 / เช็กเอาต์ 11:00)</p>
             <p class="info-note">โซน Tan-awan (N. Bacalso Ave) · เดิน ~150 ม. ถึงจุดลงทะเบียนดูฉลามวาฬ มีที่จอดรถฟรี</p>
             <div class="place-bar">
-              <button type="button" class="plaque-btn" data-place="Way Shack Hostel, Oslob" data-area="N. Bacalso Ave, Tan-awan, Oslob, Cebu">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                โชว์ชื่อที่พัก
-              </button>
-              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Way+Shack+Hostel+Tan-awan+Oslob+Cebu" target="_blank" rel="noopener noreferrer">Maps</a>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Way+Shack+Hostel+Tan-awan+Oslob+Cebu" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Way Shack Hostel Oslob">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                Maps
+              </a>
             </div>
           </div>
           <div class="info-row">
@@ -2087,11 +1945,10 @@
             <p class="stay-dates">พ. 14 – ศ. 16 เม.ย. 2027 · 2 คืน (เช็กอิน 14:00 / เช็กเอาต์ก่อน 12:00)</p>
             <p class="info-note">โซน Cebu Business Park (แยก Archbishop Reyes ตัด Escario) · เดินไปห้าง Ayala Center ~5 นาที</p>
             <div class="place-bar">
-              <button type="button" class="plaque-btn" data-place="Cebu Parklane International Hotel" data-area="N. Escario St & Archbishop Reyes Ave, Cebu City">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
-                โชว์ชื่อที่พัก
-              </button>
-              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cebu+Parklane+International+Hotel+Cebu+City" target="_blank" rel="noopener noreferrer">Maps</a>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Cebu+Parklane+International+Hotel+Cebu+City" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Cebu Parklane International Hotel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                Maps
+              </a>
             </div>
           </div>
         </div>
@@ -2254,26 +2111,6 @@
     </footer>
   </main>
 
-  <!-- ===== Native Light-Dismiss Driver Plaque Dialog ===== -->
-  <dialog class="plaque-dialog" id="plaque-dialog" closedby="any" aria-labelledby="plaque-title">
-    <div class="dlg-head">
-      <h2 id="plaque-title">ชื่อสถานที่สำหรับโชว์คนขับ</h2>
-      <form method="dialog">
-        <button type="submit" class="dlg-close" aria-label="ปิดหน้าต่าง">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </form>
-    </div>
-    <div class="dlg-body">
-      <p class="dlg-place" id="dlg-place-text"></p>
-      <p class="dlg-area" id="dlg-area-text"></p>
-      <div class="dlg-actions">
-        <button type="button" class="dlg-copy" id="dlg-copy-btn">คัดลอกชื่อ</button>
-        <a class="dlg-map" id="dlg-map-link" href="#" target="_blank" rel="noopener noreferrer">เปิด Google Maps</a>
-      </div>
-    </div>
-  </dialog>
-
   <script>
     (() => {
       // 1. Primary Bottom Dock Tabs (with hidden="until-found" + beforematch)
@@ -2363,50 +2200,7 @@
         }
       } catch (_) {}
 
-      // 3. Driver Plaque Native <dialog closedby="any"> + Safari Fallback
-      const dialog = document.getElementById('plaque-dialog');
-      const placeText = document.getElementById('dlg-place-text');
-      const areaText = document.getElementById('dlg-area-text');
-      const copyBtn = document.getElementById('dlg-copy-btn');
-      const mapLink = document.getElementById('dlg-map-link');
-      let activePlace = '';
-
-      document.querySelectorAll('.plaque-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activePlace = btn.dataset.place || '';
-          const area = btn.dataset.area || '';
-          placeText.textContent = activePlace;
-          areaText.textContent = area;
-          copyBtn.textContent = 'คัดลอกชื่อ';
-          mapLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(activePlace + ' ' + area);
-          dialog.showModal();
-        });
-      });
-
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(activePlace);
-          copyBtn.textContent = 'คัดลอกแล้ว';
-        } catch (_) {
-          copyBtn.textContent = 'กดค้างเพื่อคัดลอก';
-        }
-      });
-
-      // Safari fallback for closedby="any"
-      if (!('closedBy' in HTMLDialogElement.prototype)) {
-        dialog.addEventListener('click', event => {
-          if (event.target !== dialog) return;
-          const rect = dialog.getBoundingClientRect();
-          const inside =
-            rect.top <= event.clientY &&
-            event.clientY <= rect.top + rect.height &&
-            rect.left <= event.clientX &&
-            event.clientX <= rect.left + rect.width;
-          if (!inside) dialog.close();
-        });
-      }
-
-      // 4. Offline-Persisted Checklist
+      // 3. Offline-Persisted Checklist
       const STORAGE_KEY = 'cebu-2027-checklist-v1';
       const checks = Array.from(document.querySelectorAll('#check-list input[type="checkbox"]'));
       const progressEl = document.getElementById('check-progress');
@@ -2444,7 +2238,7 @@
       });
       loadChecks();
 
-      // 5. Register Service Worker for Offline Access
+      // 4. Register Service Worker for Offline Access
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         navigator.serviceWorker.register('sw.js').catch(() => {});
       }
