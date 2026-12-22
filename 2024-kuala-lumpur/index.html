@@ -99,8 +99,9 @@ h3{font-size:19px;line-height:1.4;font-weight:700;color:var(--red)}
   h2{font-size:28px}
 }
 @media (prefers-reduced-motion:no-preference){
-  .rows i{animation:lay .5s steps(3) both;animation-delay:calc(var(--i)*80ms)}
-  @keyframes lay{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  /* no clip-path here: iOS left one row's last tile clipped */
+  .rows i{animation:lay .45s var(--ease) backwards;animation-delay:calc(var(--i)*80ms)}
+  @keyframes lay{from{opacity:0;transform:scale(.9)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
