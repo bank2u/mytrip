@@ -201,6 +201,13 @@
       flex-shrink: 0;
     }
 
+    /* let the day bar stick to the whole page, not just the masthead block */
+    @media (max-width: 1023px) {
+      .companion-rail {
+        display: contents;
+      }
+    }
+
     /* Sticky capsule day bar (mobile & tablet) */
     .mobile-nav {
       position: sticky;
@@ -242,7 +249,7 @@
       background: var(--turquoise-tint);
     }
 
-    .cap-btn[aria-selected="true"] {
+    .cap-btn[aria-current="true"] {
       background: var(--rose-ink);
       border-color: var(--rose-ink);
       color: #FFFFFF;
@@ -263,7 +270,7 @@
       border-color: var(--cobalt);
     }
 
-    .cap-btn.cap-util[aria-selected="true"] {
+    .cap-btn.cap-util[aria-current="true"] {
       background: var(--turquoise-deep);
       border-color: var(--turquoise-deep);
       color: #FFFFFF;
@@ -300,8 +307,14 @@
     }
 
     /* Day panel */
-    .day-panel[hidden] {
-      display: none;
+    .day-panel {
+      scroll-margin-top: 76px;
+    }
+    .day-panel + .day-panel {
+      border-top: 6px solid var(--ground);
+    }
+    .cap-btn, .rail-tab {
+      text-decoration: none;
     }
 
     .day-opener {
@@ -542,41 +555,6 @@
       background: var(--cobalt);
       border-color: var(--cobalt);
       color: #FFFFFF;
-    }
-
-    /* Next-day footer strip inside each day panel */
-    .day-pager {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px 18px;
-      border-top: 1px solid var(--rule);
-      background: #F4F9FA;
-    }
-
-    .pager-btn {
-      min-height: 44px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--rule-strong);
-      background: #FFFFFF;
-      color: var(--turquoise-deep);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-    .pager-btn:hover {
-      background: var(--turquoise-deep);
-      border-color: var(--turquoise-deep);
-      color: #FFFFFF;
-    }
-    .pager-btn[hidden] {
-      visibility: hidden;
     }
 
     /* Flights & Hotels view */
@@ -847,21 +825,21 @@
         flex-shrink: 0;
       }
 
-      .rail-tab[aria-selected="true"] .rail-tab-icon {
+      .rail-tab[aria-current="true"] .rail-tab-icon {
         background: rgba(255, 255, 255, 0.16);
       }
 
-      .rail-tab[aria-selected="true"] .rail-tab-icon path,
-      .rail-tab[aria-selected="true"] .rail-tab-icon rect {
+      .rail-tab[aria-current="true"] .rail-tab-icon path,
+      .rail-tab[aria-current="true"] .rail-tab-icon rect {
         fill: #FFFFFF;
       }
-      .rail-tab[aria-selected="true"] .rail-tab-icon .icon-cut {
+      .rail-tab[aria-current="true"] .rail-tab-icon .icon-cut {
         fill: var(--rose-ink);
       }
-      .rail-tab[aria-selected="true"] .rail-tab-icon .icon-accent {
+      .rail-tab[aria-current="true"] .rail-tab-icon .icon-accent {
         fill: var(--gold);
       }
-      .rail-tab[aria-selected="true"] .rail-tab-icon .icon-stroke {
+      .rail-tab[aria-current="true"] .rail-tab-icon .icon-stroke {
         stroke: #FFFFFF;
       }
 
@@ -870,7 +848,7 @@
         background: var(--turquoise-tint);
       }
 
-      .rail-tab[aria-selected="true"] {
+      .rail-tab[aria-current="true"] {
         background: var(--rose-ink);
         border-color: var(--rose-ink);
         color: #FFFFFF;
@@ -893,7 +871,7 @@
         margin-top: 2px;
       }
 
-      .rail-tab[aria-selected="true"] .rail-tab-sub {
+      .rail-tab[aria-current="true"] .rail-tab-sub {
         color: #FBE4E8;
       }
 
@@ -910,33 +888,10 @@
         transition: transform 0.36s var(--ease-spring), background-color 0.2s ease;
       }
 
-      .rail-tab[aria-selected="true"] .rail-tab-chip {
+      .rail-tab[aria-current="true"] .rail-tab-chip {
         background: rgba(255, 255, 255, 0.2);
         color: #FFFFFF;
         transform: translateX(2px);
-      }
-
-      .rail-all-btn {
-        min-height: 44px;
-        padding: 8px 16px;
-        border-radius: 999px;
-        border: 1.5px solid var(--rule-strong);
-        background: transparent;
-        color: var(--turquoise-deep);
-        font-weight: 700;
-        font-size: 0.92rem;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-      }
-      .rail-all-btn:hover,
-      .rail-all-btn[aria-pressed="true"] {
-        background: var(--turquoise-deep);
-        border-color: var(--turquoise-deep);
-        color: #FFFFFF;
       }
 
       .rail-logistics {
@@ -1041,19 +996,10 @@
         padding: 16px 30px;
       }
 
-      .day-pager {
-        padding: 16px 30px 22px;
+      .day-panel {
+        scroll-margin-top: 20px;
       }
-
-      /* All-days spread mode on desktop */
-      .reading-sheet.is-all-days .day-panel[hidden] {
-        display: block;
-      }
-      .reading-sheet.is-all-days .day-panel + .day-panel {
-        border-top: 6px solid var(--ground);
-      }
-      .reading-sheet.is-all-days .day-pager,
-      .reading-sheet.is-all-days #panel-info {
+      #panel-info {
         display: none;
       }
 
@@ -1115,18 +1061,18 @@
 
       <!-- Mobile & tablet sticky capsule navigation -->
       <nav class="mobile-nav" aria-label="เลือกวันและข้อมูลเที่ยวบิน">
-        <div class="capsule-row" role="tablist" aria-label="แท็บวันเดินทาง">
-          <button type="button" class="cap-btn" role="tab" id="mtab-0" aria-controls="panel-0" aria-selected="true" data-target="0"><span class="today-pip" aria-hidden="true"></span>วัน 1</button>
-          <button type="button" class="cap-btn" role="tab" id="mtab-1" aria-controls="panel-1" aria-selected="false" data-target="1"><span class="today-pip" aria-hidden="true"></span>วัน 2</button>
-          <button type="button" class="cap-btn" role="tab" id="mtab-2" aria-controls="panel-2" aria-selected="false" data-target="2"><span class="today-pip" aria-hidden="true"></span>วัน 3</button>
-          <button type="button" class="cap-btn" role="tab" id="mtab-3" aria-controls="panel-3" aria-selected="false" data-target="3"><span class="today-pip" aria-hidden="true"></span>วัน 4</button>
-          <button type="button" class="cap-btn cap-util" role="tab" id="mtab-info" aria-controls="panel-info" aria-selected="false" data-target="info">บิน/พัก</button>
+        <div class="capsule-row">
+          <a class="cap-btn" id="mtab-0" href="#panel-0" aria-current="true" data-target="0"><span class="today-pip" aria-hidden="true"></span>วัน 1</a>
+          <a class="cap-btn" id="mtab-1" href="#panel-1" aria-current="false" data-target="1"><span class="today-pip" aria-hidden="true"></span>วัน 2</a>
+          <a class="cap-btn" id="mtab-2" href="#panel-2" aria-current="false" data-target="2"><span class="today-pip" aria-hidden="true"></span>วัน 3</a>
+          <a class="cap-btn" id="mtab-3" href="#panel-3" aria-current="false" data-target="3"><span class="today-pip" aria-hidden="true"></span>วัน 4</a>
+          <a class="cap-btn cap-util" id="mtab-info" href="#panel-info" aria-current="false" data-target="info">บิน/พัก</a>
         </div>
       </nav>
 
       <!-- Desktop vertical day selector with flat landmark silhouettes -->
-      <nav class="rail-nav" role="tablist" aria-label="เลือกวันเดินทาง (เดสก์ท็อป)">
-        <button type="button" class="rail-tab" role="tab" id="dtab-0" aria-controls="panel-0" aria-selected="true" data-target="0">
+      <nav class="rail-nav" aria-label="เลือกวันเดินทาง (เดสก์ท็อป)">
+        <a class="rail-tab" id="dtab-0" href="#panel-0" aria-current="true" data-target="0">
           <span class="rail-tab-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
               <path d="M6 24 V10 L9 4 L12 10 V24 Z" fill="#1E436E"/>
@@ -1141,9 +1087,9 @@
           <span class="rail-tab-chip" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </span>
-        </button>
+        </a>
 
-        <button type="button" class="rail-tab" role="tab" id="dtab-1" aria-controls="panel-1" aria-selected="false" data-target="1">
+        <a class="rail-tab" id="dtab-1" href="#panel-1" aria-current="false" data-target="1">
           <span class="rail-tab-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
               <path d="M3 23 C4 14, 9 11, 14 7 C19 11, 24 14, 25 23 Z" fill="#116A79"/>
@@ -1153,14 +1099,14 @@
           </span>
           <div>
             <div class="rail-tab-title"><span class="today-pip" aria-hidden="true"></span>วัน 2 · อาทิตย์ 5 เม.ย.</div>
-            <div class="rail-tab-sub">วัดเทียนโหว · มัสยิดสีฟ้า · เมืองเก่า KL</div>
+            <div class="rail-tab-sub">บักกุ๊ดเต๋ · มัสยิดสีฟ้า · ไชน่าทาวน์</div>
           </div>
           <span class="rail-tab-chip" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </span>
-        </button>
+        </a>
 
-        <button type="button" class="rail-tab" role="tab" id="dtab-2" aria-controls="panel-2" aria-selected="false" data-target="2">
+        <a class="rail-tab" id="dtab-2" href="#panel-2" aria-current="false" data-target="2">
           <span class="rail-tab-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
               <path d="M3 24 L11 11 L17 18 L21 13 L25 24 Z" fill="#1E436E"/>
@@ -1170,14 +1116,14 @@
           </span>
           <div>
             <div class="rail-tab-title"><span class="today-pip" aria-hidden="true"></span>วัน 3 · จันทร์ 6 เม.ย.</div>
-            <div class="rail-tab-sub">เก็นติ้งไฮแลนด์ · SkyWorlds · วัดถ้ำชินสวี</div>
+            <div class="rail-tab-sub">เก็นติ้งไฮแลนด์ · SkyWorlds · SkyAvenue</div>
           </div>
           <span class="rail-tab-chip" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </span>
-        </button>
+        </a>
 
-        <button type="button" class="rail-tab" role="tab" id="dtab-3" aria-controls="panel-3" aria-selected="false" data-target="3">
+        <a class="rail-tab" id="dtab-3" href="#panel-3" aria-current="false" data-target="3">
           <span class="rail-tab-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
               <path d="M4 21 C5 13, 9 10, 14 7 C19 10, 23 13, 24 21 Z" fill="#C95D6D"/>
@@ -1192,12 +1138,8 @@
           <span class="rail-tab-chip" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </span>
-        </button>
+        </a>
 
-        <button type="button" class="rail-all-btn" id="allDaysBtn" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg>
-          <span>แสดงครบทั้ง 4 วัน</span>
-        </button>
       </nav>
 
       <!-- Desktop always-visible Flights & Hotels reference -->
@@ -1241,7 +1183,7 @@
       <div class="reading-sheet" id="readingSheet">
 
         <!-- DAY 1 -->
-        <section class="day-panel" id="panel-0" role="tabpanel" aria-labelledby="mtab-0 dtab-0" data-date="2026-04-04">
+        <section class="day-panel" id="panel-0" data-date="2026-04-04">
           <div class="day-opener">
             <div class="day-opener-text">
               <h2>วัน 1 · เสาร์ 4 เม.ย. 2026</h2>
@@ -1418,25 +1360,6 @@
 
             <li class="stop-row">
               <div class="stop-time-col">
-                <span class="stop-time">20:00</span>
-                <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m10 10 2-2 3 2 2-1"/><path d="m10 10-2 5-3 4"/><path d="m12 8-1 6 4 3 1 4"/></svg>
-                  เดิน
-                </span>
-              </div>
-              <div class="stop-body">
-                <div class="stop-title">สะพานซาโลมา</div>
-                <div class="stop-local">Saloma Link · Pintasan Saloma</div>
-                <p class="stop-note">เดินจาก KLCC ไปถ่ายรูปสะพานไฟยามค่ำ</p>
-              </div>
-              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Pintasan+Saloma+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Pintasan Saloma">
-                <span>แผนที่</span>
-                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-              </a>
-            </li>
-
-            <li class="stop-row">
-              <div class="stop-time-col">
                 <span class="stop-time">20:30</span>
                 <span class="mode-badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
@@ -1468,23 +1391,16 @@
             </li>
           </ol>
 
-          <div class="day-pager">
-            <button type="button" class="pager-btn" hidden>ก่อนหน้า</button>
-            <button type="button" class="pager-btn" data-jump="1">
-              <span>ไปวัน 2 · เมืองเก่า KL</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
         </section>
 
         <!-- DAY 2 -->
-        <section class="day-panel" id="panel-1" role="tabpanel" aria-labelledby="mtab-1 dtab-1" data-date="2026-04-05" hidden>
+        <section class="day-panel" id="panel-1" data-date="2026-04-05">
           <div class="day-opener">
             <div class="day-opener-text">
               <h2>วัน 2 · อาทิตย์ 5 เม.ย. 2026</h2>
               <div class="day-zone">
                 <span class="today-tag">วันนี้</span>
-                <span>วัด มัสยิดสีฟ้า &amp; เมืองเก่ากัวลาลัมเปอร์</span>
+                <span>มัสยิดสีฟ้า วัดเทียนโหว &amp; ไชน่าทาวน์</span>
               </div>
             </div>
             <svg class="day-emblem" viewBox="0 0 112 76" fill="none" aria-hidden="true">
@@ -1498,18 +1414,17 @@
           <ol class="stop-list">
             <li class="stop-row">
               <div class="stop-time-col">
-                <span class="stop-time">08:30</span>
+                <span class="stop-time">10:30</span>
                 <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                  วัดจีน
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                  มื้อสาย
                 </span>
               </div>
               <div class="stop-body">
-                <div class="stop-title">วัดเทียนโหว</div>
-                <div class="stop-local">Thean Hou Temple · Tokong Thean Hou</div>
-                <p class="stop-note">วัดจีน 6 ชั้นบนเนินเขา วิวเมือง KL</p>
+                <div class="stop-title">บักกุ๊ดเต๋ KL Ang Hock</div>
+                <div class="stop-local">KL Ang Hock Bak Kut Teh</div>
               </div>
-              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Tokong+Thean+Hou+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Thean Hou Temple">
+              <a class="map-capsule" href="https://maps.app.goo.gl/HTPo9hJiFYfhaK5G9" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ บักกุ๊ดเต๋ KL Ang Hock">
                 <span>แผนที่</span>
                 <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
               </a>
@@ -1517,7 +1432,7 @@
 
             <li class="stop-row">
               <div class="stop-time-col">
-                <span class="stop-time">09:45</span>
+                <span class="stop-time">11:30</span>
                 <span class="mode-badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21v-7c0-4 3-7 6-9 3 2 6 5 6 9v7"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>
                   มัสยิด
@@ -1536,7 +1451,63 @@
 
             <li class="stop-row">
               <div class="stop-time-col">
-                <span class="stop-time">11:30</span>
+                <span class="stop-time">14:30</span>
+                <span class="mode-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  วัดจีน
+                </span>
+              </div>
+              <div class="stop-body">
+                <div class="stop-title">วัดเทียนโหว</div>
+                <div class="stop-local">Thean Hou Temple · Tokong Thean Hou</div>
+                <p class="stop-note">วัดจีน 6 ชั้นบนเนินเขา วิวเมือง KL</p>
+              </div>
+              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Tokong+Thean+Hou+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Thean Hou Temple">
+                <span>แผนที่</span>
+                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-time-col">
+                <span class="stop-time">16:30</span>
+                <span class="mode-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                  ของว่าง
+                </span>
+              </div>
+              <div class="stop-body">
+                <div class="stop-title">บะหมี่หอยลาย</div>
+                <div class="stop-local">Lai Foong Lala Noodles · Jalan Sultan</div>
+              </div>
+              <a class="map-capsule" href="https://maps.app.goo.gl/sBgh3pQhoYaEA6qq7" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Lai Foong Lala Noodles">
+                <span>แผนที่</span>
+                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-time-col">
+                <span class="stop-time">17:30</span>
+                <span class="mode-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                  ย่านกิน
+                </span>
+              </div>
+              <div class="stop-body">
+                <div class="stop-title">ไชน่าทาวน์ ถนนเปอตาลิง</div>
+                <div class="stop-local">Chinatown · Jalan Petaling (Petaling Street)</div>
+                <p class="stop-note">เดินเล่นและหาของกินมื้อเย็น ต่อด้วยเซ็นทรัลมาร์เก็ต</p>
+              </div>
+              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Jalan+Petaling+Chinatown+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Jalan Petaling Chinatown">
+                <span>แผนที่</span>
+                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </a>
+            </li>
+
+            <li class="stop-row">
+              <div class="stop-time-col">
+                <span class="stop-time">ต่อ</span>
                 <span class="mode-badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                   ตลาด
@@ -1548,96 +1519,6 @@
                 <p class="stop-note">เดินชมงานฝีมือและของที่ระลึกในอาคารติดแอร์</p>
               </div>
               <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Central+Market+Pasar+Seni+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Central Market Pasar Seni">
-                <span>แผนที่</span>
-                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-              </a>
-            </li>
-
-            <li class="stop-row no-map">
-              <div class="stop-time-col">
-                <span class="stop-time">12:00</span>
-                <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-                  เที่ยง
-                </span>
-              </div>
-              <div class="stop-body">
-                <div class="stop-title">ทานมื้อเที่ยงย่าน Central Market</div>
-                <p class="stop-note">พักกินข้าวและหลบแดดเที่ยงแถวตลาด Pasar Seni</p>
-              </div>
-            </li>
-
-            <li class="stop-row">
-              <div class="stop-time-col">
-                <span class="stop-time">13:30</span>
-                <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-                  คาเฟ่
-                </span>
-              </div>
-              <div class="stop-body">
-                <div class="stop-title">REXKL</div>
-                <div class="stop-local">REXKL · BookXcess</div>
-                <p class="stop-note">แวะดื่มกาแฟและเดินชมร้านหนังสือ BookXcess</p>
-              </div>
-              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=REXKL+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ REXKL">
-                <span>แผนที่</span>
-                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-              </a>
-            </li>
-
-            <li class="stop-row">
-              <div class="stop-time-col">
-                <span class="stop-time">15:30</span>
-                <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m10 10 2-2 3 2 2-1"/><path d="m10 10-2 5-3 4"/><path d="m12 8-1 6 4 3 1 4"/></svg>
-                  เดินชม
-                </span>
-              </div>
-              <div class="stop-body">
-                <div class="stop-title">เดินชมย่านเมืองเก่ากัวลาลัมเปอร์</div>
-                <div class="stop-local">Masjid Jamek · Dataran Merdeka · Bangunan Sultan Abdul Samad</div>
-                <p class="stop-note">มัสยิดจาเม็ก จัตุรัสเมอร์เดก้า และตึกสุลต่านอับดุลซาหมัด</p>
-              </div>
-              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Bangunan+Sultan+Abdul+Samad+Dataran+Merdeka" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Dataran Merdeka และ Bangunan Sultan Abdul Samad">
-                <span>แผนที่</span>
-                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-              </a>
-            </li>
-
-            <li class="stop-row">
-              <div class="stop-time-col">
-                <span class="stop-time">17:30</span>
-                <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
-                  ริมน้ำ
-                </span>
-              </div>
-              <div class="stop-body">
-                <div class="stop-title">ริเวอร์ออฟไลฟ์</div>
-                <div class="stop-local">River of Life · Sungai Nadi Kehidupan</div>
-                <p class="stop-note">ชมบรรยากาศจุดบรรจบแม่น้ำและละอองหมอกยามเย็น</p>
-              </div>
-              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=River+of+Life+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ River of Life">
-                <span>แผนที่</span>
-                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-              </a>
-            </li>
-
-            <li class="stop-row">
-              <div class="stop-time-col">
-                <span class="stop-time">18:30</span>
-                <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-                  ย่านกิน
-                </span>
-              </div>
-              <div class="stop-body">
-                <div class="stop-title">ไชน่าทาวน์ ถนนเปอตาลิง</div>
-                <div class="stop-local">Chinatown · Jalan Petaling (Petaling Street)</div>
-                <p class="stop-note">เดินเล่นและหาของกินมื้อเย็น</p>
-              </div>
-              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Jalan+Petaling+Chinatown+Kuala+Lumpur" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Jalan Petaling Chinatown">
                 <span>แผนที่</span>
                 <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
               </a>
@@ -1657,26 +1538,16 @@
             </li>
           </ol>
 
-          <div class="day-pager">
-            <button type="button" class="pager-btn" data-jump="0">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>วัน 1 · ตึกแฝด KLCC</span>
-            </button>
-            <button type="button" class="pager-btn" data-jump="2">
-              <span>ไปวัน 3 · เก็นติ้ง</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
         </section>
 
         <!-- DAY 3 -->
-        <section class="day-panel" id="panel-2" role="tabpanel" aria-labelledby="mtab-2 dtab-2" data-date="2026-04-06" hidden>
+        <section class="day-panel" id="panel-2" data-date="2026-04-06">
           <div class="day-opener">
             <div class="day-opener-text">
               <h2>วัน 3 · จันทร์ 6 เม.ย. 2026</h2>
               <div class="day-zone">
                 <span class="today-tag">วันนี้</span>
-                <span>เก็นติ้งไฮแลนด์ · สวนสนุก &amp; วัดถ้ำชินสวี</span>
+                <span>เก็นติ้งไฮแลนด์ · สวนสนุก SkyWorlds</span>
               </div>
             </div>
             <svg class="day-emblem" viewBox="0 0 112 76" fill="none" aria-hidden="true">
@@ -1728,25 +1599,6 @@
 
             <li class="stop-row">
               <div class="stop-time-col">
-                <span class="stop-time">16:00</span>
-                <span class="mode-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 22 3"/><path d="M12 4v5"/><rect x="5" y="9" width="14" height="11" rx="3"/><line x1="5" y1="14" x2="19" y2="14"/></svg>
-                  กระเช้า
-                </span>
-              </div>
-              <div class="stop-body">
-                <div class="stop-title">วัดถ้ำชินสวี</div>
-                <div class="stop-local">Chin Swee Caves Temple · Kuil Gua Chin Swee</div>
-                <p class="stop-note">นั่งกระเช้าลงมาแวะชมวัดและวิวหุบเขา</p>
-              </div>
-              <a class="map-capsule" href="https://www.google.com/maps/search/?api=1&query=Chin+Swee+Caves+Temple+Genting+Highlands" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ Chin Swee Caves Temple">
-                <span>แผนที่</span>
-                <span class="arrow-chip" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-              </a>
-            </li>
-
-            <li class="stop-row">
-              <div class="stop-time-col">
                 <span class="stop-time">19:00</span>
                 <span class="mode-badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
@@ -1765,20 +1617,10 @@
             </li>
           </ol>
 
-          <div class="day-pager">
-            <button type="button" class="pager-btn" data-jump="1">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>วัน 2 · เมืองเก่า KL</span>
-            </button>
-            <button type="button" class="pager-btn" data-jump="3">
-              <span>ไปวัน 4 · ปุตราจายา</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
         </section>
 
         <!-- DAY 4 -->
-        <section class="day-panel" id="panel-3" role="tabpanel" aria-labelledby="mtab-3 dtab-3" data-date="2026-04-07" hidden>
+        <section class="day-panel" id="panel-3" data-date="2026-04-07">
           <div class="day-opener">
             <div class="day-opener-text">
               <h2>วัน 4 · อังคาร 7 เม.ย. 2026</h2>
@@ -1946,20 +1788,10 @@
             </li>
           </ol>
 
-          <div class="day-pager">
-            <button type="button" class="pager-btn" data-jump="2">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>วัน 3 · เก็นติ้ง</span>
-            </button>
-            <button type="button" class="pager-btn" data-jump="0">
-              <span>กลับไปวัน 1</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
         </section>
 
         <!-- FLIGHTS & HOTELS (Mobile / Tablet Tab Panel) -->
-        <section class="day-panel logistics-panel" id="panel-info" role="tabpanel" aria-labelledby="mtab-info" hidden>
+        <section class="day-panel logistics-panel" id="panel-info">
           <h2>เที่ยวบิน &amp; ที่พัก</h2>
 
           <div class="log-section">
@@ -2033,153 +1865,47 @@
 
   <script>
     (function () {
-      const mobileTabs = Array.from(document.querySelectorAll('.cap-btn'));
-      const desktopTabs = Array.from(document.querySelectorAll('.rail-tab'));
-      const panels = {
-        '0': document.getElementById('panel-0'),
-        '1': document.getElementById('panel-1'),
-        '2': document.getElementById('panel-2'),
-        '3': document.getElementById('panel-3'),
-        'info': document.getElementById('panel-info')
-      };
-      const sheet = document.getElementById('readingSheet');
-      const allDaysBtn = document.getElementById('allDaysBtn');
-      const todayJumpBtn = document.getElementById('todayJumpBtn');
+      const links = Array.from(document.querySelectorAll('.cap-btn, .rail-tab'));
+      const sections = Array.from(document.querySelectorAll('.day-panel'));
+      const todayBtn = document.getElementById('todayJumpBtn');
+      let today = null;
 
-      let activeKey = '0';
-      let todayDayKey = null;
-
-      function getKlDateIso() {
+      function klDate() {
         try {
-          const parts = new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'Asia/Kuala_Lumpur',
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit'
-          }).formatToParts(new Date());
-          const map = {};
-          parts.forEach(function (p) { map[p.type] = p.value; });
-          return map.year + '-' + map.month + '-' + map.day;
+          return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
         } catch (e) {
           return '';
         }
       }
 
-      function detectToday() {
-        const todayIso = getKlDateIso();
-        ['0', '1', '2', '3'].forEach(function (k) {
-          const panel = panels[k];
-          if (panel && panel.dataset.date === todayIso) {
-            todayDayKey = k;
-            panel.classList.add('is-today');
-            const m = document.getElementById('mtab-' + k);
-            const d = document.getElementById('dtab-' + k);
-            if (m) m.classList.add('is-today');
-            if (d) d.classList.add('is-today');
-          }
+      // highlight the day being read: the last section whose top has passed the upper third
+      function spy() {
+        let current = sections[0];
+        sections.forEach(function (s) {
+          if (s.offsetParent && s.getBoundingClientRect().top <= window.innerHeight / 3) current = s;
         });
+        const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        const last = sections[sections.length - 1];
+        if (atEnd && window.scrollY > 0 && last.offsetParent) current = last;
+        links.forEach(function (a) {
+          a.setAttribute('aria-current', a.hash === '#' + current.id ? 'true' : 'false');
+        });
+        if (todayBtn) todayBtn.classList.toggle('is-visible', today !== null && today !== current);
       }
 
-      function updateTodayButton() {
-        if (!todayJumpBtn) return;
-        const show = todayDayKey !== null && (activeKey !== todayDayKey || sheet.classList.contains('is-all-days'));
-        todayJumpBtn.classList.toggle('is-visible', show);
-      }
-
-      function setAllDays(enabled) {
-        sheet.classList.toggle('is-all-days', enabled);
-        if (allDaysBtn) {
-          allDaysBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-          allDaysBtn.querySelector('span').textContent = enabled ? 'ดูทีละวัน' : 'แสดงครบทั้ง 4 วัน';
-        }
-        if (enabled) {
-          desktopTabs.forEach(function (btn) { btn.setAttribute('aria-selected', 'false'); });
-        } else {
-          selectPanel(activeKey === 'info' ? '0' : activeKey, false);
-        }
-        updateTodayButton();
-      }
-
-      function selectPanel(key, scrollTop) {
-        if (!panels[key]) key = '0';
-        activeKey = key;
-
-        if (sheet.classList.contains('is-all-days')) {
-          sheet.classList.remove('is-all-days');
-          if (allDaysBtn) {
-            allDaysBtn.setAttribute('aria-pressed', 'false');
-            allDaysBtn.querySelector('span').textContent = 'แสดงครบทั้ง 4 วัน';
-          }
-        }
-
-        Object.keys(panels).forEach(function (k) {
-          panels[k].hidden = (k !== key);
-        });
-
-        mobileTabs.forEach(function (btn) {
-          btn.setAttribute('aria-selected', btn.dataset.target === key ? 'true' : 'false');
-        });
-
-        desktopTabs.forEach(function (btn) {
-          btn.setAttribute('aria-selected', btn.dataset.target === key ? 'true' : 'false');
-        });
-
-        updateTodayButton();
-
-        if (scrollTop) {
-          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const navOffset = window.innerWidth >= 1024 ? 0 : (document.querySelector('.masthead')?.offsetHeight || 0);
-          window.scrollTo({ top: navOffset, behavior: reduced ? 'auto' : 'smooth' });
-        }
-      }
-
-      function bindTabKeys(list) {
-        list.forEach(function (btn, idx) {
-          btn.addEventListener('click', function () {
-            selectPanel(btn.dataset.target, window.innerWidth < 1024);
-          });
-          btn.addEventListener('keydown', function (e) {
-            let next = null;
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % list.length;
-            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + list.length) % list.length;
-            if (next !== null) {
-              e.preventDefault();
-              list[next].focus();
-              selectPanel(list[next].dataset.target, false);
-            }
-          });
-        });
-      }
-
-      bindTabKeys(mobileTabs);
-      bindTabKeys(desktopTabs);
-
-      document.querySelectorAll('[data-jump]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          selectPanel(btn.dataset.jump, true);
-        });
+      const iso = klDate();
+      sections.forEach(function (s) {
+        if (s.dataset.date !== iso) return;
+        today = s;
+        s.classList.add('is-today');
+        links.forEach(function (a) { if (a.hash === '#' + s.id) a.classList.add('is-today'); });
       });
 
-      if (allDaysBtn) {
-        allDaysBtn.addEventListener('click', function () {
-          setAllDays(!sheet.classList.contains('is-all-days'));
-        });
-      }
-
-      if (todayJumpBtn) {
-        todayJumpBtn.addEventListener('click', function () {
-          if (todayDayKey !== null) selectPanel(todayDayKey, true);
-        });
-      }
-
-      window.addEventListener('resize', function () {
-        if (window.innerWidth >= 1024 && activeKey === 'info') {
-          selectPanel('0', false);
-        }
-      });
-
-      detectToday();
-      selectPanel(todayDayKey !== null ? todayDayKey : '0', false);
+      if (todayBtn) todayBtn.addEventListener('click', function () { today.scrollIntoView(); });
+      window.addEventListener('scroll', spy, { passive: true });
+      window.addEventListener('resize', spy);
+      if (today && !location.hash) today.scrollIntoView({ behavior: 'instant' });
+      spy();
     })();
   </script>
 </body>
