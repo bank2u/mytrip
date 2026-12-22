@@ -263,7 +263,7 @@ main>section:focus{outline:0}
     root.style.setProperty('--edge',getComputedStyle(sec).getPropertyValue('--f'));
     root.classList.add('iris');
     const t=document.startViewTransition(()=>{
-      if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+      try{if(location.hash!==a.hash)history.pushState(null,'',a.hash)}catch{}
       sec.scrollIntoView({behavior:'instant'});sec.tabIndex=-1;sec.focus({preventScroll:true});mark();
       secs.forEach(s=>s.classList.remove('arrive'));void sec.offsetWidth;sec.classList.add('arrive')});
     t.finished.finally(()=>{if(id===run)root.classList.remove('iris')})}));
