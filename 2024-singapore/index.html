@@ -148,21 +148,11 @@ h3{font-size:20px;line-height:1.42;text-wrap:pretty}
   @media (hover:hover){.q:hover use{transform:rotate(20deg)}}
   @keyframes set{from{transform:rotate(-70deg)}}
 }
-/* Day change: the next day opens as a circle from the point that was tapped. */
-@property --r{syntax:"<length>";inherits:true;initial-value:0px}
-#iris{position:fixed;inset:0;pointer-events:none;display:none}
-.iris #iris{display:block;view-transition-name:iris}
-::view-transition-old(iris){display:none}
-.iris nav{view-transition-name:days}
+/* Day change: a disc in the next day's colour grows from the tapped point, under the live menu,
+   the page moves while it is covered, then the disc fades. Transform and opacity only.
+   No view transition here: with one, the menu vanished on the owner's device until it ended. */
+#iris{position:fixed;z-index:4;border-radius:50%;pointer-events:none;display:none;will-change:transform,opacity}
 main>section:focus{outline:0}
-::view-transition-old(root){animation:none}
-::view-transition-new(root){animation:open .85s cubic-bezier(.6,0,.15,1) both;mix-blend-mode:normal}
-::view-transition-new(iris){background:var(--edge);animation:edge .85s cubic-bezier(.6,0,.15,1) both;
-  mask:radial-gradient(circle at var(--x) var(--y),#0000 calc(var(--r) - 1px),#000 var(--r),#000 calc(var(--r) + var(--w)),#0000 calc(var(--r) + var(--w) + 1px))}
-::view-transition-group(days){animation-duration:.6s;animation-timing-function:cubic-bezier(.6,0,.15,1)}
-@keyframes open{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(var(--max) at var(--x) var(--y))}}
-@keyframes edge{from{--r:0px;--w:0px}35%{--w:34px}to{--r:var(--max);--w:34px}}
-@property --w{syntax:"<length>";inherits:true;initial-value:0px}
 .arrive use{animation:settle 1.5s cubic-bezier(.16,1,.3,1)}
 @keyframes settle{from{transform:rotate(-100deg) scale(.82)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -243,8 +233,8 @@ main>section:focus{outline:0}
 <script>
 (()=>{
   const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));
-  let queued=0;
-  const mark=()=>{queued=0;const y=innerHeight*.4;let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i});
+  let queued=0,moving=false;
+  const mark=()=>{queued=0;if(moving)return;const y=innerHeight*.4;let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i});
     if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)k=secs.length-1;
     links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
   addEventListener('scroll',()=>{queued||(queued=requestAnimationFrame(mark))},{passive:true});addEventListener('resize',mark);
@@ -252,22 +242,33 @@ main>section:focus{outline:0}
   const i=links.findIndex(a=>a.dataset.date===today);
   if(i>=0){links[i].lastElementChild.textContent='วันนี้';if(!location.hash)secs[i].scrollIntoView({behavior:'instant'})}
   mark();
-  const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)');
-  let run=0;
-  document.querySelectorAll('nav a,.q').forEach(a=>a.addEventListener('click',e=>{
-    if(still.matches||!document.startViewTransition||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const still=matchMedia('(prefers-reduced-motion:reduce)'),nav=document.querySelector('nav'),iris=document.getElementById('iris');
+  const frame=()=>new Promise(r=>requestAnimationFrame(r));
+  let run=0,playing=[];
+  document.querySelectorAll('nav a,.q').forEach(a=>a.addEventListener('click',async e=>{
+    if(still.matches||!iris.animate||e.metaKey||e.ctrlKey||e.shiftKey)return;
     e.preventDefault();
-    const sec=document.querySelector(a.hash),b=a.getBoundingClientRect(),id=++run;
+    const sec=document.querySelector(a.hash),b=a.getBoundingClientRect(),id=++run;moving=true;
+    playing.forEach(p=>p.cancel());playing=[];
     const x=e.detail?e.clientX:b.left+b.width/2,y=e.detail?e.clientY:b.top+b.height/2;
-    const max=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-    for(const [k,v] of [['--x',x],['--y',y],['--max',max+2]])root.style.setProperty(k,v+'px');
-    root.style.setProperty('--edge',getComputedStyle(sec).getPropertyValue('--f'));
-    root.classList.add('iris');
-    const t=document.startViewTransition(()=>{
+    /* +120: the phone's address bar can fold away mid-move and make the screen taller */
+    const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)+120)/2;
+    iris.style.cssText=`display:block;width:${2*r}px;height:${2*r}px;left:${x-r}px;top:${y-r}px;background:${getComputedStyle(sec).getPropertyValue('--f')}`;
+    links.forEach(l=>l.hash===a.hash?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
+    const play=(el,k,duration,easing)=>{const p=el.animate(k,{duration,easing,fill:'both'});playing.push(p);return p.finished};
+    try{
+      await play(iris,{transform:['scale(0)','scale(2.02)']},340,'cubic-bezier(.5,0,.6,1)');
+      const from=nav.getBoundingClientRect().top;
       try{if(location.hash!==a.hash)history.pushState(null,'',a.hash)}catch{}
-      sec.scrollIntoView({behavior:'instant'});sec.tabIndex=-1;sec.focus({preventScroll:true});mark();
-      secs.forEach(s=>s.classList.remove('arrive'));void sec.offsetWidth;sec.classList.add('arrive')});
-    t.finished.finally(()=>{if(id===run)root.classList.remove('iris')})}));
+      sec.scrollIntoView({behavior:'instant'});sec.tabIndex=-1;sec.focus({preventScroll:true});moving=false;mark();
+      const dy=from-nav.getBoundingClientRect().top;
+      if(Math.abs(dy)>1)play(nav,{transform:[`translateY(${dy}px)`,'none']},420,'cubic-bezier(.16,1,.3,1)').catch(()=>{});
+      secs.forEach(s=>s.classList.remove('arrive'));void sec.offsetWidth;sec.classList.add('arrive');
+      await frame();await frame();
+      if(id!==run)return;
+      await play(iris,{opacity:[1,0]},380,'ease-out');
+    }catch{}
+    if(id===run){moving=false;iris.style.display='none';playing.forEach(p=>p.cancel());playing=[]}}));
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
     const out=b.querySelector('i');
     try{await navigator.clipboard.writeText(b.dataset.copy);out.textContent='คัดลอกแล้ว'}
