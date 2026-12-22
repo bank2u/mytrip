@@ -1,9 +1,9 @@
 // Offline support for the Cebu 2027 trip page.
 // Page: network first (owner may update the plan mid-trip), cached copy when offline.
 // Assets and fonts: cache first.
-const PAGE_CACHE = "cebu-2027-page-v12";
-const IMG_CACHE = "cebu-2027-img-v12";
-const FONT_CACHE = "cebu-2027-font-v12";
+const PAGE_CACHE = "cebu-2027-page-v13";
+const IMG_CACHE = "cebu-2027-img-v13";
+const FONT_CACHE = "cebu-2027-font-v13";
 const KEEP = [PAGE_CACHE, IMG_CACHE, FONT_CACHE];
 const PAGE_KEY = new URL("./", self.registration.scope).href;
 
