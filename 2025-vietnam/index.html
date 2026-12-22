@@ -1,484 +1,219 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vietnam Trip 2025-2026</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #2A9D8F; /* Teal Green */
-            --accent-color: #E76F51;  /* Burnt Orange */
-            --bg-color: #F8F9FA;      /* Off White */
-            --card-bg: #FFFFFF;
-            --text-color: #264653;
-            --light-text: #6c757d;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เวียดนาม 2025 ดาลัด มุยเน่ ไซ่ง่อน</title>
+<meta name="description" content="แผนเที่ยวเวียดนาม 6 วัน 30 ธ.ค. 2025 ถึง 4 ม.ค. 2026 ดาลัด มุยเน่ ไซ่ง่อน">
+<meta name="theme-color" content="#FCFDFC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🇻🇳%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600&family=Krub:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FCFDFC; --ink:#17323D; --coral:#A33E2A;
+  --strip:64px;
+  --display:'Fahkwang','Krub',sans-serif; --body:'Krub',system-ui,sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--strip)}
+body{margin:0;background:var(--white);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h2:focus{outline:none}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--white);padding:12px 16px;z-index:9}
+.skip:focus{left:0}
 
-        body {
-            font-family: 'Kanit', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-        }
+/* day colours: one ground, one ink, one accent */
+.d1{--g:#DFEBF4;--i:#17303F;--a:#9A3D28}
+.d2{--g:#E5F4FA;--i:#14333F;--a:#A03C28}
+.d3{--g:#E2F2E8;--i:#15382B;--a:#9A3D26}
+.d4{--g:#FDEFD0;--i:#40200F;--a:#9C3D1C}
+.d5{--g:#FFE9DC;--i:#3A2420;--a:#99402B}
+.d6{--g:#FBDFDA;--i:#451A1D;--a:#94323A}
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+/* opening */
+.top{padding:28px 20px 24px}
+h1{font:600 min(19vw,10.500rem)/1.12 var(--display);letter-spacing:-.02em;margin-left:-.04em}
+.lede{font-size:1.125rem;max-width:26em;margin-top:6px}
+.lede b{font-weight:600;color:var(--coral);display:inline-block}
 
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding: 20px 0;
-            border-bottom: 2px solid var(--primary-color);
-        }
+/* the folding screen: six leaves, its foot stays on screen as the day bar */
+.screen{--h:min(62svh,560px);position:sticky;top:calc(var(--strip) - var(--h));z-index:5;height:var(--h);display:flex;perspective:1600px;background:linear-gradient(transparent calc(100% - var(--strip)),var(--white) 0)}
+.leaf{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--i);background:var(--g);overflow:hidden;transition:flex-grow .5s var(--out)}
+.leaf:nth-child(odd){clip-path:polygon(0 0,100% 14px,100% 100%,0 100%)}
+.leaf:nth-child(even){clip-path:polygon(0 14px,100% 0,100% 100%,0 100%)}
+.leaf img{flex:1;min-height:0;width:100%;object-fit:cover}
+.leaf::after{content:"";position:absolute;inset:0 0 var(--strip);background:linear-gradient(90deg,#0000 70%,#17323d1f)}
+.leaf:nth-child(even)::after{background:linear-gradient(90deg,#17323d1a,#0000 30%)}
+.foot{flex:none;height:var(--strip);display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.15;background:var(--g);white-space:nowrap}
+.foot b{font:600 1.5rem/1.1 var(--display)}
+.foot i{font-style:normal;font-size:.875rem}
+.foot em{display:none;font-style:normal;font-weight:600}
+.leaf[aria-current]{flex-grow:2.1}
+.leaf[aria-current] .foot{display:grid;grid-template-columns:auto auto;column-gap:10px;justify-content:center;align-content:center;justify-items:start}
+.leaf[aria-current] .foot b{grid-row:1/3;align-self:center;font-size:2rem}
+.leaf[aria-current] em{display:block;font-size:1rem}
+.leaf[aria-current] i{order:3}
+.leaf.today .foot i{font-size:0}
+.leaf.today .foot i::after{content:"วันนี้";font-size:.875rem;font-weight:600}
+.leaf:focus-visible{outline-offset:-5px}
+@media (hover:hover) and (min-width:900px){.screen:not(.stuck) .leaf:hover{flex-grow:1.9}}
+@media (prefers-reduced-motion:no-preference){
+  .leaf{animation:open 1s var(--out) backwards}
+  .leaf:nth-child(odd){transform-origin:0 50%;--r:52deg}
+  .leaf:nth-child(even){transform-origin:100% 50%;--r:-52deg}
+  @keyframes open{from{transform:rotateY(var(--r))}}
+}
 
-        h1 {
-            font-weight: 600;
-            margin: 0;
-            color: var(--text-color);
-        }
+/* a day */
+.day{background:var(--g);color:var(--i)}
+.day .art{height:min(108vw,560px);overflow:hidden}
+.day .art img{width:100%;height:100%;object-fit:cover}
+.in{padding:36px 20px 64px}
+.when{font-weight:600;font-size:1.0625rem}
+.now{margin-left:10px;background:var(--a);color:var(--g);padding:3px 10px;font-weight:600}
+h2{font:600 clamp(2.5rem,11.500vw,5.500rem)/1.4 var(--display);letter-spacing:-.015em;margin-left:-.03em;text-wrap:balance;overflow-wrap:anywhere}
+.sub{font-size:1.1875rem}
+.temp{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:18px}
+.temp b{font:500 3.25rem/1.1 var(--display);color:var(--a)}
+.sleep{margin-top:10px;font-weight:600;color:var(--a)}
+.stops{margin-top:40px;display:grid;gap:34px}
+.stop{display:grid;grid-template-columns:76px minmax(0,1fr)}
+.t{font:600 1.25rem/1.45 var(--display);color:var(--a);font-variant-numeric:tabular-nums}
+.t span{font-size:1.125rem}
+.stop h3{font:600 1.25rem/1.45 var(--body)}
+.note{max-width:34em}
+.places{display:grid;gap:18px;margin-top:12px}
+.place{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
+.place .note{grid-column:1/-1}
+.nm h4{font:500 1.125rem/1.4 var(--body)}
+.nm .en{display:block;line-height:1.4}
+.map,.vi{min-height:44px;display:inline-flex;align-items:center;gap:7px;color:var(--a);font:600 1rem/1.3 var(--body);text-decoration:none}
+.map{padding:0 0 0 8px;align-self:start}
+.vi{grid-column:1/-1;justify-self:start;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer;font-size:1.0625rem}
+svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.map:hover span,.vi:hover span{text-decoration:underline;text-underline-offset:4px}
+.pack{margin-top:48px}
+.pack h3,.plain h3{font:600 1.375rem/1.4 var(--display)}
+.checks{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));column-gap:28px}
+.checks label{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 0;cursor:pointer}
+.checks input{appearance:none;color:inherit;background:none;flex:none;width:24px;height:24px;margin:0;border:2px solid currentColor;display:grid;place-items:center;cursor:pointer}
+.checks input::after{content:"";width:7px;height:13px;margin-top:-4px;border:solid var(--g);border-width:0 3px 3px 0;transform:rotate(45deg);opacity:0}
+.checks input:checked{background:var(--a);border-color:var(--a)}
+.checks input:checked::after{opacity:1}
+.checks input:checked+span{text-decoration:line-through;text-decoration-thickness:1px}
 
-        p.subtitle {
-            color: var(--accent-color);
-            font-weight: 400;
-            margin-top: 5px;
-        }
+/* flights, nights, prep */
+.plain{background:var(--g);color:var(--i)}
+.go{--g:#FCFDFC;--i:#17323D;--a:#A33E2A}
+.prep{--g:#E5F4FA;--i:#14333F;--a:#A03C28}
+.plain h2{font-size:clamp(2.25rem,9vw,4rem)}
+.fly{display:grid;gap:32px;margin-top:28px}
+.fly .h{font:600 clamp(1.75rem,8vw,2.75rem)/1.3 var(--display);font-variant-numeric:tabular-nums;color:var(--a)}
+.nights{margin-top:12px;display:grid;gap:10px}
+.nights li{display:grid;grid-template-columns:132px 1fr;font-size:1.125rem}
+.nights span{font-weight:600}
+.go .pair{display:grid;gap:44px}
+.home{display:inline-flex;align-items:center;min-height:48px;margin-top:36px;font-weight:600;text-underline-offset:5px}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:9;background:var(--ink);color:var(--white);padding:12px 18px;font-weight:600;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
 
-        /* Tabs/Sections */
-        h2 {
-            font-size: 1.5rem;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            padding-left: 10px;
-            border-left: 5px solid var(--primary-color);
-        }
-
-        /* Itinerary Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 20px;
-        }
-
-        .day-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
-            position: relative;
-        }
-
-        .day-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
-
-        .day-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
-
-        .day-title {
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--primary-color);
-        }
-
-        .day-date {
-            font-size: 0.9rem;
-            color: var(--light-text);
-        }
-
-        .activity-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .activity-item {
-            display: flex;
-            margin-bottom: 10px;
-            align-items: flex-start;
-        }
-
-        .time {
-            font-weight: 600;
-            min-width: 60px;
-            color: var(--accent-color);
-            font-size: 0.9rem;
-        }
-
-        .detail {
-            flex: 1;
-            font-size: 0.95rem;
-        }
-
-        .note {
-            font-size: 0.85rem;
-            color: var(--light-text);
-            background: #f1f3f5;
-            padding: 4px 8px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-top: 4px;
-        }
-
-        /* Checklist Styles */
-        .checklist-group {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        .checklist-title {
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--text-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .checkbox-container {
-            display: block;
-            position: relative;
-            padding-left: 35px;
-            margin-bottom: 12px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            user-select: none;
-        }
-
-        .checkbox-container input {
-            position: absolute;
-            opacity: 0;
-            cursor: pointer;
-            height: 0;
-            width: 0;
-        }
-
-        .checkmark {
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 22px;
-            width: 22px;
-            background-color: #eee;
-            border-radius: 6px;
-            transition: background-color 0.2s;
-        }
-
-        .checkbox-container:hover input ~ .checkmark {
-            background-color: #ccc;
-        }
-
-        .checkbox-container input:checked ~ .checkmark {
-            background-color: var(--primary-color);
-        }
-
-        .checkmark:after {
-            content: "";
-            position: absolute;
-            display: none;
-        }
-
-        .checkbox-container input:checked ~ .checkmark:after {
-            display: block;
-        }
-
-        .checkbox-container .checkmark:after {
-            left: 8px;
-            top: 4px;
-            width: 5px;
-            height: 10px;
-            border: solid white;
-            border-width: 0 2px 2px 0;
-            transform: rotate(45deg);
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .day-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .day-date {
-                margin-top: 5px;
-            }
-        }
-    </style>
+@media (min-width:600px){.in,.top{padding-left:40px;padding-right:40px}.stop{grid-template-columns:104px minmax(0,1fr)}}
+@media (min-width:960px){
+  .top{display:grid;grid-template-columns:auto minmax(0,24em);justify-content:space-between;align-items:end;gap:40px;padding:20px 56px 28px}
+  h1{font-size:min(12.500vw,10.500rem)}
+  .lede{margin:0 0 1.6rem;font-size:1.25rem}
+  .screen{--h:min(66vh,680px)}
+  .foot,.leaf[aria-current] .foot{display:flex;flex-direction:row;gap:10px;align-items:center;justify-content:center}
+  .foot em{display:block;font-size:1.0625rem}.foot i{order:3}
+  .leaf .foot b,.leaf[aria-current] .foot b{font-size:1.75rem}
+  .leaf[aria-current]{flex-grow:1.35}
+  .day:not(.bare){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+  .day .art{height:calc(100vh - var(--strip));position:sticky;top:var(--strip)}
+  .d3 .art,.d5 .art{order:2}
+  .d3:not(.bare).day,.d5:not(.bare).day{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+  .in{padding:72px 56px 96px;max-width:900px}
+  .bare .in{max-width:none;display:grid;grid-template-columns:5fr 8fr;column-gap:56px}
+  .bare h2{font-size:4rem;white-space:nowrap}
+  .bare .stops{margin-top:12px}.bare .pack{grid-column:2}
+  .stop{grid-template-columns:128px minmax(0,1fr)}
+  .t{font-size:1.5rem;line-height:1.25}.t span{font-size:1.25rem}
+  .place{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:24px}
+  .place .vi{grid-column:2;grid-row:1}.place .map{grid-column:3;grid-row:1;align-self:center}
+  .plain .in{max-width:none}
+  .go .pair{grid-template-columns:8fr 5fr;gap:56px}
+  .fly{grid-template-columns:1fr 1fr}.fly .h{font-size:2rem;white-space:nowrap}
+}
+@media print{.screen{position:static}.toast{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leaf,.toast{transition:none}}
+</style>
 </head>
 <body>
+<a class="skip" href="#d1">ข้ามไปแผนรายวัน</a>
+<header class="top" id="top">
+  <h1>เวียดนาม</h1>
+  <p class="lede">จากป่าสนหนาวที่ดาลัด ลงเนินทรายริมทะเลมุยเน่ จบที่แสงไฟไซ่ง่อน <b>30 ธ.ค. 2025 – 4 ม.ค. 2026</b></p>
+</header>
+<nav class="screen" aria-label="เลือกวัน"><a class="leaf d1" href="#d1" data-date="2025-12-30" aria-label="วันอังคาร 30 ธ.ค. ออกเดินทาง"><img src="assets/d1.webp" width="800" height="1000" alt=""><span class="foot"><b>30</b><i>อ.</i><em>ขาไป</em></span></a><a class="leaf d2" href="#d2" data-date="2025-12-31" aria-label="วันพุธ 31 ธ.ค. ดาลัด"><img src="assets/d2.webp" width="800" height="1000" alt=""><span class="foot"><b>31</b><i>พ.</i><em>ดาลัด</em></span></a><a class="leaf d3" href="#d3" data-date="2026-01-01" aria-label="วันพฤหัสบดี 1 ม.ค. ป่าสน"><img src="assets/d3.webp" width="800" height="1000" alt=""><span class="foot"><b>1</b><i>พฤ.</i><em>ป่าสน</em></span></a><a class="leaf d4" href="#d4" data-date="2026-01-02" aria-label="วันศุกร์ 2 ม.ค. มุยเน่"><img src="assets/d4.webp" width="800" height="1000" alt=""><span class="foot"><b>2</b><i>ศ.</i><em>มุยเน่</em></span></a><a class="leaf d5" href="#d5" data-date="2026-01-03" aria-label="วันเสาร์ 3 ม.ค. ไซ่ง่อน"><img src="assets/d5.webp" width="800" height="1000" alt=""><span class="foot"><b>3</b><i>ส.</i><em>ไซ่ง่อน</em></span></a><a class="leaf d6" href="#d6" data-date="2026-01-04" aria-label="วันอาทิตย์ 4 ม.ค. เช้าสีชมพู"><img src="assets/d6.webp" width="800" height="1000" alt=""><span class="foot"><b>4</b><i>อา.</i><em>ขากลับ</em></span></a></nav>
+<main>
+<section class="day d1 bare" id="d1" data-date="2025-12-30" aria-labelledby="d1h"><div class="in"><header><p class="when">วันอังคาร 30 ธ.ค.<span class="now" hidden>วันนี้</span></p><h2 id="d1h" tabindex="-1">ออกเดินทาง</h2><p class="sub">กรุงเทพ ไป ไซ่ง่อน</p><p class="sleep">คืนนี้นอนบนรถ</p></header><ol class="stops"><li class="stop"><div class="t"><time datetime="15:50">15:50</time></div><div class="b"><h3>ออกไปสุวรรณภูมิ</h3><p class="note">นั่ง Airport Rail Link</p></div></li><li class="stop"><div class="t"><time datetime="20:05">20:05</time></div><div class="b"><h3>ขึ้นเครื่อง VJ806</h3><p class="note">VietJet Air</p></div></li><li class="stop"><div class="t"><time datetime="21:35">21:35</time></div><div class="b"><h3>ถึงไซ่ง่อน</h3><p class="note">ผ่าน ตม. และรับกระเป๋าราว 1 ชม. แล้วเรียก Grab ไปขนส่ง</p><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Tan Son Nhat Airport</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=S%C3%A2n%20bay%20T%C3%A2n%20S%C6%A1n%20Nh%E1%BA%A5t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Tan Son Nhat Airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Sân bay Tân Sơn Nhất" aria-label="คัดลอกชื่อ Sân bay Tân Sơn Nhất"><span lang="vi">Sân bay Tân Sơn Nhất</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li><li class="stop"><div class="t"><time datetime="23:30">23:30</time></div><div class="b"><h3>รอขึ้นรถนอน</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Mien Tay Bus Station</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=B%E1%BA%BFn%20xe%20Mi%E1%BB%81n%20T%C3%A2y" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Mien Tay Bus Station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Bến xe Miền Tây" aria-label="คัดลอกชื่อ Bến xe Miền Tây"><span lang="vi">Bến xe Miền Tây</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li></ol><div class="pack"><h3>พกวันนี้</h3><div class="checks"><label><input type="checkbox" data-k="1"><span>เสื้อกันหนาว ใส่บนเครื่องและรถนอน</span></label><label><input type="checkbox" data-k="2"><span>พาวเวอร์แบงก์ ชาร์จเต็ม</span></label><label><input type="checkbox" data-k="3"><span>ยาดม ยาแก้เมารถ</span></label><label><input type="checkbox" data-k="4"><span>หมอนรองคอ ผ้าปิดตา</span></label></div></div></div></section>
+<section class="day d2" id="d2" data-date="2025-12-31" aria-labelledby="d2h"><figure class="art"><img src="assets/d2.webp" width="800" height="1000" alt="หอระฆังโบสถ์ไก่สีอิฐท่ามกลางต้นสน ใต้ฟ้าใส" loading="lazy"></figure><div class="in"><header><p class="when">วันพุธ 31 ธ.ค.<span class="now" hidden>วันนี้</span></p><h2 id="d2h" tabindex="-1">ดาลัด</h2><p class="sub">เมืองสนฟ้าใส คืนข้ามปี</p><p class="temp"><b>14–16°</b><span>ใส่เสื้อหลายชั้น</span></p><p class="sleep">พักดาลัด</p></header><ol class="stops"><li class="stop"><div class="t"><time datetime="01:00">01:00</time></div><div class="b"><h3>รถนอน FUTA ออกจากไซ่ง่อน</h3></div></li><li class="stop"><div class="t"><time datetime="07:30">07:30</time></div><div class="b"><h3>ถึงดาลัด</h3><p class="note">ฝากกระเป๋า แล้วเช่ามอเตอร์ไซค์</p></div></li><li class="stop"><div class="t"><span>เช้า</span></div><div class="b"><h3>เที่ยวในเมือง</h3><ul class="places"><li class="place"><div class="nm"><h4>สถานีรถไฟดาลัด</h4><span class="en" lang="en">Dalat Railway Station</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ga%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ สถานีรถไฟดาลัด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Ga Đà Lạt" aria-label="คัดลอกชื่อ Ga Đà Lạt"><span lang="vi">Ga Đà Lạt</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4>โบสถ์ไก่</h4><span class="en" lang="en">Dalat Cathedral</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20th%E1%BB%9D%20Con%20G%C3%A0%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ โบสถ์ไก่"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Nhà thờ Con Gà" aria-label="คัดลอกชื่อ Nhà thờ Con Gà"><span lang="vi">Nhà thờ Con Gà</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4 lang=en>Crazy House</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Bi%E1%BB%87t%20th%E1%BB%B1%20H%E1%BA%B1ng%20Nga%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Crazy House"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Biệt thự Hằng Nga" aria-label="คัดลอกชื่อ Biệt thự Hằng Nga"><span lang="vi">Biệt thự Hằng Nga</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4 lang=en>Thánh Tâm Church</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20th%E1%BB%9D%20Th%C3%A1nh%20T%C3%A2m%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Thánh Tâm Church"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Nhà thờ Thánh Tâm" aria-label="คัดลอกชื่อ Nhà thờ Thánh Tâm"><span lang="vi">Nhà thờ Thánh Tâm</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li><li class="stop"><div class="t"><span>บ่าย</span></div><div class="b"><h3>โบสถ์สีชมพู</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Domaine de Marie</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20th%E1%BB%9D%20Domaine%20de%20Marie%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Domaine de Marie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Nhà thờ Domaine de Marie" aria-label="คัดลอกชื่อ Nhà thờ Domaine de Marie"><span lang="vi">Nhà thờ Domaine de Marie</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li><li class="stop"><div class="t"><span>กลางคืน</span></div><div class="b"><h3>เคาต์ดาวน์ปีใหม่</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Lam Vien Square</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Qu%E1%BA%A3ng%20tr%C6%B0%E1%BB%9Dng%20L%C3%A2m%20Vi%C3%AAn%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Lam Vien Square"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Quảng trường Lâm Viên" aria-label="คัดลอกชื่อ Quảng trường Lâm Viên"><span lang="vi">Quảng trường Lâm Viên</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li></ol><div class="pack"><h3>พกวันนี้</h3><div class="checks"><label><input type="checkbox" data-k="5"><span>ชุดกันหนาวหลายชั้น</span></label><label><input type="checkbox" data-k="6"><span>ถุงมือ สำหรับขี่มอเตอร์ไซค์</span></label><label><input type="checkbox" data-k="7"><span>แมสก์ กันลมกันฝุ่น</span></label></div></div></div></section>
+<section class="day d3" id="d3" data-date="2026-01-01" aria-labelledby="d3h"><figure class="art"><img src="assets/d3.webp" width="800" height="1000" alt="รถรางอัลไพน์โคสเตอร์แล่นผ่านหน้าน้ำตกดาตันลาในป่าสน" loading="lazy"></figure><div class="in"><header><p class="when">วันพฤหัสบดี 1 ม.ค.<span class="now" hidden>วันนี้</span></p><h2 id="d3h" tabindex="-1">ป่าสน</h2><p class="sub">กระเช้า ทะเลสาบ และรถรางข้างน้ำตก</p><p class="sleep">พักดาลัด</p></header><ol class="stops"><li class="stop"><div class="t"><span>เช้า</span></div><div class="b"><h3>กระเช้าไปวัด</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Robin Hill Cable Car</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=C%C3%A1p%20treo%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Robin Hill Cable Car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Cáp treo Đà Lạt" aria-label="คัดลอกชื่อ Cáp treo Đà Lạt"><span lang="vi">Cáp treo Đà Lạt</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4>วัดตั๊กลัม</h4><span class="en" lang="en">Truc Lam Monastery</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Thi%E1%BB%81n%20vi%E1%BB%87n%20Tr%C3%BAc%20L%C3%A2m%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ วัดตั๊กลัม"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Thiền viện Trúc Lâm" aria-label="คัดลอกชื่อ Thiền viện Trúc Lâm"><span lang="vi">Thiền viện Trúc Lâm</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li><li class="stop"><div class="t"><span>บ่าย</span></div><div class="b"><h3>ทะเลสาบ แล้วไปน้ำตก</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Tuyen Lam Lake</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=H%E1%BB%93%20Tuy%E1%BB%81n%20L%C3%A2m" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Tuyen Lam Lake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Hồ Tuyền Lâm" aria-label="คัดลอกชื่อ Hồ Tuyền Lâm"><span lang="vi">Hồ Tuyền Lâm</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button><p class="note">ถ่ายรูปสันเขื่อน</p></li><li class="place"><div class="nm"><h4>น้ำตกดาตันลา</h4><span class="en" lang="en">Datanla Waterfall</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Th%C3%A1c%20Datanla" target="_blank" rel="noopener" aria-label="เปิดแผนที่ น้ำตกดาตันลา"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Thác Datanla" aria-label="คัดลอกชื่อ Thác Datanla"><span lang="vi">Thác Datanla</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button><p class="note">เล่น Alpine Coaster</p></li></ul></div></li><li class="stop"><div class="t"><span>เย็น</span></div><div class="b"><h3>เดินตลาดกลางคืน</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Dalat Night Market</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ch%E1%BB%A3%20%C4%91%C3%AAm%20%C4%90%C3%A0%20L%E1%BA%A1t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Dalat Night Market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Chợ đêm Đà Lạt" aria-label="คัดลอกชื่อ Chợ đêm Đà Lạt"><span lang="vi">Chợ đêm Đà Lạt</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li></ol><div class="pack"><h3>พกวันนี้</h3><div class="checks"><label><input type="checkbox" data-k="8"><span>รองเท้าผ้าใบ เดินเยอะ</span></label><label><input type="checkbox" data-k="9"><span>แบงก์ย่อย VND ค่าจอดรถ</span></label><label><input type="checkbox" data-k="10"><span>ครีมกันแดด แดดบนเขาแรง</span></label></div></div></div></section>
+<section class="day d4" id="d4" data-date="2026-01-02" aria-labelledby="d4h"><figure class="art"><img src="assets/d4.webp" width="800" height="1000" alt="เนินทรายแดงหน้าทะเล เรือกระด้ง และดวงอาทิตย์ในฟ้าใส" loading="lazy"></figure><div class="in"><header><p class="when">วันศุกร์ 2 ม.ค.<span class="now" hidden>วันนี้</span></p><h2 id="d4h" tabindex="-1">มุยเน่</h2><p class="sub">เนินทรายแดงริมทะเล</p><p class="temp"><b>30°+</b><span>เปลี่ยนเป็นชุดหน้าร้อน</span></p><p class="sleep">พักมุยเน่</p></header><ol class="stops"><li class="stop"><div class="t"><time datetime="08:00">08:00</time></div><div class="b"><h3>นั่งรถบัสลงจากดาลัด</h3><p class="note">ราว 4 ชม.</p></div></li><li class="stop"><div class="t"><time datetime="12:00">12:00</time></div><div class="b"><h3>ถึงมุยเน่</h3><p class="note">เช็คอิน แล้วเช่ามอเตอร์ไซค์ พกใบขับขี่สากลติดตัวตลอด</p></div></li><li class="stop"><div class="t"><span>บ่าย</span></div><div class="b"><h3>ลำธาร หมู่บ้านประมง เนินทราย</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Fairy Stream</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Su%E1%BB%91i%20Ti%C3%AAn%20M%C5%A9i%20N%C3%A9" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Fairy Stream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Suối Tiên" aria-label="คัดลอกชื่อ Suối Tiên"><span lang="vi">Suối Tiên</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4>หมู่บ้านชาวประมง</h4><span class="en" lang="en">Mui Ne Fishing Village</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=L%C3%A0ng%20ch%C3%A0i%20M%C5%A9i%20N%C3%A9" target="_blank" rel="noopener" aria-label="เปิดแผนที่ หมู่บ้านชาวประมง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Làng chài Mũi Né" aria-label="คัดลอกชื่อ Làng chài Mũi Né"><span lang="vi">Làng chài Mũi Né</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4>ทะเลทรายแดง</h4><span class="en" lang="en">Red Sand Dunes</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=%C4%90%E1%BB%93i%20C%C3%A1t%20Bay%20M%C5%A9i%20N%C3%A9" target="_blank" rel="noopener" aria-label="เปิดแผนที่ ทะเลทรายแดง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Đồi Cát Bay" aria-label="คัดลอกชื่อ Đồi Cát Bay"><span lang="vi">Đồi Cát Bay</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button><p class="note">ดูพระอาทิตย์ตก</p></li></ul></div></li><li class="stop"><div class="t"><span>มื้อเย็น</span></div><div class="b"><h3>อาหารทะเล</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Bo Ke Street</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=B%E1%BB%9D%20K%C3%A8%20h%E1%BA%A3i%20s%E1%BA%A3n%20M%C5%A9i%20N%C3%A9" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Bo Ke Street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Bờ Kè" aria-label="คัดลอกชื่อ Bờ Kè"><span lang="vi">Bờ Kè</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li></ol><div class="pack"><h3>พกวันนี้</h3><div class="checks"><label><input type="checkbox" data-k="11"><span>ใบขับขี่สากล พกติดตัว</span></label><label><input type="checkbox" data-k="12"><span>ชุดหน้าร้อน</span></label><label><input type="checkbox" data-k="13"><span>รองเท้าแตะ ลุยน้ำลุยทราย</span></label><label><input type="checkbox" data-k="14"><span>ครีมกันแดด ทาซ้ำบ่อย ๆ</span></label></div></div></div></section>
+<section class="day d5" id="d5" data-date="2026-01-03" aria-labelledby="d5h"><figure class="art"><img src="assets/d5.webp" width="800" height="1000" alt="ตึกสูงไซ่ง่อนยามเย็น แสงไฟสะท้อนลงแม่น้ำ" loading="lazy"></figure><div class="in"><header><p class="when">วันเสาร์ 3 ม.ค.<span class="now" hidden>วันนี้</span></p><h2 id="d5h" tabindex="-1">ไซ่ง่อน</h2><p class="sub">เมืองเปิดไฟ</p><p class="sleep">พักไซ่ง่อน</p></header><ol class="stops"><li class="stop"><div class="t"><time datetime="11:00">11:00</time></div><div class="b"><h3>นั่งรถบัสกลับไซ่ง่อน</h3></div></li><li class="stop"><div class="t"><time datetime="14:30">14:30</time></div><div class="b"><h3>ถึงไซ่ง่อน</h3><p class="note">เช็คอินโรงแรม</p></div></li><li class="stop"><div class="t"><span>เย็น</span></div><div class="b"><h3>เดินเล่นกลางเมือง</h3><ul class="places"><li class="place"><div class="nm"><h4>ศาลาว่าการนครโฮจิมินห์</h4><span class="en" lang="en">City Hall</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tr%E1%BB%A5%20s%E1%BB%9F%20%E1%BB%A6y%20ban%20Nh%C3%A2n%20d%C3%A2n%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh" target="_blank" rel="noopener" aria-label="เปิดแผนที่ ศาลาว่าการนครโฮจิมินห์"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Trụ sở Ủy ban Nhân dân Thành phố" aria-label="คัดลอกชื่อ Trụ sở Ủy ban Nhân dân Thành phố"><span lang="vi">Trụ sở Ủy ban Nhân dân Thành phố</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4>โรงอุปรากร</h4><span class="en" lang="en">Opera House</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20h%C3%A1t%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh" target="_blank" rel="noopener" aria-label="เปิดแผนที่ โรงอุปรากร"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Nhà hát Thành phố" aria-label="คัดลอกชื่อ Nhà hát Thành phố"><span lang="vi">Nhà hát Thành phố</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li><li class="stop"><div class="t"><span>มื้อเย็น</span></div><div class="b"><h3>พิซซ่า ต้องจองล่วงหน้า</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Pizza 4P's</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Pizza%204P%27s%20H%E1%BB%93%20Ch%C3%AD%20Minh" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Pizza 4P's"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a></li></ul></div></li></ol><div class="pack"><h3>พกวันนี้</h3><div class="checks"><label><input type="checkbox" data-k="15"><span>หลักฐานจอง Pizza 4P's</span></label><label><input type="checkbox" data-k="16"><span>ยาดม กันเวียนหัวรถติด</span></label></div></div></div></section>
+<section class="day d6" id="d6" data-date="2026-01-04" aria-labelledby="d6h"><figure class="art"><img src="assets/d6.webp" width="800" height="1000" alt="โบสถ์เตินดิ่ญสีชมพูใต้ฟ้าเช้า" loading="lazy"></figure><div class="in"><header><p class="when">วันอาทิตย์ 4 ม.ค.<span class="now" hidden>วันนี้</span></p><h2 id="d6h" tabindex="-1">เช้าสีชมพู</h2><p class="sub">แล้วบินกลับบ้าน</p></header><ol class="stops"><li class="stop"><div class="t"><span>เช้า</span></div><div class="b"><h3>โบสถ์ ไปรษณีย์ ตลาด</h3><ul class="places"><li class="place"><div class="nm"><h4>โบสถ์สีชมพู</h4><span class="en" lang="en">Tan Dinh Church</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20th%E1%BB%9D%20T%C3%A2n%20%C4%90%E1%BB%8Bnh" target="_blank" rel="noopener" aria-label="เปิดแผนที่ โบสถ์สีชมพู"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Nhà thờ Tân Định" aria-label="คัดลอกชื่อ Nhà thờ Tân Định"><span lang="vi">Nhà thờ Tân Định</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4>ไปรษณีย์กลางไซ่ง่อน</h4><span class="en" lang="en">Saigon Central Post Office</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=B%C6%B0u%20%C4%91i%E1%BB%87n%20Trung%20t%C3%A2m%20S%C3%A0i%20G%C3%B2n" target="_blank" rel="noopener" aria-label="เปิดแผนที่ ไปรษณีย์กลางไซ่ง่อน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Bưu điện Trung tâm Sài Gòn" aria-label="คัดลอกชื่อ Bưu điện Trung tâm Sài Gòn"><span lang="vi">Bưu điện Trung tâm Sài Gòn</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li><li class="place"><div class="nm"><h4>ตลาดเบนถั่น</h4><span class="en" lang="en">Ben Thanh Market</span></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ch%E1%BB%A3%20B%E1%BA%BFn%20Th%C3%A0nh" target="_blank" rel="noopener" aria-label="เปิดแผนที่ ตลาดเบนถั่น"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Chợ Bến Thành" aria-label="คัดลอกชื่อ Chợ Bến Thành"><span lang="vi">Chợ Bến Thành</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li><li class="stop"><div class="t"><time datetime="14:30">14:30</time></div><div class="b"><h3>เรียก Grab ไปสนามบิน</h3><ul class="places"><li class="place"><div class="nm"><h4 lang=en>Tan Son Nhat Airport</h4></div><a class="map" href="https://www.google.com/maps/search/?api=1&query=S%C3%A2n%20bay%20T%C3%A2n%20S%C6%A1n%20Nh%E1%BA%A5t" target="_blank" rel="noopener" aria-label="เปิดแผนที่ Tan Son Nhat Airport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span>แผนที่</span></a><button class="vi" type="button" data-copy="Sân bay Tân Sơn Nhất" aria-label="คัดลอกชื่อ Sân bay Tân Sơn Nhất"><span lang="vi">Sân bay Tân Sơn Nhất</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></li></ul></div></li><li class="stop"><div class="t"><time datetime="17:35">17:35</time></div><div class="b"><h3>ขึ้นเครื่อง VJ805</h3><p class="note">VietJet Air</p></div></li><li class="stop"><div class="t"><time datetime="19:05">19:05</time></div><div class="b"><h3>ถึงกรุงเทพ</h3></div></li></ol><div class="pack"><h3>พกวันนี้</h3><div class="checks"><label><input type="checkbox" data-k="17"><span>เผื่อเวลารถติดไปสนามบิน</span></label><label><input type="checkbox" data-k="18"><span>ใช้เงินสดเศษเหรียญให้หมด</span></label></div></div></div></section>
 
-<div class="container">
-    <header>
-        <h1>Vietnam Trip</h1>
-        <p class="subtitle">Saigon - Dalat - Mui Ne (30 Dec 2025 - 4 Jan 2026)</p>
-    </header>
+<section class="plain go" aria-labelledby="goh"><div class="in"><h2 id="goh">บินและที่นอน</h2>
+<div class="pair"><div class="fly">
+<div><h3>ขาไป VJ806</h3><p class="h">20:05 – 21:35</p><p>อังคาร 30 ธ.ค.<br>สุวรรณภูมิ (BKK) ไป ไซ่ง่อน (SGN)</p></div>
+<div><h3>ขากลับ VJ805</h3><p class="h">17:35 – 19:05</p><p>อาทิตย์ 4 ม.ค.<br>ไซ่ง่อน (SGN) กลับ กรุงเทพ</p></div></div>
+<div><h3>5 คืน</h3><ul class="nights"><li><span>30 ธ.ค.</span>รถนอน FUTA</li><li><span>31 ธ.ค. – 1 ม.ค.</span>ดาลัด</li><li><span>2 ม.ค.</span>มุยเน่</li><li><span>3 ม.ค.</span>ไซ่ง่อน</li></ul></div></div></div></section>
+<section class="plain prep" aria-labelledby="prh"><div class="in"><h2 id="prh">ก่อนออกจากบ้าน</h2>
+<p class="sub">จัดทั้งชุดหนาวและชุดหน้าร้อน</p><div class="checks"><label><input type="checkbox" data-k="19"><span>พาสปอร์ต อายุเหลือเกิน 6 เดือน</span></label><label><input type="checkbox" data-k="20"><span>ใบขับขี่สากล</span></label><label><input type="checkbox" data-k="21"><span>เงินสด VND และ Travel Card</span></label><label><input type="checkbox" data-k="22"><span>ซิมหรือโรมมิ่ง</span></label><label><input type="checkbox" data-k="23"><span>แอป Grab, Google Maps, Translate</span></label><label><input type="checkbox" data-k="24"><span>ตั๋วเครื่องบิน ตั๋วรถ FUTA ใบจองโรงแรม</span></label></div>
+<a class="home" href="../">ดูทริปอื่น</a></div></section>
+</main>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var leaves=$('.leaf'),days=$('.day'),nav=document.querySelector('.screen'),toast=document.querySelector('.toast'),timer;
+  function mark(id){leaves.forEach(function(a){if(a.hash==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  function spy(){
+    var strip=nav.getBoundingClientRect().bottom,id='',y=Math.min(strip+innerHeight*.3,innerHeight*.6);
+    var stuck=strip<=70;nav.classList.toggle('stuck',stuck);
+    if(stuck)days.forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=y&&r.bottom>y)id=d.id});
+    mark(id);
+  }
+  var q=false;function tick(){if(!q){q=true;requestAnimationFrame(function(){q=false;spy()})}}
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
 
-    <h2>🗺️ Travel Itinerary</h2>
-    <div class="timeline">
-        
-        <div class="day-card">
-            <div class="day-header">
-                <span class="day-title">Day 1: BKK ✈️ SGN</span>
-                <span class="day-date">Tue 30 Dec 2025</span>
-            </div>
-            <ul class="activity-list">
-                <li class="activity-item">
-                    <span class="time">15:50</span>
-                    <div class="detail">ออกจากบ้าน (Leave Home) 🏠 มุ่งหน้าสุวรรณภูมิ (ARL)</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">20:05</span>
-                    <div class="detail">บินไฟล์ท <strong>VJ806</strong> (VietJet Air)</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">21:35</span>
-                    <div class="detail">ถึงสนามบิน Tan Son Nhat (SGN) 🇻🇳 <br>
-                    <span class="note">ผ่านตม. + รับกระเป๋า ~1 ชม. -> Grab ไปขนส่ง Mien Tay</span></div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">23:30</span>
-                    <div class="detail">รอขึ้นรถที่สถานีขนส่ง Mien Tay</div>
-                </li>
-            </ul>
-        </div>
+  /* today, by Vietnam's date */
+  var p={};new Intl.DateTimeFormat('en',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+  var iso=p.year+'-'+p.month+'-'+p.day;
+  days.forEach(function(d,i){if(d.dataset.date===iso){
+    d.querySelector('.now').hidden=false;leaves[i].classList.add('today');
+    leaves[i].setAttribute('aria-label','วันนี้ '+leaves[i].getAttribute('aria-label'));
+    if(!location.hash){history.scrollRestoration='manual';var go=function(){d.scrollIntoView({behavior:'instant'})};go();if(document.fonts)document.fonts.ready.then(function(){if(Math.abs(d.getBoundingClientRect().top-64)<900)go()})}
+  }});
+  spy();
 
-        <div class="day-card">
-            <div class="day-header">
-                <span class="day-title">Day 2: Dalat - Countdown</span>
-                <span class="day-date">Wed 31 Dec 2025</span>
-            </div>
-            <ul class="activity-list">
-                <li class="activity-item">
-                    <span class="time">01:00</span>
-                    <div class="detail">🚌 รถออกเดินทาง (FUTA Sleeper Bus) <br>
-                    <span class="note">Target Seat: A08, A11 (ชั้นล่าง ขวา)</span></div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">07:30</span>
-                    <div class="detail">ถึงดาลัด (หนาว 14-16°C) ❄️ -> ฝากกระเป๋า -> เช่ามอเตอร์ไซค์</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Morning</span>
-                    <div class="detail">City Tour: สถานีรถไฟเก่า, โบสถ์ไก่, Crazy House, Thánh Tâm Church</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Afternoon</span>
-                    <div class="detail">Domaine de Marie (โบสถ์สีชมพู)</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Night</span>
-                    <div class="detail">🎉 <strong>Countdown Party</strong> @ Lam Vien Square</div>
-                </li>
-            </ul>
-        </div>
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('on')},1800)}
+  function copy(t){
+    if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(ok,no){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();r?ok():no()})
+  }
+  $('.vi').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy;copy(t).then(function(){say('คัดลอกแล้ว '+t)},function(){say('คัดลอกไม่ได้ กดค้างที่ชื่อแทน')})})});
 
-        <div class="day-card">
-            <div class="day-header">
-                <span class="day-title">Day 3: Nature & Adventure</span>
-                <span class="day-date">Thu 1 Jan 2026</span>
-            </div>
-            <ul class="activity-list">
-                <li class="activity-item">
-                    <span class="time">Morning</span>
-                    <div class="detail">Robin Hill (Cable Car) 🚠 -> วัดตึกเลิม (Truc Lam)</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Afternoon</span>
-                    <div class="detail">Tuyen Lam Lake (ถ่ายรูปสันเขื่อน) -> น้ำตก Datanla (Alpine Coaster) 🎢</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Evening</span>
-                    <div class="detail">เดินตลาดกลางคืน (Night Market)</div>
-                </li>
-            </ul>
-        </div>
-
-        <div class="day-card">
-            <div class="day-header">
-                <span class="day-title">Day 4: Mui Ne - Sand Dunes</span>
-                <span class="day-date">Fri 2 Jan 2026</span>
-            </div>
-            <ul class="activity-list">
-                <li class="activity-item">
-                    <span class="time">08:00</span>
-                    <div class="detail">นั่งรถบัสลงไป Mui Ne (~4 ชม.)</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">12:00</span>
-                    <div class="detail">ถึง Mui Ne (ร้อน 30°C+) ☀️ -> เช็คอิน -> เช่ามอเตอร์ไซค์<br>
-                    <span class="note">⚠️ ต้องพกใบขับขี่สากล (IDP) ตลอดเวลา</span></div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Afternoon</span>
-                    <div class="detail">Fairy Stream -> Fishing Village -> <strong>Red Sand Dunes (Sunset)</strong> 🌅</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Dinner</span>
-                    <div class="detail">🦀 อาหารทะเล (Seafood) ย่าน Bo Ke</div>
-                </li>
-            </ul>
-        </div>
-
-        <div class="day-card">
-            <div class="day-header">
-                <span class="day-title">Day 5: Saigon - City Vibe</span>
-                <span class="day-date">Sat 3 Jan 2026</span>
-            </div>
-            <ul class="activity-list">
-                <li class="activity-item">
-                    <span class="time">11:00</span>
-                    <div class="detail">นั่งรถบัสกลับ Saigon (~3 ชม.)</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">14:30</span>
-                    <div class="detail">ถึง Saigon -> เช็คอินโรงแรม</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Evening</span>
-                    <div class="detail">เดินเล่น City Hall & Opera House 🏛️</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">Dinner</span>
-                    <div class="detail">🍕 <strong>Pizza 4P's</strong> (Booking Required!)</div>
-                </li>
-            </ul>
-        </div>
-
-        <div class="day-card">
-            <div class="day-header">
-                <span class="day-title">Day 6: Last Day & Home</span>
-                <span class="day-date">Sun 4 Jan 2026</span>
-            </div>
-            <ul class="activity-list">
-                <li class="activity-item">
-                    <span class="time">Morning</span>
-                    <div class="detail">Tan Dinh Church -> Post Office -> Ben Thanh Market</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">14:30</span>
-                    <div class="detail">เรียก Grab ไปสนามบิน Tan Son Nhat 🚕</div>
-                </li>
-                <li class="activity-item">
-                    <span class="time">17:35</span>
-                    <div class="detail">บินกลับไฟล์ท <strong>VJ805</strong> -> ถึงไทย 19:05 🇹🇭</div>
-                </li>
-            </ul>
-        </div>
-    </div>
-
-    <h2>✅ Packing Checklist</h2>
-
-    <div class="checklist-group">
-        <div class="checklist-title">🎒 General Essentials (ต้องเตรียมจากไทย)</div>
-        <label class="checkbox-container">Passport (อายุเหลือ > 6 เดือน)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container"><strong>International Driving Permit (ใบขับขี่สากล) *สำคัญมาก</strong>
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">เงินสด (VND) / Travel Card
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">Sim Card / Roaming (Non-stop internet)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">Apps: Grab, Google Maps, Translate
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">เอกสาร: รูปตั๋วเครื่องบิน, ตั๋ว FUTA, ใบจองโรงแรม
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-    </div>
-
-    <div class="checklist-group">
-        <div class="checklist-title">✈️ Day 1: BKK -> Sleeper Bus</div>
-        <label class="checkbox-container">เสื้อกันหนาว/Jacket (ใส่บนเครื่อง & รถนอน)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">Power Bank (ชาร์จเต็ม 100%)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">ยาดม / ยาแก้เมารถ (ทางโค้งเยอะ)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">หมอนรองคอ / ผ้าปิดตา (Nice to have)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-    </div>
-
-    <div class="checklist-group">
-        <div class="checklist-title">❄️ Day 2: Dalat (Cold & Riding)</div>
-        <label class="checkbox-container">ชุดกันหนาว (Layers)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">ถุงมือ (Gloves) สำหรับขี่มอเตอร์ไซค์
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">แมสก์ปิดปาก (กันลม/ฝุ่น)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-    </div>
-
-    <div class="checklist-group">
-        <div class="checklist-title">🌲 Day 3: Dalat Adventure</div>
-        <label class="checkbox-container">รองเท้าผ้าใบที่ใส่สบาย (เดินเยอะ)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">แบงก์ย่อย VND (ค่าจอดรถ)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">ครีมกันแดด (แดดบนเขาแรง)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-    </div>
-
-    <div class="checklist-group">
-        <div class="checklist-title">🏜️ Day 4: Mui Ne (Hot Desert)</div>
-        <label class="checkbox-container"><strong>ใบขับขี่สากล (IDP) *ต้องพกติดตัว</strong>
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">ชุดหน้าร้อน (เปลี่ยนจากชุดหนาว)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">รองเท้าแตะ (ลุยน้ำ/ทราย)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">ครีมกันแดด (ทาซ้ำบ่อยๆ)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-    </div>
-
-    <div class="checklist-group">
-        <div class="checklist-title">🏙️ Day 5-6: Saigon & Back</div>
-        <label class="checkbox-container">หลักฐานจอง Pizza 4P's
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">ยาดม (กันเวียนหัวรถติด)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">เผื่อเวลาเดินทางไปสนามบิน (รถติด)
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-        <label class="checkbox-container">เคลียร์เงินสดเศษเหรียญ
-            <input type="checkbox"> <span class="checkmark"></span>
-        </label>
-    </div>
-
-</div>
-
+  var K='mytrip-2025-vietnam-checks',s={};
+  try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  $('[data-k]').forEach(function(c){c.checked=!!s[c.dataset.k];c.addEventListener('change',function(){s[c.dataset.k]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})});
+})();
+</script>
 </body>
 </html>
