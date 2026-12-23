@@ -290,8 +290,7 @@ time { font: 700 1.25rem/1.4 var(--display); font-variant-numeric: tabular-nums;
     });
   });
 
-  // Everything that moves does so by itself, in finished pieces, once it has scrolled into view.
-  // Nothing is tied to the scroll position, so a busy phone never drags it.
+  // Everything that moves is a finished piece the graphics chip slides by itself; the page never redraws it.
   var eye = 'IntersectionObserver' in window && Element.prototype.animate && new IntersectionObserver(function (all) {
     all.forEach(function (e) {
       var el = e.target;
@@ -319,35 +318,61 @@ time { font: 700 1.25rem/1.4 var(--display); font-variant-numeric: tabular-nums;
     eye.observe(b);
   });
 
-  // coaster between days: rolls in from the left and brakes in the middle. Same curve as track_y() in characters/scenes.py
-  var rides = [].slice.call(d.querySelectorAll('.ride'));
+  // Coaster between days: follows the scroll, forwards and back, without being dragged by it. The whole crossing is
+  // one ready-made animation that really runs; the scroll only says where the train should be, and about 20 times a
+  // second drive() speeds it up or slows it down to get there. Setting its position every frame instead makes phones
+  // stutter. Same curve as track_y() in characters/scenes.py
+  var rides = [].slice.call(d.querySelectorAll('.ride')), tall, driving = 0, last = 0;
   function y(x) { return 92 - 15 * Math.sin(x / 900 * Math.PI * 6 + .6); }
   function pose(x) {
     return 'translate(' + (x - 486).toFixed(2) + 'px, ' + (y(x) - 81).toFixed(2) + 'px) rotate(' + (Math.atan((y(x + 1) - y(x - 1)) / 2) * 57.2958).toFixed(2) + 'deg)';
   }
-  function trip(half) {
-    var end = 374, x = 450 - half - 192, pace = 120 + (end - x) * .14, cars = [[], [], []], n = 0, dt = 1 / 240;
-    for (;; n++) {
-      var stop = end - x < .4; if (stop) x = end;
-      if (stop || n % 8 === 0) cars.forEach(function (c, i) { c.push({ offset: n, transform: pose(x + i * 76) }); });
-      if (stop) break;
-      // slow over the crests, quick through the dips, then brakes
-      x += dt * Math.min(pace * (1 + .032 * (y(x + 76) - 92)), Math.sqrt(2 * pace * 1.5 * (end - x)) + 3);
-    }
-    cars.forEach(function (c) { c.forEach(function (f) { f.offset /= n; }); });
-    return { cars: cars, ms: n * dt * 1000 };
+  // the crossing takes 0..1000: out of sight on the left at 80, in the middle at 500, gone on the right at 920
+  function goal(el) {
+    var up = 1 - (el.getBoundingClientRect().top + 65) / tall;
+    return Math.max(40, Math.min(960, 80 + up * 840));
   }
+  function drive(now) {
+    if (now - last < 48) { driving = requestAnimationFrame(drive); return; }
+    last = now; var busy = false;
+    var goals = rides.map(function (el) { return el.near && goal(el); });
+    rides.forEach(function (el, i) {
+      if (!el.near) return;
+      var at = el.runs[0].currentTime, gap = goals[i] - at, want = Math.abs(gap) < 1 ? 0 : gap / 170;
+      el.speed += (want - el.speed) * .55;
+      if (!want && Math.abs(el.speed) < .02) { el.speed = 0; el.runs.forEach(function (a) { a.pause(); }); return; }
+      busy = true;
+      el.runs.forEach(function (a) {
+        if (a.playState === 'running') { a.updatePlaybackRate(el.speed); return; }
+        a.currentTime = Math.max(1, Math.min(999, at)); a.playbackRate = el.speed; a.play();
+      });
+    });
+    driving = busy ? requestAnimationFrame(drive) : 0;
+  }
+  function go() { if (!driving && rides.some(function (el) { return el.near; })) driving = requestAnimationFrame(drive); }
+  var close = eye && 'updatePlaybackRate' in Animation.prototype && new IntersectionObserver(function (all) {
+    all.forEach(function (e) {
+      var el = e.target; el.near = e.isIntersecting; el.speed = 0;
+      var from = el.near && goal(el); el.runs.forEach(function (a) { a.pause(); if (el.near) a.currentTime = from; });
+    });
+    go();
+  }, { rootMargin: '120px 0px' });
   function lay() {
-    if (!eye) return;
-    var t = !calm.matches && trip(rides[0].offsetWidth / 2);
+    if (!close) return;
+    tall = innerHeight;   // kept until the width changes, so an address bar sliding away does not move the train
+    var half = rides[0].offsetWidth / 2, cars = [[], [], []];
+    if (!calm.matches) for (var k = 0, x; k <= 1000; k += 1000 / Math.ceil(half / 2.4)) {
+      x = 374 + (k - 500) / 420 * (half + 116);
+      cars.forEach(function (c, i) { c.push({ offset: Math.min(1, k / 1000), transform: pose(x + i * 76) }); });
+    }
     rides.forEach(function (el) {
-      (el.runs || []).forEach(function (a) { a.cancel(); }); eye.unobserve(el); el.moving = false; el.runs = [];
-      if (!t) return;
-      el.runs = [].map.call(el.querySelectorAll('.car'), function (c, i) { var a = c.animate(t.cars[i], { duration: t.ms, fill: 'both' }); a.pause(); return a; });
-      el.play = function (on) { el.runs.forEach(function (a) { a.pause(); a.currentTime = 0; if (on) a.play(); }); };
-      eye.observe(el);
+      (el.runs || []).forEach(function (a) { a.cancel(); }); close.unobserve(el); el.near = false; el.runs = [];
+      if (calm.matches) return;   // the train stands in the middle
+      el.runs = [].map.call(el.querySelectorAll('.car'), function (c, i) { var a = c.animate(cars[i], { duration: 1000, fill: 'both' }); a.pause(); a.currentTime = 40; return a; });
+      close.observe(el);
     });
   }
+  addEventListener('scroll', go, { passive: true });
   lay(); if (calm.addEventListener) calm.addEventListener('change', lay);
 
   var cur = -1;
