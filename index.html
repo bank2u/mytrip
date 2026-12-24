@@ -15,6 +15,7 @@
   <!-- local-script greetings only: subset to the exact glyphs used -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&family=Noto+Serif+JP:wght@500&text=%E4%BD%A0%E5%A5%BD%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@500&text=%E1%80%99%E1%80%84%E1%80%BA%E1%80%B9%E1%80%82%E1%80%9C%E1%80%AC%E1%80%95%E1%80%AB&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Lao:wght@500&text=%E0%BA%AA%E0%BA%B0%E0%BA%9A%E0%BA%B2%E0%BA%8D%E0%BA%94%E0%BA%B5&display=swap" rel="stylesheet">
   <style>
     :root {
       --page: #E7ECE9;
@@ -36,6 +37,7 @@
       --cebu-ink: #0E6F78;
       --hongkong: #8E2457;
       --myanmar: #6B1A2A;
+      --laos: #AD4A16;
       --font-display: 'Chonburi', 'Noto Sans Thai', serif;
       --font-body: 'Noto Sans Thai', system-ui, sans-serif;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -415,6 +417,7 @@
     .ink-cebu { --ink-c: var(--cebu-ink); }
     .ink-hongkong { --ink-c: var(--hongkong); }
     .ink-myanmar { --ink-c: var(--myanmar); }
+    .ink-laos { --ink-c: var(--laos); }
 
     /* "hello" in the local language: tucked at the bottom right, the cancel may run over it */
     .trip-link .type-issue {
@@ -455,6 +458,14 @@
 
     .type-issue .hello:lang(my) {
       font-family: 'Noto Serif Myanmar', serif;
+      max-width: none;
+      white-space: nowrap;
+      line-height: 1.6;
+      bottom: 6px;
+    }
+
+    .type-issue .hello:lang(lo) {
+      font-family: 'Noto Serif Lao', serif;
       max-width: none;
       white-space: nowrap;
       line-height: 1.6;
@@ -528,6 +539,7 @@
     .tex-cebu { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cpath d=%22M0 3H12M0 6.5H12M0 10H12M12 15H24M12 18.5H24M12 22H24M15 0V12M18.5 0V12M22 0V12M3 12V24M6.5 12V24M10 12V24%22/%3E%3C/svg%3E"); --tex-size: 20px; }
     .tex-malaysia { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cpath d=%22M12 0 24 12 12 24 0 12Z%22/%3E%3Cpath d=%22M12 6.5 17.5 12 12 17.5 6.5 12Z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%220%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%220%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E"); --tex-size: 22px; }
     .tex-myanmar { --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 47' width='40' height='47' fill='none' stroke='%23000' stroke-width='1.32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 0.7L10.37 2.94L11.47 3.86L10.84 4.98C12.1 6.11 11.99 7.33 11.26 8.25L11.99 10.7C14.41 11.1 14.94 12.33 15.25 14.16C15.57 15.8 16.2 16.41 17.04 16.82L17.04 18.75L18.4 18.75L18.4 20.69L19.77 20.69L19.77 22.83L0.23 22.83L0.23 20.69L1.6 20.69L1.6 18.75L2.96 18.75L2.96 16.82C3.8 16.41 4.43 15.8 4.75 14.16C5.06 12.33 5.59 11.1 8.01 10.7L8.74 8.25C8.01 7.33 7.9 6.11 9.16 4.98L8.53 3.86L9.63 2.94L10 0.7ZM30 24.2L30.37 26.44L31.47 27.36L30.84 28.48C32.1 29.61 32 30.83 31.26 31.75L32 34.2C34.41 34.6 34.94 35.83 35.25 37.66C35.56 39.3 36.2 39.91 37.03 40.32L37.03 42.25L38.4 42.25L38.4 44.19L39.77 44.19L39.77 46.33L20.23 46.33L20.23 44.19L21.6 44.19L21.6 42.25L22.96 42.25L22.96 40.32C23.8 39.91 24.43 39.3 24.75 37.66C25.06 35.83 25.59 34.6 28 34.2L28.74 31.75C28 30.83 27.9 29.61 29.16 28.48L28.53 27.36L29.63 26.44L30 24.2Z'/%3E%3Cpath d='M8.01 10.8H11.99M4.54 14.78H15.46M2.96 16.92H17.04M2.96 18.75H17.04M1.6 20.69H18.4M28 34.3H32M24.54 38.28H35.46M22.96 40.42H37.03M22.96 42.25H37.03M21.6 44.19H38.4' stroke-width='0.9'/%3E%3C/svg%3E"); --tex-size: 33.334% 40%; --tex-pos: 50% 100%; }
+    .tex-laos { --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 144' width='176' height='144' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cpath id='e' d='M17 13C21 7 29 6 33 10.5C39 7 51 6 59 10C67 14 71 22 71 32L70 56H59.5L58.5 43C53 46 45 46 41 44V56H30.5L29 41C26 39 24 37 22.5 34C19 35 17.5 38 16.5 42C15 49 11 52 6.5 51.5C2.5 51 2 47 4.5 45.8C8 46.5 9.5 42 9.6 36C9.6 28 12 19 17 13ZM26 14C34 13 39 20 37.5 29C35 35 29 35 26.5 29C23.5 24 23 18 26 14M12.5 31C9 34 5 34 1.5 30M71 24C75 30 74 38 75.5 45M17 23.5V24.5'/%3E%3C/defs%3E%3Cuse href='%23e' x='5' y='5'/%3E%3Cuse href='%23e' x='93' y='77'/%3E%3C/svg%3E"); --tex-size: 66px; }
     .tex-japan { --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' width='32' height='16'%3E%3Cdefs%3E%3Cg id='w' stroke='%23fff' stroke-width='1.1'%3E%3Ccircle r='16' fill='%23000' stroke='%23000'/%3E%3Ccircle r='15' fill='none'/%3E%3Ccircle r='11' fill='none'/%3E%3Ccircle r='7' fill='none'/%3E%3Ccircle r='3' fill='none'/%3E%3C/g%3E%3Cmask id='m'%3E%3Cuse href='%23w' x='16' y='-8'/%3E%3Cuse href='%23w' x='0' y='0'/%3E%3Cuse href='%23w' x='32' y='0'/%3E%3Cuse href='%23w' x='16' y='8'/%3E%3Cuse href='%23w' x='0' y='16'/%3E%3Cuse href='%23w' x='32' y='16'/%3E%3Cuse href='%23w' x='16' y='24'/%3E%3Cuse href='%23w' x='0' y='32'/%3E%3Cuse href='%23w' x='32' y='32'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='32' height='16' mask='url%28%23m%29'/%3E%3C/svg%3E"); --tex-size: 42px 21px; }
     .tex-vietnam { --tex: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22 width=%2240%22 height=%2240%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 3 C14 8 14 14 10 17 C6 14 6 8 10 3Z%22/%3E%3Cpath d=%22M9 17 C3 15 0 10 0 6 C4 7 7 10 8 13%22/%3E%3Cpath d=%22M11 17 C17 15 20 10 20 6 C16 7 13 10 12 13%22/%3E%3Cpath d=%22M2 20 Q10 17 18 20%22/%3E%3Cpath d=%22M30 23 C34 28 34 34 30 37 C26 34 26 28 30 23Z%22/%3E%3Cpath d=%22M29 37 C23 35 20 30 20 26 C24 27 27 30 28 33%22/%3E%3Cpath d=%22M31 37 C37 35 40 30 40 26 C36 27 33 30 32 33%22/%3E%3Cpath d=%22M22 40 Q30 37 38 40%22/%3E%3Cpath d=%22M-10 23 C-6 28 -6 34 -10 37 C-14 34 -14 28 -10 23Z%22/%3E%3Cpath d=%22M-11 37 C-17 35 -20 30 -20 26 C-16 27 -13 30 -12 33%22/%3E%3Cpath d=%22M-9 37 C-3 35 0 30 0 26 C-4 27 -7 30 -8 33%22/%3E%3Cpath d=%22M-18 40 Q-10 37 -2 40%22/%3E%3Cpath d=%22M50 23 C54 28 54 34 50 37 C46 34 46 28 50 23Z%22/%3E%3Cpath d=%22M49 37 C43 35 40 30 40 26 C44 27 47 30 48 33%22/%3E%3Cpath d=%22M51 37 C57 35 60 30 60 26 C56 27 53 30 52 33%22/%3E%3Cpath d=%22M42 40 Q50 37 58 40%22/%3E%3Cpath d=%22M30 -17 C34 -12 34 -6 30 -3 C26 -6 26 -12 30 -17Z%22/%3E%3Cpath d=%22M29 -3 C23 -5 20 -10 20 -14 C24 -13 27 -10 28 -7%22/%3E%3Cpath d=%22M31 -3 C37 -5 40 -10 40 -14 C36 -13 33 -10 32 -7%22/%3E%3Cpath d=%22M22 0 Q30 -3 38 0%22/%3E%3Cpath d=%22M-10 -17 C-6 -12 -6 -6 -10 -3 C-14 -6 -14 -12 -10 -17Z%22/%3E%3Cpath d=%22M-11 -3 C-17 -5 -20 -10 -20 -14 C-16 -13 -13 -10 -12 -7%22/%3E%3Cpath d=%22M-9 -3 C-3 -5 0 -10 0 -14 C-4 -13 -7 -10 -8 -7%22/%3E%3Cpath d=%22M-18 0 Q-10 -3 -2 0%22/%3E%3C/svg%3E"); --tex-size: 34px; }
 
@@ -535,6 +547,7 @@
     .tex-hongkong::before { opacity: 0.25; }
     .tex-japan::before { opacity: 0.23; }
     .tex-singapore::before { opacity: 0.23; }
+    .tex-laos::before { opacity: 0.23; }
     /* kept inside the frame line, three across and five rows, so no pagoda is ever cut */
     .type-issue.tex-myanmar::before { inset: 6px 6px 0; opacity: 0.22; }
 
@@ -1231,6 +1244,22 @@
               <span class="cap-name">พม่า</span>
               <span class="cap-route" lang="en"><span class="stop">Yangon<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Bago<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Kyaiktiyo</span></span>
               <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">21–25 ก.พ. 2019</span></span> <span class="dur"><b>5</b> วัน <b>4</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
+            </span>
+          </a>
+        </li>
+        <li class="strip ink-laos">
+          <a class="trip-link" href="2017-vang-vieng-luang-prabang/">
+            <span class="stamp engraved ink-laos" style="--tilt:0.7deg">
+              <span class="stamp-face">
+                <span class="type-issue tex tex-laos" lang="en"><b style="--chars:6">Laos</b><span class="hello" lang="lo">ສະບາຍດີ</span><span class="cancel" aria-hidden="true"><svg viewBox="0 0 200 90" preserveAspectRatio="xMinYMax meet"><circle class="c-ring" cx="46" cy="45" r="41" /><circle class="c-ring" cx="46" cy="45" r="31" stroke-width="1.2" /><path class="c-wave" d="M104 22 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 37 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 52 q11 -7 22 0 t22 0 t22 0 t22 0" /><path class="c-wave" d="M104 67 q11 -7 22 0 t22 0 t22 0 t22 0" /><text class="c-code" x="46" y="47" text-anchor="middle">LPQ</text><text class="c-date" x="46" y="64" text-anchor="middle">11·XII·17</text></svg></span></span>
+                <span class="legend"></span>
+                <span class="stamp-value">2017</span>
+              </span>
+            </span>
+            <span class="cap">
+              <span class="cap-name">ลาว</span>
+              <span class="cap-route" lang="en"><span class="stop">Vang Vieng<span class="leg"><span class="sr-only"> – </span></span></span><span class="stop">Luang Prabang</span></span>
+              <span class="cap-date"><span class="when-d"><span class="dates"><span class="nw">8–11 ธ.ค. 2017</span></span> <span class="dur"><b>4</b> วัน <b>3</b> คืน</span></span><span class="cap-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></span>
             </span>
           </a>
         </li>
