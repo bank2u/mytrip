@@ -183,7 +183,7 @@ for(let i=0;i<N;i++)dl[i]=(Math.sin(i*12.9898)*43758.5453%1+1)%1*LAG;
 function wave(gx,gz,t,o){const X=gx*37-18.5,Z=gz*31,p=1/(1+Z*.034);      /* Kinetic Rain: 38 x 32 เส้นลวด ขยับได้แค่ขึ้นลง */
   const h=Math.sin(X*.2+Z*.13-t*.9)*1.0+Math.sin(X*.09-Z*.2+t*.55)*.75;
   o[0]=.44+(X+Z*.20)*p*.0268;o[1]=.74+h*p*.135-Z*p*.019;o[2]=p*1.5;o[3]=h}
-const SPIN=TAU/75;      /* Singapore Flyer: 75 วินาทีต่อรอบ */
+const SPIN=TAU/150;     /* Singapore Flyer: 150 วินาทีต่อรอบ (ของจริงราว 30 นาที) */
 function herd(t){const h=HERD[cur];if(!h)return;for(const id in h){const a=h[id],q=T[id]||(T[id]={}),n=+id;
   if(cur==='aqua'){const w=t*a[5]+n*2.1,v=Math.cos(w);q.x=a[0]+a[4]*Math.sin(w);q.y=a[1]+Math.sin(t*.7+n*1.7)*.010;q.d=n===1?1:Math.max(-1,Math.min(1,-v*3.2));const r=(a[2]+Math.sin(t*.9+n)*.05)*(n===1?1:q.d);q.c=Math.cos(r);q.s=Math.sin(r)}
   else{q.x=a[0]+Math.sin(t*.21+n*1.9)*.014;q.y=a[1]+Math.sin(t*.33+n*2.3)*.016;q.d=1;const r=a[2]+Math.sin(t*.27+n)*.09;q.c=Math.cos(r);q.s=Math.sin(r)}q.L=a[3];q.p=Math.sin(t*1.7+n*1.3)}}
