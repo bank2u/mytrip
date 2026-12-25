@@ -35,7 +35,7 @@ svg{display:block}
 .v{--u:calc(100cqw/360);perspective:calc(900*var(--u));perspective-origin:50% calc(var(--sp)*var(--u))}
 .w{transform-style:preserve-3d;transform-origin:50% calc(var(--sp)*var(--u))}
 .far .v{display:none}
-.pr{position:absolute;inset:0;display:block}.pr{width:100%;height:100%}
+.pr{position:absolute;inset:0;display:block;width:100%;height:100%}
 .b,.f{position:absolute;left:calc(8*var(--u));width:calc(344*var(--u))}
 .b{top:calc(12*var(--u));height:calc((var(--sp) - 12)*var(--u));transform-origin:50% 100%;transform:rotateX(0deg);box-shadow:0 calc(3*var(--u)) calc(14*var(--u)) #1B2A4A59}
 .f{top:calc(var(--sp)*var(--u));height:calc(360*var(--u));transform-origin:50% 0;transform:rotateX(90deg);border:solid #F4F2EC;border-width:0 calc(5*var(--u));background:#FFFDF7}
@@ -124,7 +124,7 @@ nav a[aria-current]{flex-grow:1.85;justify-content:start;grid-template-columns:a
 @keyframes stand{from{transform:scaleY(0);animation-timing-function:cubic-bezier(.3,.7,.4,1)}55%{transform:scaleY(1.14)}78%{transform:scaleY(.96)}to{transform:none}}
 nav b{font-size:1.15rem;line-height:1.2}
 nav a:nth-child(1){--t:#BFD6E4}nav a:nth-child(2){--t:#F4CF74}nav a:nth-child(3){--t:#A9D09B}nav a:nth-child(4){--t:#F5B596}nav a:nth-child(5){--t:#C6BCE6}
-nav a[aria-current]{background:var(--ink);background-image:none;color:#fff;height:58px}
+nav a[aria-current]{background:var(--ink);color:#fff;height:58px}
 @media (hover:hover){nav a:not([aria-current]):hover{height:56px}}
 
 /* ---- days ---- */
@@ -348,7 +348,7 @@ void main(){px=1./R;vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec4 c=textur
   /* only the shadow of an image: the image itself lies far off the canvas */
   shade=(g,im,dx,dy,blur,color,a,x=0,y=0,w=im.width,h=im.height)=>{g.save();g.globalAlpha=a;g.shadowColor=color;g.shadowBlur=blur*2;g.shadowOffsetX=FAR+dx;g.shadowOffsetY=dy;g.setTransform(1,0,0,1,-FAR,0);g.drawImage(im,x,y,w,h);g.restore()};
   function print(p,K){                         // one piece, lit but not yet in anyone's shadow
-    const r=p.ref?T.p[p.ref[0]]:p,[x,y,w,h]=p.box,W=Math.ceil(w*K),H=Math.ceil(h*K),a=ctx('a',W,H),b=ctx('b',W,H),L=read(p.ref?p.ref[0]:p.i),hm=Math.max(1,p.hm||=top(L));
+    const[x,y,w,h]=p.box,W=Math.ceil(w*K),H=Math.ceil(h*K),a=ctx('a',W,H),b=ctx('b',W,H),L=read(p.ref?p.ref[0]:p.i),hm=Math.max(1,p.hm||=top(L));
     b.fillRect(0,0,W,H);if(p.k=='b'){a.fillStyle='#FFFDF7';a.fillRect(0,0,W,H)}
     for(const g of[a,b]){g.setTransform(K,0,0,K,-x*K,-y*K);if(p.ref){const[,m,k,e,f]=p.ref;g.transform(m*k,0,0,k,e,f)}g.lineJoin='round'}
     cut(a,b,L,hm,p.ref&&p.ref[5]);
@@ -380,7 +380,7 @@ void main(){px=1./R;vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec4 c=textur
       send({q:m.q,i:p.i,b,v},b,v);await rest()}
     send({q:m.q,done:1})}
   /* small loose cut-outs lie on the page and drop a shadow on it */
-  async function loose(m){const tab=p=>/^i_t\d/.test(p.q)?0:p.k=='e'?1:2;for(const p of T.p.filter(p=>p.k=='e'||p.k=='i').sort((a,b)=>tab(a)-tab(b))){const K=m.K*(p.k=='i'?1:.8),g=print(p,p.k=='e'?m.E:m.K),c=g.canvas,k=p.k=='e'?m.E:m.K,o=fresh(p.k=='e'?360*k:c.width+7*k,p.k=='e'?70*k:c.height+8*k,'e');
+  async function loose(m){const tab=p=>/^i_t\d/.test(p.q)?0:p.k=='e'?1:2;for(const p of T.p.filter(p=>p.k=='e'||p.k=='i').sort((a,b)=>tab(a)-tab(b))){const k=p.k=='e'?m.E:m.K,g=print(p,k),c=g.canvas,o=fresh(p.k=='e'?360*k:c.width+7*k,p.k=='e'?70*k:c.height+8*k,'e');
       o.save();o.shadowColor='rgba(26,33,56,.36)';o.shadowBlur=3*k;o.shadowOffsetX=1.2*k;o.shadowOffsetY=2*k;const dx=p.k=='e'?-40*k:2*k;o.drawImage(c,dx,p.k=='e'?0:2*k);o.restore();
       if(p.k=='e')send({e:p.q,blob:await blob(o.canvas)});else{const b=give(o);send({ic:p.q,b},b)}await rest()}}
   function tile(){if(bench.tile)return bench.tile.canvas;const N=256,g=ctx('tile',N,N),d=g.createImageData(N,N);tooth.g.forEach((v,i)=>d.data.set(v>0?[255,255,255,Math.min(.14,v*.39)*255]:[40,40,40,Math.min(.14,-v*.21)*255],i*4));g.putImageData(d,0,0);return g.canvas}
@@ -393,7 +393,7 @@ void main(){px=1./R;vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec4 c=textur
 (()=>{
 const still=matchMedia('(prefers-reduced-motion:reduce)'),$=(s,r=document)=>[...r.querySelectorAll(s)];
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const T=JSON.parse(document.getElementById('table').textContent),art=document.getElementById('art').textContent.trim(),NS='http://www.w3.org/2000/svg';
+const T=JSON.parse(document.getElementById('table').textContent),art=document.getElementById('art').textContent.trim();
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.style.cssText=s;return e},svg=(b,h)=>`<svg viewBox="${b.join(' ')}" aria-hidden="true">${h}</svg>`;
 
 /* ---- the print shop works in a worker; Safari and older browsers print on the page itself ---- */

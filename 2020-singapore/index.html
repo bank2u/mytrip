@@ -39,31 +39,6 @@ nav[data-ts-menu] :where(a:is(:hover, :focus-visible, [aria-current=page])) {
   font-weight: 680;
   line-height: 1.06;
 }
-@media (width > 760px) {
-  :where(.ts-portrait, .ts-horizon, .ts-spectrum) > nav[data-ts-menu] > :is([data-ts-home],[rel~=home]) {
-    margin-inline-end: auto;
-  }
-}
-:where(.ts-showcase, .ts-window, .ts-instrument, .ts-feature) > nav[data-ts-menu] > :is([data-ts-home],[rel~=home]) {
-  margin-inline-end: auto;
-}
-@media (width <= 760px) {
-  .ts-portrait:has(> nav > :is([rel~=home],[data-ts-home])) {
-    grid-template-columns: minmax(0,1fr);
-    grid-template-areas: "menu" "work" "title" "context" "action";
-    grid-template-rows: auto 1fr auto auto auto;
-  }
-  .ts-portrait > nav.menu:has(> :is([rel~=home],[data-ts-home])) {
-    max-inline-size: 100%;
-    justify-self: stretch;
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
-  }
-  .ts-portrait:has(> nav > :is([rel~=home],[data-ts-home])) > .work {
-    margin-top: 0;
-  }
-}
 nav > button.ts-fold {
   box-sizing: border-box;
   display: inline-flex;
@@ -165,7 +140,6 @@ nav > button.ts-fold:focus-visible, nav[data-ts-menu] > a:focus-visible, nav > .
 
 :root {
   --night: #0d1826;
-  --night-2: #14253b;
   --paper: #f8f9fb;
   --paper-soft: #eef1f5;
   --ink: #131f2e;
@@ -213,7 +187,6 @@ button { font: inherit; color: inherit; }
   box-sizing: border-box;
   display: grid;
   isolation: isolate;
-  --space: clamp(min(1.25rem, 5.5vw), 3.8vw, 5.5rem);
   min-block-size: 100svh;
   padding: var(--space);
   gap: clamp(.85rem, 1.6vw, 2rem);
@@ -367,10 +340,6 @@ button { font: inherit; color: inherit; }
 .ts-button:hover::after { transform: scale(.96); }
 .ts-button:active::before { --fold: .22em; transition-duration: 90ms; }
 .ts-button:active::after { transform: scale(.2); transition-duration: 90ms; }
-.ts-button.is-dark {
-  --ts-fill: var(--night);
-  --ts-label: #f8f6f2;
-}
 .ts-button.is-rose {
   --ts-fill: var(--rose);
   --ts-label: #ffffff;
@@ -434,7 +403,6 @@ button { font: inherit; color: inherit; }
   z-index: 40;
   padding: 0 var(--space);
   background: rgba(13, 24, 38, .94);
-  backdrop-filter: blur(10px);
   color: #f4efe6;
   border-bottom: 1px solid rgba(255,255,255,.1);
 }
@@ -510,7 +478,6 @@ button { font: inherit; color: inherit; }
   color: var(--ink-2);
   max-inline-size: 52ch;
 }
-.band--night .step-head p { color: #cec6b8; }
 
 /* =========================================================
    2. ARRIVAL — D0 Midnight Changi
@@ -866,7 +833,7 @@ button { font: inherit; color: inherit; }
 <!-- SECTION 1: OPENING (habitat-low-right full-bleed twilight) -->
 <section class="ts-habitat" id="top" lang="th">
   <div class="work">
-    <img src="assets/b-hero-supertrees.webp" width="1344" height="756" alt="ภาพบรรยากาศ Supertree Grove และทางเดินลอยฟ้ายามพลบค่ำ แสงสีทองและชมพูอมแดงส่องขึ้นสู่ท้องฟ้าสีน้ำเงินเข้ม พร้อมเงาคู่รักยืนมองขึ้นไปด้านซ้าย">
+    <img src="assets/b-hero-supertrees.webp" width="1344" height="756" fetchpriority="high" alt="ภาพบรรยากาศ Supertree Grove และทางเดินลอยฟ้ายามพลบค่ำ แสงสีทองและชมพูอมแดงส่องขึ้นสู่ท้องฟ้าสีน้ำเงินเข้ม พร้อมเงาคู่รักยืนมองขึ้นไปด้านซ้าย">
   </div>
   <nav class="menu" data-ts-menu aria-label="เมนูหลัก">
     <span data-ts-home>Singapore · 2020</span>

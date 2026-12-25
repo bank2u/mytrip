@@ -165,7 +165,6 @@ button { cursor: pointer; background: none; border: none; padding: 0; touch-acti
 .item .amt { font-family: var(--font-mono); font-weight: 700; text-align: right; }
 .item .acts { display: flex; gap: 2px; justify-content: flex-end; }
 .item .acts button { font-size: 13px; color: var(--primary); padding: 6px 6px 2px; font-weight: 600; }
-.item.cancelled .title, .item.cancelled .amt { text-decoration: line-through; color: #6B7482; }
 .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); margin-left: 4px; }
 .empty { color: var(--ink-soft); text-align: center; padding: 24px 0; font-size: 14px; }
 

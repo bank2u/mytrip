@@ -1,14 +1,26 @@
 // Offline support for the Cebu 2027 trip page.
 // Page: network first (owner may update the plan mid-trip), cached copy when offline.
-// Assets and fonts: cache first.
+// Assets and fonts: cache first. Every image the page names is stored ahead, so one visit is enough.
 const PAGE_CACHE = "cebu-2027-page-v14";
-const IMG_CACHE = "cebu-2027-img-v14";
+const IMG_CACHE = "cebu-2027-img-v15";
 const FONT_CACHE = "cebu-2027-font-v14";
 const KEEP = [PAGE_CACHE, IMG_CACHE, FONT_CACHE];
 const PAGE_KEY = new URL("./", self.registration.scope).href;
 
+// Store the images named in the page that are not stored yet; one failed image does not stop the rest.
+async function storeImages(res) {
+  const names = new Set((await res.text()).match(/assets\/[\w.-]+/g));
+  const c = await caches.open(IMG_CACHE);
+  await Promise.allSettled([...names].map(async n => {
+    const url = new URL(n, PAGE_KEY).href;
+    if (!await c.match(url)) await c.add(url);
+  }));
+}
+
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(PAGE_CACHE).then(c => c.add(PAGE_KEY)).catch(() => {}));
+  e.waitUntil(caches.open(PAGE_CACHE)
+    .then(c => c.add(PAGE_KEY).then(() => c.match(PAGE_KEY)))
+    .then(storeImages).catch(() => {}));
   self.skipWaiting();
 });
 

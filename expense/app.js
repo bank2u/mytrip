@@ -114,7 +114,13 @@
     const [y, m, d] = iso.split('-').map(Number);
     return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('th-TH', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
   };
-  const timeAt = iso => iso ? new Date(iso).toLocaleTimeString('th-TH', { timeZone: trip.timeZone, hour: '2-digit', minute: '2-digit' }) : '';
+  // One formatter for the whole list: building one per row is most of renderList's cost.
+  const timeFmt = new Intl.DateTimeFormat('th-TH', { timeZone: trip.timeZone, hour: '2-digit', minute: '2-digit' });
+  const timeAt = iso => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return isNaN(d) ? 'Invalid Date' : timeFmt.format(d);   // format() throws on a bad date
+  };
   const todayHere = () => C.today(trip.timeZone);
   const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, '');
   const catIc = id => (trip.cats.find(c => c.id === id) || trip.prepaid.find(c => c.cat === id) || { icon: '•' }).icon;
@@ -246,7 +252,7 @@
     $('list').innerHTML = C.groupByDay(items).map(g =>
       `<div class="day-h" data-date="${esc(g.date)}"><span>${g.date === today ? 'วันนี้ · ' : ''}${esc(thaiDate(g.date))}</span><span class="amt">${fmt(g.total)}</span></div>` +
       g.items.map(x => `
-        <div class="item${x.cancelled ? ' cancelled' : ''}" data-id="${esc(x.id)}">
+        <div class="item" data-id="${esc(x.id)}">
           <span class="ic" aria-hidden="true">${esc(catIc(x.cat))}</span>
           <div class="body">
             <div class="title">${esc(x.note || x.cat)}</div>
@@ -254,9 +260,7 @@
           </div>
           <div>
             <div class="amt">${fmt(x.amount)}</div>
-            <div class="acts">${x.cancelled
-              ? `<button data-restore="${esc(x.id)}">เอาคืน</button>`
-              : `<button data-edit="${esc(x.id)}">แก้</button><button data-del="${esc(x.id)}">ลบ</button>`}</div>
+            <div class="acts"><button data-edit="${esc(x.id)}">แก้</button><button data-del="${esc(x.id)}">ลบ</button></div>
           </div>
         </div>`).join('')
     ).join('');
@@ -264,13 +268,13 @@
 
   $('list').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    const id = b.dataset.edit || b.dataset.del || b.dataset.restore;
+    const id = b.dataset.edit || b.dataset.del;
     const x = outbox[id] || store[id]; if (!x) return;
     if (b.dataset.edit) startEdit(id);
     else if (b.dataset.del) {
       queue(Object.assign({}, x, { cancelled: true }));
       toast('ลบแล้ว', 'เอาคืน', () => queue(Object.assign({}, outbox[id] || store[id], { cancelled: false })));
-    } else queue(Object.assign({}, x, { cancelled: false }));
+    }
   });
 
   // ---------- sync ----------
