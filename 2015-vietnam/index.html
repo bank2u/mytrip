@@ -73,16 +73,18 @@ h1{font-size:min(13.2vw,9.4svh);line-height:1.36}
 .big{font-size:min(31vw,46svh);line-height:1.15;letter-spacing:-.03em;margin-left:-.03em}
 .dawn{height:60svh;background:linear-gradient(var(--night),#1a2a4a 34%,#5d7590 68%,var(--mist))}
 
-/* Sea to desert. Three layers: the sea photo, the storm sky over it, and the dune (cut out along its ridge) with its
-   word. As you scroll the sky comes in and the dune rises until its ridge covers the sea's horizon.
+/* Sea to desert. Three layers: the sea photo, the storm over it (its sky above the horizon, its shade on the water
+   below), and the dune (cut out along its ridge) with its word. As you scroll the storm comes in and the dune rises
+   until its ridge covers the sea's horizon.
    --line: the horizon, in % of the screen; both sea crops have it at that same height. --over: ridge above the horizon. */
-.turn{--line:66;--over:8vw;--sea:min(43vw,24svh);--sand:min(38vw,21svh);height:270svh;position:relative;view-timeline:--turn block}
-.sea{position:sticky;top:0;height:100lvh;background:#2a6fd0;color:#fff}
-.sea>picture img{height:100svh;object-position:60% calc(var(--line)*1%)}
-.storm{position:absolute;inset:0 0 auto;height:calc(var(--line)*1svh + var(--over)*.25);background:#4b586e}
+.turn{--line:69;--over:8vw;--sea:min(43vw,24svh);--sand:min(38vw,21svh);height:270svh;position:relative;view-timeline:--turn block}
+.sea{position:sticky;top:0;height:100lvh;background:#2a5fae;color:#fff}
+.sea>picture img{height:100svh;object-position:40% calc(var(--line)*1%)}
+.storm{position:absolute;inset:0;background:linear-gradient(#2c3b52 calc(var(--line)*1svh),#16283ab3 0)}
+.storm img{height:calc(var(--line)*1svh);object-position:50% 100%}
 .dune{position:absolute;inset:calc(var(--line)*1svh - var(--over)) 0 0;color:#3a160b;overflow:hidden}
 .dune img{height:auto;min-height:100%;object-position:50% 0}
-.dune::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#d9b18400,var(--dune) 90%)}
+.dune::after{content:"";position:absolute;inset:58% 0 0;background:linear-gradient(#d9b18400,var(--dune) 92%)}
 .sea>.word{top:calc(var(--line)*1svh - var(--over) - .97em);font-size:var(--sea)}
 .dune .word{top:.18em;font-size:var(--sand)}
 .at{position:absolute;z-index:1;left:0;right:0;font-size:1.375rem;text-align:center}
@@ -115,7 +117,7 @@ h1{font-size:min(13.2vw,9.4svh);line-height:1.36}
  .city img{left:auto;right:-11vw;width:max(66vw,122svh)}
  .cold{--photo:80svh}
  .cold .word{top:calc(var(--bar) + 1svh);font-size:min(24vw,36svh)}
- .turn{--line:64;--over:4vw;--sea:min(28vw,42svh);--sand:min(19vw,22svh)}
+ .turn{--line:64;--over:4.7vw;--sea:min(28vw,42svh);--sand:min(19vw,22svh)}
 }
 
 /* ---------- the day, stop by stop ---------- */
@@ -276,10 +278,10 @@ if(!CSS.supports('height:1svh')){const css=document.querySelector('style');css.t
 
 <section id="d3" aria-label="อาทิตย์ 10 พฤษภาคม มุยเน่">
 <div class="turn"><i class="half"></i><div class="scene sea">
-<picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="assets/sea-m.avif" width="950" height="1350"><source type="image/avif" srcset="assets/sea-w.avif" width="1920" height="1224"><source media="(max-aspect-ratio:4/5)" srcset="assets/sea-m.webp" width="950" height="1350"><img src="assets/sea-w.webp" width="1920" height="1224" loading="lazy" alt="ทะเลมุยเน่ ต้นมะพร้าว ฟ้าใส"></picture>
-<div class="storm"><picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="assets/storm-m.avif" width="410" height="330"><source type="image/avif" srcset="assets/storm-w.avif" width="1400" height="330"><source media="(max-aspect-ratio:4/5)" srcset="assets/storm-m.webp" width="410" height="330"><img src="assets/storm-w.webp" width="1400" height="330" loading="lazy" alt=""></picture></div>
+<picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="assets/sea-m.avif" width="950" height="1490"><source type="image/avif" srcset="assets/sea-w.avif" width="1920" height="1224"><source media="(max-aspect-ratio:4/5)" srcset="assets/sea-m.webp" width="950" height="1490"><img src="assets/sea-w.webp" width="1920" height="1224" loading="lazy" alt="ทะเลมุยเน่ ต้นมะพร้าว ฟ้าใส"></picture>
+<div class="storm"><picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="assets/storm-m.avif" width="500" height="486"><source type="image/avif" srcset="assets/storm-w.avif" width="1740" height="486"><source media="(max-aspect-ratio:4/5)" srcset="assets/storm-m.webp" width="500" height="486"><img src="assets/storm-w.webp" width="1740" height="486" loading="lazy" alt=""></picture></div>
 <p class="at"><b>12:50</b> มุยเน่</p><h2 class="word">ทะเล</h2>
-<div class="dune"><picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="assets/dune-m.avif" width="860" height="638"><source type="image/avif" srcset="assets/dune-w.avif" width="1840" height="742"><source media="(max-aspect-ratio:4/5)" srcset="assets/dune-m.webp" width="860" height="638"><img src="assets/dune-w.webp" width="1840" height="742" loading="lazy" alt="เนินทรายขาวใต้เมฆฝนสีเข้ม"></picture><h2 class="word">ทราย</h2><p class="at"><b>16:10</b> วันเดียวกัน</p></div>
+<div class="dune"><picture><source type="image/avif" media="(max-aspect-ratio:4/5)" srcset="assets/dune-m.avif" width="860" height="640"><source type="image/avif" srcset="assets/dune-w.avif" width="1840" height="744"><source media="(max-aspect-ratio:4/5)" srcset="assets/dune-m.webp" width="860" height="640"><img src="assets/dune-w.webp" width="1840" height="744" loading="lazy" alt="เนินทรายขาวใต้เมฆฝนสีเข้ม"></picture><h2 class="word">ทราย</h2><p class="at"><b>16:10</b> วันเดียวกัน</p></div>
 </div><i id="sand"></i></div>
 <div class="day d3">
 <div class="lead"><b>อาทิตย์ 10 พฤษภาคม</b><p>ออกจากดาลัด 07:00 นั่งรถตู้<span class="k">ลงจากเขา</span> ถึงมุยเน่ 11:10</p>
