@@ -1,7 +1,7 @@
 // The last frame of the clip, but one can pan it. The light is not computed here: five finished pictures of the city, taken from -20 to 20 degrees,
 // are projected onto its bare shape, each only where its own camera could see. Draws only when something moves.
 import { MeshoptDecoder as Z } from './brick-pan-decoder.js';
-const VIEWS = [-20, -10, 0, 10, 20], LIMIT = 20, W = 1080, H = 1560, N = VIEWS.length, DEG = Math.PI / 180;
+const VIEWS = [-20, -10, 0, 10, 20], LIMIT = 20, W = 810, H = 1170, N = VIEWS.length, DEG = Math.PI / 180;
 function camera(yaw) {                                   // round the two of us; the same numbers as brick/pan/shot.py
   const a = yaw * DEG, e = 1.0913 * DEG, f = [-Math.sin(a) * Math.cos(e), Math.cos(a) * Math.cos(e), -Math.sin(e)], eye = [0, -50, 13.2].map((v, i) => v - f[i] * 42.0076);
   const h = Math.hypot(f[0], f[1]), s = [f[1] / h, -f[0] / h, 0], u = [s[1] * f[2] - s[2] * f[1], s[2] * f[0] - s[0] * f[2], s[0] * f[1] - s[1] * f[0]], d = p => -(p[0] * eye[0] + p[1] * eye[1] + p[2] * eye[2]);
@@ -14,9 +14,10 @@ const DRAW = HEAD + `in vec3 p;uniform mat4 M;uniform mat4 V[${N}];out vec4 q[${
 const PAINT = HEAD + `in vec4 q[${N}];uniform sampler2DArray C;uniform sampler2DArrayShadow D;uniform float w[${N}];out vec4 o;vec4 s;
 void add(vec4 c,int i,float k){vec3 n=c.xyz/c.w*.5+.5;float v=all(lessThan(abs(n.xy-.5),vec2(.4995)))?texture(D,vec4(n.xy,float(i),n.z-.0004)):0.;v=v*v*k+1e-5*k;vec4 t=texture(C,vec3(n.x,1.-n.y,float(i)));s+=vec4(t.rgb,1.)*v*max(t.a,.02);}
 void main(){s=vec4(0.);${VIEWS.map((_, i) => `if(w[${i}]>.01)add(q[${i}],${i},w[${i}]);`).join('')}if(s.a<.12){${VIEWS.map((_, i) => `add(q[${i}],${i},.05+w[${i}]);`).join('')}}o=vec4(s.rgb/s.a,1.);}`;
-export async function pan(canvas, base, onframe = () => {}) {
-  const g = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'low-power' }); if (!g) throw Error('no webgl2');
+export async function pan(canvas, base, go, onframe = () => {}) {           // go: when it may start to use the graphics chip
+  if (!window.WebGL2RenderingContext) throw Error('no webgl2');
   const [shape, ...pics] = await Promise.all([fetch(base + 'brick-pan.bin').then(r => r.arrayBuffer()).then(b => new Uint8Array(b, 0, 2)[0] == 31 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b), ...VIEWS.map((v, i) => fetch(`${base}brick-pan-${i}.webp`).then(r => r.blob()).then(b => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))), Z.ready]);
+  await go; const g = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'low-power' }); if (!g) throw Error('no webgl2');
   const [nv, ni, bv, bi] = new Uint32Array(shape, 0, 4), P = new Uint8Array(nv * 8), I = new Uint8Array(ni * 4);
   Z.decodeVertexBuffer(P, nv, 8, new Uint8Array(shape, 16, bv)); Z.decodeIndexBuffer(I, ni, 4, new Uint8Array(shape, 16 + bv, bi));
   const program = (...s) => { const p = g.createProgram(); s.forEach((t, i) => { const x = g.createShader(i ? g.FRAGMENT_SHADER : g.VERTEX_SHADER); g.shaderSource(x, t); g.compileShader(x); g.attachShader(p, x); }); g.bindAttribLocation(p, 0, 'p'); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p) + s.map((_, i) => g.getShaderInfoLog(g.getAttachedShaders(p)[i]))); return p; };
