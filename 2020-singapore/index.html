@@ -43,6 +43,8 @@ nav a[aria-current] { background:#8F120B }
 /* a stage: the layers of one rendered scene, each where it belongs. A piece waits above the screen until its turn: it is never faded or swapped, so nothing blinks */
 .view { flex:1; min-height:0; position:relative; container-type:size }
 .stage { position:absolute; bottom:0; left:50%; translate:-50% 0; aspect-ratio:1; width:max(100cqw,min(100cqh/(1 - var(--top,.15)),var(--fit,165cqw))) }
+/* a scene's picture is a little higher than wide: the extra is ground below our feet. Where the screen is too short for it, that ground is the first thing to go */
+.scene .view .stage { --w:max(100cqw,min(100cqh*1320/1412/(1 - var(--top)),var(--fit,165cqw))); width:var(--w); aspect-ratio:1320/1412; bottom:clamp(var(--w)*-.066,100cqh - var(--w)*1412/1320*(1 - var(--top)),0px) }
 .l,.lit { position:absolute }
 #dome { --fit:130cqw } #sands { --fit:155cqw } #album { --fit:186cqw }               /* wide landmarks stay whole, the narrow phone may grow */
 .wide { display:none }
@@ -52,6 +54,13 @@ nav a[aria-current] { background:#8F120B }
 .js .l.fade { transform:none; opacity:0 } .js .on .l.fade { opacity:1; transition:opacity .3s .5s }
 .js .lit { opacity:0 } .js .on .lit { opacity:1; transition:opacity 1.2s .9s ease-in-out }
 .js .still .l,.js .still .lit { transition:none!important }
+
+/* the two of us, four frames side by side behind a window of one: a wave, a look at the picture just taken, then a long rest. Whole pixels, so the body does not shiver */
+.move { overflow:hidden; width:var(--w); width:round(var(--w),1px) } .move img { display:block; width:400%; max-width:none; height:100% }
+.js .live .on .move img { animation:wave 8s 2.2s step-end infinite } .js .live .on .peek img { animation-name:peek } .js .live .on .cheer img { animation-name:cheer } .js .live .on .his img { animation-delay:2.45s }
+@keyframes wave { 0%,7.5%,12%,19.5%,24%,100% { transform:none } 1.5%,6%,13.5%,18% { transform:translateX(-25%) } 3%,15% { transform:translateX(-50%) } 9%,21% { transform:translateX(-75%) } }
+@keyframes cheer { 0%,6%,12%,45%,100% { transform:none } 1.5%,4.5%,7.5%,10.5% { transform:translateX(-25%) } 3%,9% { transform:translateX(-50%) } 25% { transform:translateX(-75%) } }
+@keyframes peek { 0%,69.5%,100% { transform:none } 40%,68% { transform:translateX(-25%) } 41.5%,66.5% { transform:translateX(-50%) } 43% { transform:translateX(-75%) } }
 
 /* the two shows. They run only while the stage is on the screen */
 .js .on .lit.next { opacity:0 }
@@ -86,7 +95,7 @@ nav a[aria-current] { background:#8F120B }
 
 /* the last scene: his phone as a landmark. The pictures on it land one by one and open when touched */
 .photo { padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent } .photo img { width:100%; height:100% }
-.js .on .photo { transition-delay:calc(.45s + var(--k)*.16s)!important } .js .on .photo ~ picture .l { transition-delay:1.35s!important }
+.js .on .photo { transition-delay:calc(.45s + var(--k)*.16s)!important } .js .on .photo ~ .move { transition-delay:1.35s!important }
 .cap h2 { grid-column:1/-1; font-size:clamp(1.75rem,7.4vw,3.6rem); line-height:1.2 }
 
 /* the plan of a stop, for whoever wants it */
@@ -141,7 +150,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
 @media (min-aspect-ratio:6/5) {
   .hero { align-items:start; text-align:left; --side:max(24px,calc(50vw - 540px)) } .hero h1,.hero > p { padding-inline:var(--side) } .hero .go { margin-left:var(--side) }
   .view .stage { display:none } .hero > picture { display:block; position:absolute; inset:0 } .hero > picture img { width:100%; height:100%; object-fit:cover; object-position:50% 100% }
-  .scene .view { display:none } .scene .wide { display:block; aspect-ratio:16/9; width:max(100%,calc(100svh*16/9)); left:auto; right:0; translate:var(--slide) 0; --slide:calc((max(100vw,100svh*16/9) - 100vw)*.85) }
+  .scene .view { display:none } .scene .wide { display:block; --w:max(100vw,100svh*1600/964); aspect-ratio:1600/964; width:var(--w); bottom:clamp(var(--w)*-.038,100svh - var(--w)*964/1600*.9,0px); left:auto; right:0; translate:var(--slide) 0; --slide:calc((var(--w) - 100vw)*.85) }
   .cap,.day { width:min(40vw,600px); margin-left:max(24px,calc(50vw - 860px)); padding:0 } .cap { display:block; padding-top:22svh } .cap .plan { margin-top:.9rem }
   .cap h3,.cap h2 { font-size:clamp(1.5rem,min(4vw,9svh),3.6rem) }
   .day { padding-top:max(72px,12svh) } .day h2 { font-size:clamp(1.8rem,8svh,3.2rem) } .day + .cap { padding-top:4svh }
@@ -184,7 +193,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div></div>
 </section>
 
-<section class="scene t-night" id="jewel" style="--top:0.170">
+<section class="scene t-night" id="jewel" style="--top:0.159">
   <header class="day" id="day0"><h2>คืนแรก</h2><p><b>ศุกร์ 31 มกราคม 2020</b><span><br>ก่อนจะมีเมือง มีแค่เราสองคนกับกระเป๋า</span></p></header>
   <div class="cap">
     <p class="n">1 <span>จาก 11</span></p>
@@ -194,18 +203,18 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-jewel" role="img" aria-label="ฉากตัวต่อ: เรานั่งหลับอยู่บนม้านั่งใน Jewel ตอนกลางคืน ข้างหลังเป็นสวนใต้โดมกระจก">
       <!--stage jewel-->
-      <picture><source type="image/avif" srcset="assets/brick-jewel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:58.561%;width:100.000%;height:41.439%" src="assets/brick-jewel-place.webp" width="1320" height="547" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-jewel-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:61.439%;width:100.000%;height:38.561%" src="assets/brick-jewel-shade.webp" width="1320" height="509" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-jewel-whole.avif"><img class="l" style="--i:1;left:0.000%;top:16.970%;width:100.000%;height:63.409%" src="assets/brick-jewel-whole.webp" width="1320" height="837" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-jewel-us.avif"><img class="l" style="--i:2;left:27.348%;top:76.136%;width:46.364%;height:21.212%" src="assets/brick-jewel-us.webp" width="612" height="280" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-jewel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:54.745%;width:100.000%;height:45.255%" src="assets/brick-jewel-place.webp" width="1320" height="639" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-jewel-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:57.436%;width:100.000%;height:42.564%" src="assets/brick-jewel-shade.webp" width="1320" height="601" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-jewel-whole.avif"><img class="l" style="--i:1;left:0.000%;top:15.864%;width:100.000%;height:59.278%" src="assets/brick-jewel-whole.webp" width="1320" height="837" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-jewel-us.avif"><img class="l" style="--i:2;left:27.348%;top:71.176%;width:46.364%;height:19.830%" src="assets/brick-jewel-us.webp" width="612" height="280" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-jewel" role="img" aria-label="ฉากตัวต่อ: เรานั่งหลับอยู่บนม้านั่งใน Jewel ตอนกลางคืน ข้างหลังเป็นสวนใต้โดมกระจก">
       <!--stage wide-jewel-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:58.556%;width:100.000%;height:41.444%" src="assets/brick-wide-jewel-place.webp" width="1600" height="373" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:62.111%;width:100.000%;height:37.889%" src="assets/brick-wide-jewel-shade.webp" width="1600" height="341" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-whole.avif"><img class="l" style="--i:1;left:40.312%;top:21.778%;width:59.688%;height:49.000%" src="assets/brick-wide-jewel-whole.webp" width="955" height="441" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-us.avif"><img class="l" style="--i:2;left:45.125%;top:76.111%;width:26.063%;height:21.333%" src="assets/brick-wide-jewel-us.webp" width="417" height="192" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:54.668%;width:100.000%;height:45.332%" src="assets/brick-wide-jewel-place.webp" width="1600" height="437" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:57.988%;width:100.000%;height:42.012%" src="assets/brick-wide-jewel-shade.webp" width="1600" height="405" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-whole.avif"><img class="l" style="--i:1;left:40.312%;top:20.332%;width:59.688%;height:45.747%" src="assets/brick-wide-jewel-whole.webp" width="955" height="441" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-jewel-us.avif"><img class="l" style="--i:2;left:45.125%;top:71.058%;width:26.063%;height:19.917%" src="assets/brick-wide-jewel-us.webp" width="417" height="192" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-jewel" aria-label="แผนช่วงJewel ตอนเที่ยงคืน">
@@ -218,7 +227,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-gold" id="morning" style="--top:0.104">
+<section class="scene t-gold" id="morning" style="--top:0.097">
   <header class="day" id="day1"><h2>วัน 1</h2><p><b>เสาร์ 1 กุมภาพันธ์ 2020</b><span><br>เดินตั้งแต่ก่อนพระอาทิตย์ขึ้น จนติ่มซำมื้อดึก</span></p></header>
   <div class="cap">
     <p class="n">2 <span>จาก 11</span></p>
@@ -228,20 +237,22 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-morning" role="img" aria-label="ฉากตัวต่อ: เมอร์ไลออนพ่นน้ำลงอ่าวตอนเช้า มี Marina Bay Sands อยู่ไกลๆ ผู้ชายถ่ายรูปให้ผู้หญิง">
       <!--stage morning-->
-      <picture><source type="image/avif" srcset="assets/brick-morning-place.avif"><img class="l base" style="--i:0;left:0.000%;top:45.682%;width:100.000%;height:54.318%" src="assets/brick-morning-place.webp" width="1320" height="717" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-morning-shade.avif"><img class="l fade" style="--i:2;left:0.076%;top:45.985%;width:99.924%;height:54.015%" src="assets/brick-morning-shade.webp" width="1319" height="713" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-morning-whole.avif"><img class="l" style="--i:1;left:40.455%;top:10.379%;width:49.621%;height:55.303%" src="assets/brick-morning-whole.webp" width="655" height="730" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-morning-live.avif"><img class="l flow" style="--i:2;left:19.167%;top:20.530%;width:33.561%;height:58.258%" src="assets/brick-morning-live.webp" width="443" height="769" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-morning-us.avif"><img class="l" style="--i:2;left:30.606%;top:77.803%;width:39.015%;height:22.197%" src="assets/brick-morning-us.webp" width="515" height="293" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-morning-place.avif"><img class="l base" style="--i:0;left:0.000%;top:42.705%;width:100.000%;height:57.295%" src="assets/brick-morning-place.webp" width="1320" height="809" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-morning-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:42.989%;width:100.000%;height:57.011%" src="assets/brick-morning-shade.webp" width="1320" height="805" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-morning-whole.avif"><img class="l" style="--i:1;left:40.455%;top:9.703%;width:49.621%;height:51.700%" src="assets/brick-morning-whole.webp" width="655" height="730" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-morning-live.avif"><img class="l flow" style="--i:2;left:19.167%;top:19.193%;width:33.561%;height:54.462%" src="assets/brick-morning-live.webp" width="443" height="769" loading="lazy" decoding="sync" alt=""></picture>
+      <div class="l move hers wave" style="--i:2;--w:14.470%;left:28.182%;top:72.521%;height:18.414%"><picture><source type="image/avif" srcset="assets/brick-morning-hers.avif"><img src="assets/brick-morning-hers.webp" width="764" height="260" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his peek" style="--i:2;--w:14.167%;left:55.682%;top:72.521%;height:21.317%"><picture><source type="image/avif" srcset="assets/brick-morning-his.avif"><img src="assets/brick-morning-his.webp" width="748" height="301" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-morning" role="img" aria-label="ฉากตัวต่อ: เมอร์ไลออนพ่นน้ำลงอ่าวตอนเช้า มี Marina Bay Sands อยู่ไกลๆ ผู้ชายถ่ายรูปให้ผู้หญิง">
       <!--stage wide-morning-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-morning-place.avif"><img class="l base" style="--i:0;left:0.000%;top:45.667%;width:100.000%;height:54.333%" src="assets/brick-wide-morning-place.webp" width="1600" height="489" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-morning-shade.avif"><img class="l fade" style="--i:2;left:1.875%;top:46.111%;width:98.125%;height:53.889%" src="assets/brick-wide-morning-shade.webp" width="1570" height="485" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-morning-whole.avif"><img class="l" style="--i:1;left:52.500%;top:10.333%;width:28.000%;height:55.333%" src="assets/brick-wide-morning-whole.webp" width="448" height="498" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-morning-live.avif"><img class="l flow" style="--i:2;left:40.625%;top:20.444%;width:18.812%;height:58.889%" src="assets/brick-wide-morning-live.webp" width="301" height="530" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-morning-us.avif"><img class="l" style="--i:2;left:46.937%;top:77.778%;width:22.000%;height:22.222%" src="assets/brick-wide-morning-us.webp" width="352" height="200" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-morning-place.avif"><img class="l base" style="--i:0;left:0.000%;top:42.635%;width:100.000%;height:57.365%" src="assets/brick-wide-morning-place.webp" width="1600" height="553" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-morning-shade.avif"><img class="l fade" style="--i:2;left:0.375%;top:42.946%;width:99.625%;height:57.054%" src="assets/brick-wide-morning-shade.webp" width="1594" height="550" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-morning-whole.avif"><img class="l" style="--i:1;left:52.500%;top:9.647%;width:28.000%;height:51.660%" src="assets/brick-wide-morning-whole.webp" width="448" height="498" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-morning-live.avif"><img class="l flow" style="--i:2;left:40.625%;top:19.087%;width:18.812%;height:54.979%" src="assets/brick-wide-morning-live.webp" width="301" height="530" loading="lazy" decoding="sync" alt=""></picture>
+      <div class="l move hers wave" style="--i:2;--w:8.250%;left:45.563%;top:72.303%;height:18.672%"><picture><source type="image/avif" srcset="assets/brick-wide-morning-hers.avif"><img src="assets/brick-wide-morning-hers.webp" width="528" height="180" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his peek" style="--i:2;--w:8.125%;left:61.000%;top:72.303%;height:21.473%"><picture><source type="image/avif" srcset="assets/brick-wide-morning-his.avif"><img src="assets/brick-wide-morning-his.webp" width="520" height="207" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div>
   <dialog id="plan-morning" aria-label="แผนช่วงเมอร์ไลออนตอนเช้า">
@@ -252,7 +263,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-day" id="temple" style="--top:0.202">
+<section class="scene t-day" id="temple" style="--top:0.189">
   <div class="cap">
     <p class="n">3 <span>จาก 11</span></p>
     <h3>วัดพระเขี้ยว⁠แก้ว กับข้าวมันไก่</h3>
@@ -261,18 +272,18 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-temple" role="img" aria-label="ฉากตัวต่อ: วัดพระเขี้ยวแก้วหลังคาซ้อนชั้น มีโต๊ะข้าวมันไก่อยู่ตรงกลางระหว่างเราสองคน">
       <!--stage temple-->
-      <picture><source type="image/avif" srcset="assets/brick-temple-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.864%;width:100.000%;height:46.136%" src="assets/brick-temple-place.webp" width="1320" height="609" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-temple-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:54.015%;width:100.000%;height:45.985%" src="assets/brick-temple-shade.webp" width="1320" height="607" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-temple-whole.avif"><img class="l" style="--i:1;left:19.015%;top:20.227%;width:62.121%;height:63.788%" src="assets/brick-temple-whole.webp" width="820" height="842" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-temple-us.avif"><img class="l" style="--i:2;left:34.773%;top:77.500%;width:29.773%;height:22.500%" src="assets/brick-temple-us.webp" width="393" height="297" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-temple-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.354%;width:100.000%;height:49.646%" src="assets/brick-temple-place.webp" width="1320" height="701" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-temple-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:50.425%;width:100.000%;height:49.575%" src="assets/brick-temple-shade.webp" width="1320" height="700" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-temple-whole.avif"><img class="l" style="--i:1;left:19.015%;top:18.909%;width:62.121%;height:59.632%" src="assets/brick-temple-whole.webp" width="820" height="842" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-temple-us.avif"><img class="l" style="--i:2;left:34.773%;top:72.450%;width:29.773%;height:22.025%" src="assets/brick-temple-us.webp" width="393" height="311" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-temple" role="img" aria-label="ฉากตัวต่อ: วัดพระเขี้ยวแก้วหลังคาซ้อนชั้น มีโต๊ะข้าวมันไก่อยู่ตรงกลางระหว่างเราสองคน">
       <!--stage wide-temple-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-temple-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.889%;width:100.000%;height:46.111%" src="assets/brick-wide-temple-place.webp" width="1600" height="415" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-temple-shade.avif"><img class="l fade" style="--i:2;left:0.438%;top:54.000%;width:99.562%;height:46.000%" src="assets/brick-wide-temple-shade.webp" width="1593" height="414" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-temple-whole.avif"><img class="l" style="--i:1;left:40.438%;top:20.222%;width:34.938%;height:63.778%" src="assets/brick-wide-temple-whole.webp" width="559" height="574" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-temple-us.avif"><img class="l" style="--i:2;left:49.312%;top:77.444%;width:16.750%;height:22.556%" src="assets/brick-wide-temple-us.webp" width="268" height="203" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-temple-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.311%;width:100.000%;height:49.689%" src="assets/brick-wide-temple-place.webp" width="1600" height="479" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-temple-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:50.519%;width:100.000%;height:49.481%" src="assets/brick-wide-temple-shade.webp" width="1600" height="477" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-temple-whole.avif"><img class="l" style="--i:1;left:40.438%;top:18.880%;width:34.938%;height:59.544%" src="assets/brick-wide-temple-whole.webp" width="559" height="574" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-temple-us.avif"><img class="l" style="--i:2;left:49.312%;top:72.303%;width:16.750%;height:22.095%" src="assets/brick-wide-temple-us.webp" width="268" height="213" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-temple" aria-label="แผนช่วงวัดพระเขี้ยว⁠แก้ว กับข้าวมันไก่">
@@ -289,7 +300,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-day2" id="dome" style="--top:0.323">
+<section class="scene t-day2" id="dome" style="--top:0.302">
   <div class="cap">
     <p class="n">4 <span>จาก 11</span></p>
     <h3>Flower Dome</h3>
@@ -298,18 +309,18 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-dome" role="img" aria-label="ฉากตัวต่อ: เรือนกระจก Flower Dome กับ Cloud Forest เปิดหน้าให้เห็นสวนดอกไม้และน้ำตกข้างใน">
       <!--stage dome-->
-      <picture><source type="image/avif" srcset="assets/brick-dome-place.avif"><img class="l base" style="--i:0;left:0.000%;top:45.379%;width:100.000%;height:54.621%" src="assets/brick-dome-place.webp" width="1320" height="721" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-dome-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:45.379%;width:97.348%;height:54.394%" src="assets/brick-dome-shade.webp" width="1285" height="718" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-dome-whole.avif"><img class="l" style="--i:1;left:2.500%;top:32.273%;width:93.485%;height:43.485%" src="assets/brick-dome-whole.webp" width="1234" height="574" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-dome-us.avif"><img class="l" style="--i:2;left:33.333%;top:77.500%;width:31.061%;height:21.970%" src="assets/brick-dome-us.webp" width="410" height="290" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-dome-place.avif"><img class="l base" style="--i:0;left:0.000%;top:42.422%;width:100.000%;height:57.578%" src="assets/brick-dome-place.webp" width="1320" height="813" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-dome-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:42.422%;width:97.348%;height:57.578%" src="assets/brick-dome-shade.webp" width="1285" height="813" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-dome-whole.avif"><img class="l" style="--i:1;left:2.500%;top:30.170%;width:93.485%;height:40.652%" src="assets/brick-dome-whole.webp" width="1234" height="574" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-dome-us.avif"><img class="l" style="--i:2;left:33.333%;top:72.450%;width:31.061%;height:20.538%" src="assets/brick-dome-us.webp" width="410" height="290" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-dome" role="img" aria-label="ฉากตัวต่อ: เรือนกระจก Flower Dome กับ Cloud Forest เปิดหน้าให้เห็นสวนดอกไม้และน้ำตกข้างใน">
       <!--stage wide-dome-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-dome-place.avif"><img class="l base" style="--i:0;left:0.000%;top:45.333%;width:100.000%;height:54.667%" src="assets/brick-wide-dome-place.webp" width="1600" height="492" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-dome-shade.avif"><img class="l fade" style="--i:2;left:2.500%;top:45.333%;width:97.500%;height:54.667%" src="assets/brick-wide-dome-shade.webp" width="1560" height="492" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-dome-whole.avif"><img class="l" style="--i:1;left:31.188%;top:32.333%;width:52.625%;height:43.333%" src="assets/brick-wide-dome-whole.webp" width="842" height="390" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-dome-us.avif"><img class="l" style="--i:2;left:48.500%;top:77.444%;width:17.438%;height:22.000%" src="assets/brick-wide-dome-us.webp" width="279" height="198" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-dome-place.avif"><img class="l base" style="--i:0;left:0.000%;top:42.324%;width:100.000%;height:57.676%" src="assets/brick-wide-dome-place.webp" width="1600" height="556" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-dome-shade.avif"><img class="l fade" style="--i:2;left:2.438%;top:42.324%;width:97.562%;height:57.676%" src="assets/brick-wide-dome-shade.webp" width="1561" height="556" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-dome-whole.avif"><img class="l" style="--i:1;left:31.188%;top:30.187%;width:52.625%;height:40.456%" src="assets/brick-wide-dome-whole.webp" width="842" height="390" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-dome-us.avif"><img class="l" style="--i:2;left:48.500%;top:72.303%;width:17.438%;height:20.539%" src="assets/brick-wide-dome-us.webp" width="279" height="198" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-dome" aria-label="แผนช่วงFlower Dome">
@@ -321,7 +332,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-dusk" id="supertree" style="--top:0.157">
+<section class="scene t-dusk" id="supertree" style="--top:0.147">
   <div class="cap">
     <p class="n">5 <span>จาก 11</span></p>
     <h3>Supertree Grove</h3>
@@ -330,22 +341,22 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-supertree" role="img" aria-label="ฉากตัวต่อ: Supertree Grove ตอนค่ำ ไฟติดทีละสีจนสว่างทั้งสวน เราสองคนยืนอยู่ข้างหน้า">
       <!--stage supertree-->
-      <picture><source type="image/avif" srcset="assets/brick-supertree-place.avif"><img class="l base" style="--i:0;left:0.000%;top:34.848%;width:100.000%;height:65.152%" src="assets/brick-supertree-place.webp" width="1320" height="860" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-supertree-whole.avif"><img class="l" style="--i:1;left:10.682%;top:15.682%;width:78.864%;height:57.197%" src="assets/brick-supertree-whole.webp" width="1041" height="755" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-supertree-lit.avif"><img class="lit" style="--i:2;left:0.000%;top:15.682%;width:100.000%;height:84.318%" src="assets/brick-supertree-lit.webp" width="1320" height="1113" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-supertree-lit1.avif"><img class="lit next" style="--i:2;left:8.030%;top:15.682%;width:84.015%;height:79.318%" src="assets/brick-supertree-lit1.webp" width="1109" height="1047" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-supertree-lit2.avif"><img class="lit next last" style="--i:2;left:8.030%;top:15.682%;width:84.015%;height:79.318%" src="assets/brick-supertree-lit2.webp" width="1109" height="1047" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-supertree-us.avif"><img class="l" style="--i:2;left:37.348%;top:77.955%;width:24.318%;height:22.045%" src="assets/brick-supertree-us.webp" width="321" height="291" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-supertree-place.avif"><img class="l base" style="--i:0;left:0.000%;top:32.578%;width:100.000%;height:67.422%" src="assets/brick-supertree-place.webp" width="1320" height="952" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-supertree-whole.avif"><img class="l" style="--i:1;left:10.682%;top:14.660%;width:78.864%;height:53.470%" src="assets/brick-supertree-whole.webp" width="1041" height="755" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-supertree-lit.avif"><img class="lit" style="--i:2;left:0.000%;top:14.660%;width:100.000%;height:85.340%" src="assets/brick-supertree-lit.webp" width="1320" height="1205" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-supertree-lit1.avif"><img class="lit next" style="--i:2;left:8.030%;top:14.660%;width:84.015%;height:80.382%" src="assets/brick-supertree-lit1.webp" width="1109" height="1135" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-supertree-lit2.avif"><img class="lit next last" style="--i:2;left:8.030%;top:14.660%;width:84.015%;height:80.382%" src="assets/brick-supertree-lit2.webp" width="1109" height="1135" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-supertree-us.avif"><img class="l" style="--i:2;left:37.348%;top:72.875%;width:24.318%;height:20.609%" src="assets/brick-supertree-us.webp" width="321" height="291" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-supertree" role="img" aria-label="ฉากตัวต่อ: Supertree Grove ตอนค่ำ ไฟติดทีละสีจนสว่างทั้งสวน เราสองคนยืนอยู่ข้างหน้า">
       <!--stage wide-supertree-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-place.avif"><img class="l base" style="--i:0;left:0.000%;top:34.778%;width:100.000%;height:65.222%" src="assets/brick-wide-supertree-place.webp" width="1600" height="587" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-whole.avif"><img class="l" style="--i:1;left:35.750%;top:15.667%;width:44.375%;height:57.333%" src="assets/brick-wide-supertree-whole.webp" width="710" height="516" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-lit.avif"><img class="lit" style="--i:2;left:0.000%;top:15.667%;width:100.000%;height:84.333%" src="assets/brick-wide-supertree-lit.webp" width="1600" height="759" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-lit1.avif"><img class="lit next" style="--i:2;left:8.062%;top:15.667%;width:83.938%;height:79.333%" src="assets/brick-wide-supertree-lit1.webp" width="1343" height="714" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-lit2.avif"><img class="lit next last" style="--i:2;left:8.062%;top:15.667%;width:83.938%;height:79.333%" src="assets/brick-wide-supertree-lit2.webp" width="1343" height="714" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-us.avif"><img class="l" style="--i:2;left:50.750%;top:77.889%;width:13.688%;height:22.111%" src="assets/brick-wide-supertree-us.webp" width="219" height="199" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-place.avif"><img class="l base" style="--i:0;left:0.000%;top:32.469%;width:100.000%;height:67.531%" src="assets/brick-wide-supertree-place.webp" width="1600" height="651" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-whole.avif"><img class="l" style="--i:1;left:35.750%;top:14.627%;width:44.375%;height:53.527%" src="assets/brick-wide-supertree-whole.webp" width="710" height="516" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-lit.avif"><img class="lit" style="--i:2;left:0.000%;top:14.523%;width:100.000%;height:85.477%" src="assets/brick-wide-supertree-lit.webp" width="1600" height="824" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-lit1.avif"><img class="lit next" style="--i:2;left:8.062%;top:14.523%;width:83.938%;height:80.498%" src="assets/brick-wide-supertree-lit1.webp" width="1343" height="776" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-lit2.avif"><img class="lit next last" style="--i:2;left:8.062%;top:14.523%;width:83.938%;height:80.498%" src="assets/brick-wide-supertree-lit2.webp" width="1343" height="776" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-supertree-us.avif"><img class="l" style="--i:2;left:50.750%;top:72.718%;width:13.688%;height:20.643%" src="assets/brick-wide-supertree-us.webp" width="219" height="199" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-supertree" aria-label="แผนช่วงSupertree Grove">
@@ -355,7 +366,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-night2" id="sands" style="--top:0.333">
+<section class="scene t-night2" id="sands" style="--top:0.312">
   <div class="cap">
     <p class="n">6 <span>จาก 11</span></p>
     <h3>Marina Bay Sands</h3>
@@ -364,36 +375,38 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-sands" role="img" aria-label="ฉากตัวต่อ: โชว์น้ำพุ Spectra หน้า Marina Bay Sands ตอนกลางคืน">
       <!--stage sands-->
-      <picture><source type="image/avif" srcset="assets/brick-sands-place.avif"><img class="l base" style="--i:0;left:0.000%;top:58.561%;width:100.000%;height:41.439%" src="assets/brick-sands-place.webp" width="1320" height="547" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-shade.avif"><img class="l fade" style="--i:2;left:0.530%;top:64.470%;width:98.409%;height:35.530%" src="assets/brick-sands-shade.webp" width="1299" height="469" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-whole.avif"><img class="l" style="--i:1;left:17.424%;top:33.333%;width:62.424%;height:43.864%" src="assets/brick-sands-whole.webp" width="824" height="579" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan1.avif"><img class="l show" style="--d:0s;--i:2;left:29.394%;top:63.030%;width:13.561%;height:12.273%" src="assets/brick-sands-fan1.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan1-2.avif"><img class="l show next" style="--d:0s;--i:2;left:29.394%;top:63.030%;width:13.561%;height:12.273%" src="assets/brick-sands-fan1-2.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan1-3.avif"><img class="l show next last" style="--d:0s;--i:2;left:29.394%;top:63.030%;width:13.561%;height:12.273%" src="assets/brick-sands-fan1-3.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan2.avif"><img class="l show" style="--d:0.7s;--i:2;left:35.303%;top:57.348%;width:22.652%;height:18.712%" src="assets/brick-sands-fan2.webp" width="299" height="247" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan2-2.avif"><img class="l show next" style="--d:0.7s;--i:2;left:35.303%;top:57.348%;width:22.652%;height:18.712%" src="assets/brick-sands-fan2-2.webp" width="299" height="247" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan2-3.avif"><img class="l show next last" style="--d:0.7s;--i:2;left:35.303%;top:57.348%;width:22.652%;height:18.712%" src="assets/brick-sands-fan2-3.webp" width="299" height="247" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan3.avif"><img class="l show" style="--d:1.4s;--i:2;left:50.530%;top:63.030%;width:13.561%;height:12.273%" src="assets/brick-sands-fan3.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan3-2.avif"><img class="l show next" style="--d:1.4s;--i:2;left:50.530%;top:63.030%;width:13.561%;height:12.273%" src="assets/brick-sands-fan3-2.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-fan3-3.avif"><img class="l show next last" style="--d:1.4s;--i:2;left:50.530%;top:63.030%;width:13.561%;height:12.273%" src="assets/brick-sands-fan3-3.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-sands-us.avif"><img class="l" style="--i:2;left:34.621%;top:77.576%;width:30.758%;height:21.439%" src="assets/brick-sands-us.webp" width="406" height="283" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-place.avif"><img class="l base" style="--i:0;left:0.000%;top:54.745%;width:100.000%;height:45.255%" src="assets/brick-sands-place.webp" width="1320" height="639" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-shade.avif"><img class="l fade" style="--i:2;left:1.970%;top:58.994%;width:97.652%;height:41.006%" src="assets/brick-sands-shade.webp" width="1289" height="579" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-whole.avif"><img class="l" style="--i:1;left:17.424%;top:31.161%;width:62.424%;height:41.006%" src="assets/brick-sands-whole.webp" width="824" height="579" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan1.avif"><img class="l show" style="--d:0s;--i:2;left:29.394%;top:58.924%;width:13.561%;height:11.473%" src="assets/brick-sands-fan1.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan1-2.avif"><img class="l show next" style="--d:0s;--i:2;left:29.394%;top:58.924%;width:13.561%;height:11.473%" src="assets/brick-sands-fan1-2.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan1-3.avif"><img class="l show next last" style="--d:0s;--i:2;left:29.394%;top:58.924%;width:13.561%;height:11.473%" src="assets/brick-sands-fan1-3.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan2.avif"><img class="l show" style="--d:0.7s;--i:2;left:35.303%;top:53.612%;width:22.652%;height:17.493%" src="assets/brick-sands-fan2.webp" width="299" height="247" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan2-2.avif"><img class="l show next" style="--d:0.7s;--i:2;left:35.303%;top:53.612%;width:22.652%;height:17.493%" src="assets/brick-sands-fan2-2.webp" width="299" height="247" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan2-3.avif"><img class="l show next last" style="--d:0.7s;--i:2;left:35.303%;top:53.612%;width:22.652%;height:17.493%" src="assets/brick-sands-fan2-3.webp" width="299" height="247" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan3.avif"><img class="l show" style="--d:1.4s;--i:2;left:50.530%;top:58.924%;width:13.561%;height:11.473%" src="assets/brick-sands-fan3.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan3-2.avif"><img class="l show next" style="--d:1.4s;--i:2;left:50.530%;top:58.924%;width:13.561%;height:11.473%" src="assets/brick-sands-fan3-2.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-sands-fan3-3.avif"><img class="l show next last" style="--d:1.4s;--i:2;left:50.530%;top:58.924%;width:13.561%;height:11.473%" src="assets/brick-sands-fan3-3.webp" width="179" height="162" loading="lazy" decoding="sync" alt=""></picture>
+      <div class="l move hers cheer" style="--i:2;--w:14.924%;left:32.273%;top:73.371%;height:19.405%"><picture><source type="image/avif" srcset="assets/brick-sands-hers.avif"><img src="assets/brick-sands-hers.webp" width="788" height="274" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his cheer" style="--i:2;--w:14.924%;left:52.803%;top:72.238%;height:20.538%"><picture><source type="image/avif" srcset="assets/brick-sands-his.avif"><img src="assets/brick-sands-his.webp" width="788" height="290" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-sands" role="img" aria-label="ฉากตัวต่อ: โชว์น้ำพุ Spectra หน้า Marina Bay Sands ตอนกลางคืน">
       <!--stage wide-sands-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-place.avif"><img class="l base" style="--i:0;left:0.000%;top:58.556%;width:100.000%;height:41.444%" src="assets/brick-wide-sands-place.webp" width="1600" height="373" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-shade.avif"><img class="l fade" style="--i:2;left:14.375%;top:64.000%;width:81.250%;height:36.000%" src="assets/brick-wide-sands-shade.webp" width="1300" height="324" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-whole.avif"><img class="l" style="--i:1;left:39.500%;top:33.333%;width:35.188%;height:43.889%" src="assets/brick-wide-sands-whole.webp" width="563" height="395" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan1.avif"><img class="l show" style="--d:0s;--i:2;left:46.250%;top:63.000%;width:7.688%;height:12.333%" src="assets/brick-wide-sands-fan1.webp" width="123" height="111" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan1-2.avif"><img class="l show next" style="--d:0s;--i:2;left:46.250%;top:63.000%;width:7.688%;height:12.333%" src="assets/brick-wide-sands-fan1-2.webp" width="123" height="111" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan1-3.avif"><img class="l show next last" style="--d:0s;--i:2;left:46.250%;top:63.000%;width:7.688%;height:12.333%" src="assets/brick-wide-sands-fan1-3.webp" width="123" height="111" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan2.avif"><img class="l show" style="--d:0.7s;--i:2;left:49.625%;top:57.333%;width:12.750%;height:18.778%" src="assets/brick-wide-sands-fan2.webp" width="204" height="169" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan2-2.avif"><img class="l show next" style="--d:0.7s;--i:2;left:49.625%;top:57.333%;width:12.750%;height:18.778%" src="assets/brick-wide-sands-fan2-2.webp" width="204" height="169" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan2-3.avif"><img class="l show next last" style="--d:0.7s;--i:2;left:49.625%;top:57.333%;width:12.750%;height:18.778%" src="assets/brick-wide-sands-fan2-3.webp" width="204" height="169" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan3.avif"><img class="l show" style="--d:1.4s;--i:2;left:58.188%;top:63.000%;width:7.625%;height:12.333%" src="assets/brick-wide-sands-fan3.webp" width="122" height="111" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan3-2.avif"><img class="l show next" style="--d:1.4s;--i:2;left:58.188%;top:63.000%;width:7.625%;height:12.333%" src="assets/brick-wide-sands-fan3-2.webp" width="122" height="111" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan3-3.avif"><img class="l show next last" style="--d:1.4s;--i:2;left:58.188%;top:63.000%;width:7.625%;height:12.333%" src="assets/brick-wide-sands-fan3-3.webp" width="122" height="111" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-sands-us.avif"><img class="l" style="--i:2;left:49.250%;top:77.556%;width:17.250%;height:21.444%" src="assets/brick-wide-sands-us.webp" width="276" height="193" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-place.avif"><img class="l base" style="--i:0;left:0.000%;top:54.668%;width:100.000%;height:45.332%" src="assets/brick-wide-sands-place.webp" width="1600" height="437" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:60.581%;width:100.000%;height:39.419%" src="assets/brick-wide-sands-shade.webp" width="1600" height="380" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-whole.avif"><img class="l" style="--i:1;left:39.500%;top:31.120%;width:35.188%;height:40.975%" src="assets/brick-wide-sands-whole.webp" width="563" height="395" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan1.avif"><img class="l show" style="--d:0s;--i:2;left:46.250%;top:58.817%;width:7.688%;height:11.515%" src="assets/brick-wide-sands-fan1.webp" width="123" height="111" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan1-2.avif"><img class="l show next" style="--d:0s;--i:2;left:46.250%;top:58.817%;width:7.688%;height:11.515%" src="assets/brick-wide-sands-fan1-2.webp" width="123" height="111" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan1-3.avif"><img class="l show next last" style="--d:0s;--i:2;left:46.250%;top:58.817%;width:7.688%;height:11.515%" src="assets/brick-wide-sands-fan1-3.webp" width="123" height="111" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan2.avif"><img class="l show" style="--d:0.7s;--i:2;left:49.625%;top:53.527%;width:12.750%;height:17.531%" src="assets/brick-wide-sands-fan2.webp" width="204" height="169" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan2-2.avif"><img class="l show next" style="--d:0.7s;--i:2;left:49.625%;top:53.527%;width:12.750%;height:17.531%" src="assets/brick-wide-sands-fan2-2.webp" width="204" height="169" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan2-3.avif"><img class="l show next last" style="--d:0.7s;--i:2;left:49.625%;top:53.527%;width:12.750%;height:17.531%" src="assets/brick-wide-sands-fan2-3.webp" width="204" height="169" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan3.avif"><img class="l show" style="--d:1.4s;--i:2;left:58.188%;top:58.817%;width:7.625%;height:11.515%" src="assets/brick-wide-sands-fan3.webp" width="122" height="111" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan3-2.avif"><img class="l show next" style="--d:1.4s;--i:2;left:58.188%;top:58.817%;width:7.625%;height:11.515%" src="assets/brick-wide-sands-fan3-2.webp" width="122" height="111" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-sands-fan3-3.avif"><img class="l show next last" style="--d:1.4s;--i:2;left:58.188%;top:58.817%;width:7.625%;height:11.515%" src="assets/brick-wide-sands-fan3-3.webp" width="122" height="111" loading="lazy" decoding="sync" alt=""></picture>
+      <div class="l move hers cheer" style="--i:2;--w:8.563%;left:47.812%;top:73.133%;height:19.606%"><picture><source type="image/avif" srcset="assets/brick-wide-sands-hers.avif"><img src="assets/brick-wide-sands-hers.webp" width="548" height="189" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his cheer" style="--i:2;--w:8.562%;left:59.375%;top:72.095%;height:20.643%"><picture><source type="image/avif" srcset="assets/brick-wide-sands-his.avif"><img src="assets/brick-wide-sands-his.webp" width="548" height="199" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div>
   <dialog id="plan-sands" aria-label="แผนช่วงMarina Bay Sands">
@@ -405,7 +418,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-day3" id="hillstreet" style="--top:0.120">
+<section class="scene t-day3" id="hillstreet" style="--top:0.112">
   <header class="day" id="day2"><h2>วัน 2</h2><p><b>อาทิตย์ 2 กุมภาพันธ์ 2020</b><span><br>วันสุดท้าย เก็บให้ครบทุกสี</span></p></header>
   <div class="cap">
     <p class="n">7 <span>จาก 11</span></p>
@@ -415,18 +428,18 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-hillstreet" role="img" aria-label="ฉากตัวต่อ: ตึก Old Hill Street Police Station หน้าต่างหลากสี">
       <!--stage hillstreet-->
-      <picture><source type="image/avif" srcset="assets/brick-hillstreet-place.avif"><img class="l base" style="--i:0;left:0.000%;top:58.561%;width:100.000%;height:41.439%" src="assets/brick-hillstreet-place.webp" width="1320" height="547" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-hillstreet-shade.avif"><img class="l fade" style="--i:2;left:0.455%;top:65.606%;width:99.545%;height:34.394%" src="assets/brick-hillstreet-shade.webp" width="1314" height="454" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-hillstreet-whole.avif"><img class="l" style="--i:1;left:24.015%;top:11.970%;width:53.485%;height:62.121%" src="assets/brick-hillstreet-whole.webp" width="706" height="820" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-hillstreet-us.avif"><img class="l" style="--i:2;left:34.697%;top:77.500%;width:29.697%;height:21.970%" src="assets/brick-hillstreet-us.webp" width="392" height="290" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-hillstreet-place.avif"><img class="l base" style="--i:0;left:0.000%;top:54.745%;width:100.000%;height:45.255%" src="assets/brick-hillstreet-place.webp" width="1320" height="639" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-hillstreet-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:61.331%;width:100.000%;height:38.669%" src="assets/brick-hillstreet-shade.webp" width="1320" height="546" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-hillstreet-whole.avif"><img class="l" style="--i:1;left:24.015%;top:11.190%;width:53.485%;height:58.074%" src="assets/brick-hillstreet-whole.webp" width="706" height="820" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-hillstreet-us.avif"><img class="l" style="--i:2;left:34.697%;top:72.450%;width:29.697%;height:20.538%" src="assets/brick-hillstreet-us.webp" width="392" height="290" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-hillstreet" role="img" aria-label="ฉากตัวต่อ: ตึก Old Hill Street Police Station หน้าต่างหลากสี">
       <!--stage wide-hillstreet-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-place.avif"><img class="l base" style="--i:0;left:0.000%;top:58.556%;width:100.000%;height:41.444%" src="assets/brick-wide-hillstreet-place.webp" width="1600" height="373" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:64.333%;width:95.438%;height:35.667%" src="assets/brick-wide-hillstreet-shade.webp" width="1527" height="321" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-whole.avif"><img class="l" style="--i:1;left:43.250%;top:11.889%;width:30.188%;height:62.222%" src="assets/brick-wide-hillstreet-whole.webp" width="483" height="560" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-us.avif"><img class="l" style="--i:2;left:49.250%;top:77.444%;width:16.688%;height:22.000%" src="assets/brick-wide-hillstreet-us.webp" width="267" height="198" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-place.avif"><img class="l base" style="--i:0;left:0.000%;top:54.668%;width:100.000%;height:45.332%" src="assets/brick-wide-hillstreet-place.webp" width="1600" height="437" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:59.232%;width:100.000%;height:40.768%" src="assets/brick-wide-hillstreet-shade.webp" width="1600" height="393" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-whole.avif"><img class="l" style="--i:1;left:43.250%;top:11.100%;width:30.188%;height:58.091%" src="assets/brick-wide-hillstreet-whole.webp" width="483" height="560" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-hillstreet-us.avif"><img class="l" style="--i:2;left:49.250%;top:72.303%;width:16.688%;height:20.539%" src="assets/brick-wide-hillstreet-us.webp" width="267" height="198" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-hillstreet" aria-label="แผนช่วงตึกหน้าต่างสีรุ้ง Old Hill Street">
@@ -437,7 +450,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-day3b" id="tunnel" style="--top:0.101">
+<section class="scene t-day3b" id="tunnel" style="--top:0.094">
   <div class="cap">
     <p class="n">8 <span>จาก 11</span></p>
     <h3>บันไดวน Fort Canning</h3>
@@ -446,18 +459,18 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-tunnel" role="img" aria-label="ฉากตัวต่อ: บันไดวนใต้ต้นไม้ใหญ่ที่ Fort Canning">
       <!--stage tunnel-->
-      <picture><source type="image/avif" srcset="assets/brick-tunnel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.864%;width:100.000%;height:46.136%" src="assets/brick-tunnel-place.webp" width="1320" height="609" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-tunnel-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:54.015%;width:100.000%;height:45.985%" src="assets/brick-tunnel-shade.webp" width="1320" height="607" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-tunnel-whole.avif"><img class="l" style="--i:1;left:19.621%;top:10.076%;width:60.758%;height:72.197%" src="assets/brick-tunnel-whole.webp" width="802" height="953" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-tunnel-us.avif"><img class="l" style="--i:2;left:34.697%;top:77.500%;width:29.697%;height:21.970%" src="assets/brick-tunnel-us.webp" width="392" height="290" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-tunnel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.354%;width:100.000%;height:49.646%" src="assets/brick-tunnel-place.webp" width="1320" height="701" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-tunnel-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:51.062%;width:100.000%;height:48.938%" src="assets/brick-tunnel-shade.webp" width="1320" height="691" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-tunnel-whole.avif"><img class="l" style="--i:1;left:19.621%;top:9.419%;width:60.758%;height:67.493%" src="assets/brick-tunnel-whole.webp" width="802" height="953" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-tunnel-us.avif"><img class="l" style="--i:2;left:34.697%;top:72.450%;width:29.697%;height:20.538%" src="assets/brick-tunnel-us.webp" width="392" height="290" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-tunnel" role="img" aria-label="ฉากตัวต่อ: บันไดวนใต้ต้นไม้ใหญ่ที่ Fort Canning">
       <!--stage wide-tunnel-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.889%;width:100.000%;height:46.111%" src="assets/brick-wide-tunnel-place.webp" width="1600" height="415" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-shade.avif"><img class="l fade" style="--i:2;left:0.438%;top:54.000%;width:99.562%;height:46.000%" src="assets/brick-wide-tunnel-shade.webp" width="1593" height="414" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-whole.avif"><img class="l" style="--i:1;left:40.750%;top:10.000%;width:34.250%;height:72.333%" src="assets/brick-wide-tunnel-whole.webp" width="548" height="651" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-us.avif"><img class="l" style="--i:2;left:49.250%;top:77.444%;width:16.688%;height:22.000%" src="assets/brick-wide-tunnel-us.webp" width="267" height="198" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.311%;width:100.000%;height:49.689%" src="assets/brick-wide-tunnel-place.webp" width="1600" height="479" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:50.519%;width:100.000%;height:49.481%" src="assets/brick-wide-tunnel-shade.webp" width="1600" height="477" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-whole.avif"><img class="l" style="--i:1;left:40.750%;top:9.336%;width:34.250%;height:67.531%" src="assets/brick-wide-tunnel-whole.webp" width="548" height="651" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-tunnel-us.avif"><img class="l" style="--i:2;left:49.250%;top:72.303%;width:16.688%;height:20.539%" src="assets/brick-wide-tunnel-us.webp" width="267" height="198" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-tunnel" aria-label="แผนช่วงบันไดวน Fort Canning">
@@ -468,7 +481,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-day3c" id="mosque" style="--top:0.215">
+<section class="scene t-day3c" id="mosque" style="--top:0.201">
   <div class="cap">
     <p class="n">9 <span>จาก 11</span></p>
     <h3>มัสยิดสุลต่าน</h3>
@@ -477,18 +490,18 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-mosque" role="img" aria-label="ฉากตัวต่อ: มัสยิดสุลต่านโดมทอง เราสองคนถือแก้วกาแฟเดินอยู่ข้างหน้า">
       <!--stage mosque-->
-      <picture><source type="image/avif" srcset="assets/brick-mosque-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.864%;width:100.000%;height:46.136%" src="assets/brick-mosque-place.webp" width="1320" height="609" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-mosque-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:57.121%;width:99.773%;height:42.879%" src="assets/brick-mosque-shade.webp" width="1317" height="566" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-mosque-whole.avif"><img class="l" style="--i:1;left:8.561%;top:21.515%;width:82.879%;height:60.000%" src="assets/brick-mosque-whole.webp" width="1094" height="792" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-mosque-us.avif"><img class="l" style="--i:2;left:34.848%;top:77.576%;width:30.303%;height:21.439%" src="assets/brick-mosque-us.webp" width="400" height="283" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mosque-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.354%;width:100.000%;height:49.646%" src="assets/brick-mosque-place.webp" width="1320" height="701" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mosque-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:53.470%;width:99.773%;height:46.530%" src="assets/brick-mosque-shade.webp" width="1317" height="657" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mosque-whole.avif"><img class="l" style="--i:1;left:8.561%;top:20.113%;width:82.879%;height:56.091%" src="assets/brick-mosque-whole.webp" width="1094" height="792" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mosque-us.avif"><img class="l" style="--i:2;left:34.848%;top:72.521%;width:30.303%;height:20.042%" src="assets/brick-mosque-us.webp" width="400" height="283" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-mosque" role="img" aria-label="ฉากตัวต่อ: มัสยิดสุลต่านโดมทอง เราสองคนถือแก้วกาแฟเดินอยู่ข้างหน้า">
       <!--stage wide-mosque-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.889%;width:100.000%;height:46.111%" src="assets/brick-wide-mosque-place.webp" width="1600" height="415" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-shade.avif"><img class="l fade" style="--i:2;left:26.375%;top:59.667%;width:60.500%;height:40.333%" src="assets/brick-wide-mosque-shade.webp" width="968" height="363" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-whole.avif"><img class="l" style="--i:1;left:34.562%;top:21.444%;width:46.625%;height:60.111%" src="assets/brick-wide-mosque-whole.webp" width="746" height="541" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-us.avif"><img class="l" style="--i:2;left:49.375%;top:77.556%;width:17.000%;height:21.444%" src="assets/brick-wide-mosque-us.webp" width="272" height="193" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.311%;width:100.000%;height:49.689%" src="assets/brick-wide-mosque-place.webp" width="1600" height="479" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-shade.avif"><img class="l fade" style="--i:2;left:27.250%;top:54.772%;width:60.812%;height:45.228%" src="assets/brick-wide-mosque-shade.webp" width="973" height="436" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-whole.avif"><img class="l" style="--i:1;left:34.562%;top:20.021%;width:46.625%;height:56.120%" src="assets/brick-wide-mosque-whole.webp" width="746" height="541" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mosque-us.avif"><img class="l" style="--i:2;left:49.375%;top:72.407%;width:17.000%;height:20.021%" src="assets/brick-wide-mosque-us.webp" width="272" height="193" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-mosque" aria-label="แผนช่วงมัสยิดสุลต่าน">
@@ -500,7 +513,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-day3d" id="fountain" style="--top:0.040">
+<section class="scene t-day3d" id="fountain" style="--top:0.038">
   <div class="cap">
     <p class="n">10 <span>จาก 11</span></p>
     <h3>Fountain of Wealth</h3>
@@ -509,20 +522,22 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-fountain" role="img" aria-label="ฉากตัวต่อ: เราสองคนยืนกลาง Fountain of Wealth น้ำตกลงมารอบวง">
       <!--stage fountain-->
-      <picture><source type="image/avif" srcset="assets/brick-fountain-place.avif"><img class="l base" style="--i:0;left:0.000%;top:4.015%;width:100.000%;height:95.985%" src="assets/brick-fountain-place.webp" width="1320" height="1267" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-fountain-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:57.197%;width:100.000%;height:42.803%" src="assets/brick-fountain-shade.webp" width="1320" height="565" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-fountain-whole.avif"><img class="l" style="--i:1;left:0.000%;top:42.348%;width:100.000%;height:55.303%" src="assets/brick-fountain-whole.webp" width="1320" height="730" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-fountain-live.avif"><img class="l flow" style="--i:2;left:23.409%;top:48.258%;width:53.182%;height:37.879%" src="assets/brick-fountain-live.webp" width="702" height="500" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-fountain-us.avif"><img class="l" style="--i:2;left:34.697%;top:77.576%;width:30.606%;height:21.439%" src="assets/brick-fountain-us.webp" width="404" height="283" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-fountain-place.avif"><img class="l base" style="--i:0;left:0.000%;top:3.754%;width:100.000%;height:96.246%" src="assets/brick-fountain-place.webp" width="1320" height="1359" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-fountain-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:50.992%;width:100.000%;height:49.008%" src="assets/brick-fountain-shade.webp" width="1320" height="692" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-fountain-whole.avif"><img class="l" style="--i:1;left:0.000%;top:39.589%;width:100.000%;height:51.700%" src="assets/brick-fountain-whole.webp" width="1320" height="730" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-fountain-live.avif"><img class="l flow" style="--i:2;left:23.409%;top:45.113%;width:53.182%;height:35.411%" src="assets/brick-fountain-live.webp" width="702" height="500" loading="lazy" decoding="sync" alt=""></picture>
+      <div class="l move hers wave" style="--i:2;--w:14.545%;left:32.273%;top:73.513%;height:19.263%"><picture><source type="image/avif" srcset="assets/brick-fountain-hers.avif"><img src="assets/brick-fountain-hers.webp" width="768" height="272" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his wave" style="--i:2;--w:14.545%;left:53.182%;top:72.309%;height:20.467%"><picture><source type="image/avif" srcset="assets/brick-fountain-his.avif"><img src="assets/brick-fountain-his.webp" width="768" height="289" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-fountain" role="img" aria-label="ฉากตัวต่อ: เราสองคนยืนกลาง Fountain of Wealth น้ำตกลงมารอบวง">
       <!--stage wide-fountain-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-place.avif"><img class="l base" style="--i:0;left:0.000%;top:4.000%;width:100.000%;height:96.000%" src="assets/brick-wide-fountain-place.webp" width="1600" height="864" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-shade.avif"><img class="l fade" style="--i:2;left:19.500%;top:56.889%;width:69.812%;height:43.111%" src="assets/brick-wide-fountain-shade.webp" width="1117" height="388" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-whole.avif"><img class="l" style="--i:1;left:27.000%;top:42.333%;width:61.750%;height:55.333%" src="assets/brick-wide-fountain-whole.webp" width="988" height="498" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-live.avif"><img class="l flow" style="--i:2;left:42.938%;top:48.222%;width:29.875%;height:38.000%" src="assets/brick-wide-fountain-live.webp" width="478" height="342" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-us.avif"><img class="l" style="--i:2;left:49.250%;top:77.556%;width:17.250%;height:21.444%" src="assets/brick-wide-fountain-us.webp" width="276" height="193" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-place.avif"><img class="l base" style="--i:0;left:0.000%;top:3.734%;width:100.000%;height:96.266%" src="assets/brick-wide-fountain-place.webp" width="1600" height="928" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-shade.avif"><img class="l fade" style="--i:2;left:19.438%;top:48.859%;width:69.875%;height:51.141%" src="assets/brick-wide-fountain-shade.webp" width="1118" height="493" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-whole.avif"><img class="l" style="--i:1;left:27.000%;top:39.523%;width:61.750%;height:51.660%" src="assets/brick-wide-fountain-whole.webp" width="988" height="498" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-fountain-live.avif"><img class="l flow" style="--i:2;left:42.938%;top:45.021%;width:29.875%;height:35.477%" src="assets/brick-wide-fountain-live.webp" width="478" height="342" loading="lazy" decoding="sync" alt=""></picture>
+      <div class="l move hers wave" style="--i:2;--w:8.375%;left:47.812%;top:73.237%;height:19.502%"><picture><source type="image/avif" srcset="assets/brick-wide-fountain-hers.avif"><img src="assets/brick-wide-fountain-hers.webp" width="536" height="188" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his wave" style="--i:2;--w:8.375%;left:59.563%;top:72.095%;height:20.643%"><picture><source type="image/avif" srcset="assets/brick-wide-fountain-his.avif"><img src="assets/brick-wide-fountain-his.webp" width="536" height="199" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div>
   <dialog id="plan-fountain" aria-label="แผนช่วงFountain of Wealth">
@@ -533,7 +548,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
       </ul>
   </dialog>
 </section>
-<section class="scene t-eve" id="mrt" style="--top:0.064">
+<section class="scene t-eve" id="mrt" style="--top:0.059">
   <div class="cap">
     <p class="n">11 <span>จาก 11</span></p>
     <h3>MRT กลับสนามบิน</h3>
@@ -542,18 +557,18 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   </div>
   <div class="view"><div class="stage s-mrt" role="img" aria-label="ฉากตัวต่อ: เราสองคนใส่หน้ากากนั่งอยู่ในขบวนรถไฟ MRT บนทางยกระดับ">
       <!--stage mrt-->
-      <picture><source type="image/avif" srcset="assets/brick-mrt-place.avif"><img class="l base" style="--i:0;left:0.000%;top:6.364%;width:100.000%;height:93.636%" src="assets/brick-mrt-place.webp" width="1320" height="1236" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-mrt-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:15.909%;width:100.000%;height:82.273%" src="assets/brick-mrt-shade.webp" width="1320" height="1086" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-mrt-whole.avif"><img class="l" style="--i:1;left:0.000%;top:31.515%;width:100.000%;height:49.167%" src="assets/brick-mrt-whole.webp" width="1320" height="649" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-mrt-us.avif"><img class="l" style="--i:2;left:38.409%;top:42.424%;width:43.636%;height:21.667%" src="assets/brick-mrt-us.webp" width="576" height="286" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mrt-place.avif"><img class="l base" style="--i:0;left:0.000%;top:5.949%;width:100.000%;height:94.051%" src="assets/brick-mrt-place.webp" width="1320" height="1328" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mrt-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:14.731%;width:100.000%;height:82.436%" src="assets/brick-mrt-shade.webp" width="1320" height="1164" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mrt-whole.avif"><img class="l" style="--i:1;left:0.000%;top:29.462%;width:100.000%;height:45.963%" src="assets/brick-mrt-whole.webp" width="1320" height="649" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-mrt-us.avif"><img class="l" style="--i:2;left:38.409%;top:39.660%;width:43.636%;height:20.255%" src="assets/brick-mrt-us.webp" width="576" height="286" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div></div>
   <div class="stage wide s-mrt" role="img" aria-label="ฉากตัวต่อ: เราสองคนใส่หน้ากากนั่งอยู่ในขบวนรถไฟ MRT บนทางยกระดับ">
       <!--stage wide-mrt-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-place.avif"><img class="l base" style="--i:0;left:0.000%;top:6.333%;width:100.000%;height:93.667%" src="assets/brick-wide-mrt-place.webp" width="1600" height="843" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:24.556%;width:100.000%;height:73.556%" src="assets/brick-wide-mrt-shade.webp" width="1600" height="662" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-whole.avif"><img class="l" style="--i:1;left:40.000%;top:31.444%;width:60.000%;height:49.333%" src="assets/brick-wide-mrt-whole.webp" width="960" height="444" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-us.avif"><img class="l" style="--i:2;left:63.938%;top:42.333%;width:24.562%;height:21.778%" src="assets/brick-wide-mrt-us.webp" width="393" height="196" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-place.avif"><img class="l base" style="--i:0;left:0.000%;top:5.913%;width:100.000%;height:94.087%" src="assets/brick-wide-mrt-place.webp" width="1600" height="907" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-shade.avif"><img class="l fade" style="--i:2;left:0.000%;top:20.954%;width:100.000%;height:78.527%" src="assets/brick-wide-mrt-shade.webp" width="1600" height="757" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-whole.avif"><img class="l" style="--i:1;left:40.000%;top:29.357%;width:60.000%;height:46.058%" src="assets/brick-wide-mrt-whole.webp" width="960" height="444" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-mrt-us.avif"><img class="l" style="--i:2;left:63.938%;top:39.523%;width:24.562%;height:20.332%" src="assets/brick-wide-mrt-us.webp" width="393" height="196" loading="lazy" decoding="sync" alt=""></picture>
       <!--/stage-->
   </div>
   <dialog id="plan-mrt" aria-label="แผนช่วงMRT กลับสนามบิน">
@@ -569,35 +584,37 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   <div class="view"><div class="city"><picture><source type="image/avif" srcset="assets/brick-city.avif"><img src="assets/brick-city.webp" width="720" height="1040" loading="lazy" decoding="async" alt=""></picture><video src="assets/brick-city.mp4" width="720" height="1040" muted playsinline preload="none" aria-label="ฉากตัวต่อ: ทุกสถานที่ในทริปต่อรวมกันเป็นเมืองเดียว กล้องลดลงมาหาเราสองคนที่ยืนโบกมืออยู่ข้างหน้า"></video><canvas aria-hidden="true"></canvas><p class="drag">ลากซ้ายขวาเพื่อมองรอบๆ</p></div></div>
   <p class="say">วางทุกฐานต่อกัน ก็ได้สิงคโปร์ของเรา</p>
 </section>
-<section class="scene t-album" id="album" style="--top:0.117">
+<section class="scene t-album" id="album" style="--top:0.109">
   <div class="cap">
     <h2>รูปในมือถือ</h2>
     <p class="say">แตะรูปเพื่อดูใหญ่</p>
   </div>
   <div class="view"><div class="stage" role="group" aria-label="ฉากตัวต่อ: มือถือยักษ์ตั้งอยู่บนฐานสีเขียว บนจอมีรูปห้ารูปจากทริป เราสองคนยืนอยู่ข้างหน้า">
       <!--stage album-->
-      <picture><source type="image/avif" srcset="assets/brick-album-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.864%;width:100.000%;height:46.136%" src="assets/brick-album-place.webp" width="1320" height="609" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-album-shade.avif"><img class="l fade" style="--i:2;left:1.288%;top:54.394%;width:98.712%;height:45.606%" src="assets/brick-album-shade.webp" width="1303" height="602" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-album-whole.avif"><img class="l" style="--i:1;left:23.409%;top:11.667%;width:53.182%;height:63.864%" src="assets/brick-album-whole.webp" width="702" height="843" loading="lazy" decoding="sync" alt=""></picture>
-      <button class="l photo" type="button" data-photo="merlion" aria-label="หน้าเมอร์ไลออน" style="--i:2;--k:1;left:31.667%;top:33.561%;width:18.182%;height:17.879%"><picture><source type="image/avif" srcset="assets/brick-album-p1.avif"><img src="assets/brick-album-p1.webp" width="240" height="236" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="rice" aria-label="ข้าวมันไก่" style="--i:2;--k:2;left:50.152%;top:33.561%;width:18.182%;height:17.879%"><picture><source type="image/avif" srcset="assets/brick-album-p2.avif"><img src="assets/brick-album-p2.webp" width="240" height="236" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="supertree" aria-label="หน้า Supertree" style="--i:2;--k:3;left:31.667%;top:51.591%;width:18.182%;height:17.803%"><picture><source type="image/avif" srcset="assets/brick-album-p3.avif"><img src="assets/brick-album-p3.webp" width="240" height="235" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="coffee" aria-label="กาแฟหน้ามัสยิดสุลต่าน" style="--i:2;--k:4;left:50.152%;top:51.591%;width:18.182%;height:17.803%"><picture><source type="image/avif" srcset="assets/brick-album-p4.avif"><img src="assets/brick-album-p4.webp" width="240" height="235" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="both" aria-label="เราสองคนหน้าน้ำพุ" style="--i:2;--k:5;left:31.591%;top:14.318%;width:36.818%;height:19.091%"><picture><source type="image/avif" srcset="assets/brick-album-p5.avif"><img src="assets/brick-album-p5.webp" width="486" height="252" loading="lazy" decoding="sync" alt=""></picture></button>
-      <picture><source type="image/avif" srcset="assets/brick-album-us.avif"><img class="l" style="--i:2;left:35.303%;top:77.576%;width:29.394%;height:21.742%" src="assets/brick-album-us.webp" width="388" height="287" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-album-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.354%;width:100.000%;height:49.646%" src="assets/brick-album-place.webp" width="1320" height="701" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-album-shade.avif"><img class="l fade" style="--i:2;left:1.288%;top:50.850%;width:98.712%;height:49.150%" src="assets/brick-album-shade.webp" width="1303" height="694" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-album-whole.avif"><img class="l" style="--i:1;left:23.409%;top:10.907%;width:53.182%;height:59.703%" src="assets/brick-album-whole.webp" width="702" height="843" loading="lazy" decoding="sync" alt=""></picture>
+      <button class="l photo" type="button" data-photo="merlion" aria-label="หน้าเมอร์ไลออน" style="--i:2;--k:1;left:31.667%;top:31.374%;width:18.182%;height:16.714%"><picture><source type="image/avif" srcset="assets/brick-album-p1.avif"><img src="assets/brick-album-p1.webp" width="240" height="236" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="rice" aria-label="ข้าวมันไก่" style="--i:2;--k:2;left:50.152%;top:31.374%;width:18.182%;height:16.714%"><picture><source type="image/avif" srcset="assets/brick-album-p2.avif"><img src="assets/brick-album-p2.webp" width="240" height="236" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="supertree" aria-label="หน้า Supertree" style="--i:2;--k:3;left:31.667%;top:48.229%;width:18.182%;height:16.643%"><picture><source type="image/avif" srcset="assets/brick-album-p3.avif"><img src="assets/brick-album-p3.webp" width="240" height="235" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="coffee" aria-label="กาแฟหน้ามัสยิดสุลต่าน" style="--i:2;--k:4;left:50.152%;top:48.229%;width:18.182%;height:16.643%"><picture><source type="image/avif" srcset="assets/brick-album-p4.avif"><img src="assets/brick-album-p4.webp" width="240" height="235" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="both" aria-label="เราสองคนหน้าน้ำพุ" style="--i:2;--k:5;left:31.591%;top:13.385%;width:36.818%;height:17.847%"><picture><source type="image/avif" srcset="assets/brick-album-p5.avif"><img src="assets/brick-album-p5.webp" width="486" height="252" loading="lazy" decoding="sync" alt=""></picture></button>
+      <div class="l move hers peek" style="--i:2;--w:13.182%;left:34.697%;top:73.229%;height:19.972%"><picture><source type="image/avif" srcset="assets/brick-album-hers.avif"><img src="assets/brick-album-hers.webp" width="696" height="282" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his peek" style="--i:2;--w:13.561%;left:51.364%;top:72.309%;height:20.892%"><picture><source type="image/avif" srcset="assets/brick-album-his.avif"><img src="assets/brick-album-his.webp" width="716" height="295" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div></div>
   <div class="stage wide" role="group" aria-label="ฉากตัวต่อ: มือถือยักษ์ตั้งอยู่บนฐานสีเขียว บนจอมีรูปห้ารูปจากทริป เราสองคนยืนอยู่ข้างหน้า">
       <!--stage wide-album-->
-      <picture><source type="image/avif" srcset="assets/brick-wide-album-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.889%;width:100.000%;height:46.111%" src="assets/brick-wide-album-place.webp" width="1600" height="415" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-album-shade.avif"><img class="l fade" style="--i:2;left:2.875%;top:54.556%;width:97.125%;height:45.444%" src="assets/brick-wide-album-shade.webp" width="1554" height="409" loading="lazy" decoding="sync" alt=""></picture>
-      <picture><source type="image/avif" srcset="assets/brick-wide-album-whole.avif"><img class="l" style="--i:1;left:45.188%;top:11.667%;width:29.938%;height:63.889%" src="assets/brick-wide-album-whole.webp" width="479" height="575" loading="lazy" decoding="sync" alt=""></picture>
-      <button class="l photo" type="button" data-photo="merlion" aria-label="หน้าเมอร์ไลออน" style="--i:2;--k:1;left:49.750%;top:33.556%;width:10.312%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p1.avif"><img src="assets/brick-wide-album-p1.webp" width="165" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="rice" aria-label="ข้าวมันไก่" style="--i:2;--k:2;left:60.125%;top:33.556%;width:10.313%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p2.avif"><img src="assets/brick-wide-album-p2.webp" width="165" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="supertree" aria-label="หน้า Supertree" style="--i:2;--k:3;left:49.750%;top:51.556%;width:10.250%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p3.avif"><img src="assets/brick-wide-album-p3.webp" width="164" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="coffee" aria-label="กาแฟหน้ามัสยิดสุลต่าน" style="--i:2;--k:4;left:60.125%;top:51.556%;width:10.250%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p4.avif"><img src="assets/brick-wide-album-p4.webp" width="164" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
-      <button class="l photo" type="button" data-photo="both" aria-label="เราสองคนหน้าน้ำพุ" style="--i:2;--k:5;left:49.750%;top:14.333%;width:20.687%;height:19.111%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p5.avif"><img src="assets/brick-wide-album-p5.webp" width="331" height="172" loading="lazy" decoding="sync" alt=""></picture></button>
-      <picture><source type="image/avif" srcset="assets/brick-wide-album-us.avif"><img class="l" style="--i:2;left:49.625%;top:77.556%;width:16.562%;height:21.778%" src="assets/brick-wide-album-us.webp" width="265" height="196" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-album-place.avif"><img class="l base" style="--i:0;left:0.000%;top:50.311%;width:100.000%;height:49.689%" src="assets/brick-wide-album-place.webp" width="1600" height="479" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-album-shade.avif"><img class="l fade" style="--i:2;left:2.875%;top:50.934%;width:97.125%;height:49.066%" src="assets/brick-wide-album-shade.webp" width="1554" height="473" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-album-whole.avif"><img class="l" style="--i:1;left:45.188%;top:10.892%;width:29.938%;height:59.647%" src="assets/brick-wide-album-whole.webp" width="479" height="575" loading="lazy" decoding="sync" alt=""></picture>
+      <button class="l photo" type="button" data-photo="merlion" aria-label="หน้าเมอร์ไลออน" style="--i:2;--k:1;left:49.750%;top:31.328%;width:10.312%;height:16.701%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p1.avif"><img src="assets/brick-wide-album-p1.webp" width="165" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="rice" aria-label="ข้าวมันไก่" style="--i:2;--k:2;left:60.125%;top:31.328%;width:10.313%;height:16.701%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p2.avif"><img src="assets/brick-wide-album-p2.webp" width="165" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="supertree" aria-label="หน้า Supertree" style="--i:2;--k:3;left:49.750%;top:48.133%;width:10.250%;height:16.701%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p3.avif"><img src="assets/brick-wide-album-p3.webp" width="164" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="coffee" aria-label="กาแฟหน้ามัสยิดสุลต่าน" style="--i:2;--k:4;left:60.125%;top:48.133%;width:10.250%;height:16.701%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p4.avif"><img src="assets/brick-wide-album-p4.webp" width="164" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="both" aria-label="เราสองคนหน้าน้ำพุ" style="--i:2;--k:5;left:49.750%;top:13.382%;width:20.687%;height:17.842%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p5.avif"><img src="assets/brick-wide-album-p5.webp" width="331" height="172" loading="lazy" decoding="sync" alt=""></picture></button>
+      <div class="l move hers peek" style="--i:2;--w:7.562%;left:49.188%;top:73.029%;height:20.124%"><picture><source type="image/avif" srcset="assets/brick-wide-album-hers.avif"><img src="assets/brick-wide-album-hers.webp" width="484" height="194" loading="lazy" decoding="sync" alt=""></picture></div>
+      <div class="l move his peek" style="--i:2;--w:7.812%;left:58.563%;top:72.095%;height:21.058%"><picture><source type="image/avif" srcset="assets/brick-wide-album-his.avif"><img src="assets/brick-wide-album-his.webp" width="500" height="203" loading="lazy" decoding="sync" alt=""></picture></div>
       <!--/stage-->
   </div>
   <dialog class="shot" id="shot" aria-label="รูปจากทริป">
