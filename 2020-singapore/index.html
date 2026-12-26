@@ -44,7 +44,7 @@ nav a[aria-current] { background:#8F120B }
 .view { flex:1; min-height:0; position:relative; container-type:size }
 .stage { position:absolute; bottom:0; left:50%; translate:-50% 0; aspect-ratio:1; width:max(100cqw,min(100cqh/(1 - var(--top,.15)),var(--fit,165cqw))) }
 .l,.lit { position:absolute }
-#dome { --fit:130cqw } #sands { --fit:155cqw }               /* wide landmarks stay whole */
+#dome { --fit:130cqw } #sands { --fit:155cqw } #album { --fit:186cqw }               /* wide landmarks stay whole, the narrow phone may grow */
 .wide { display:none }
 .js .l { transform:translateY(-100vh) } .js .on .l { transform:none; transition:transform .75s var(--snap) } .js .on .l[style*="--i:2"] { transition-delay:.45s }
 .js .stage .l.base { transform:none }
@@ -86,6 +86,11 @@ nav a[aria-current] { background:#8F120B }
 .day h2 { font-size:clamp(2.4rem,11vw,5rem); line-height:1.1; white-space:nowrap }
 .day b { font-weight:500 } .day + .cap { padding-top:6px }
 
+/* the last scene: his phone as a landmark. The pictures on it land one by one and open when touched */
+.photo { padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent } .photo img { width:100%; height:100% }
+.js .on .photo { transition-delay:calc(.45s + var(--k)*.16s)!important } .js .on .photo ~ picture .l { transition-delay:1.35s!important }
+.cap h2 { grid-column:1/-1; font-size:clamp(1.75rem,7.4vw,3.6rem); line-height:1.2 }
+
 /* the plan of a stop, for whoever wants it */
 dialog { position:fixed; inset:auto 0 0; width:100%; max-width:560px; max-height:82svh; margin:0 auto; padding:0 20px 28px; border:0; border-radius:14px 14px 0 0; background:#fff; --ink:#14233A; --sub:#33465F; --line:rgba(20,35,58,.2); color:#14233A; overscroll-behavior:contain }
 dialog::backdrop { background:rgba(10,16,34,.55) }
@@ -93,6 +98,7 @@ dialog[open] { animation:up .3s cubic-bezier(.22,1,.36,1) } @keyframes up { from
 dialog form { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0 8px; background:#fff }
 dialog h4 { font-size:1.35rem; font-weight:600; line-height:1.3 }
 dialog form button { flex:none; width:44px; height:44px; display:grid; place-items:center; color:inherit; background:none; border:0; cursor:pointer } dialog form svg { width:26px; height:26px }
+.shot { padding:0 12px 16px } .shot form { justify-content:end; padding:8px 0 } .shot img { width:auto; max-width:100%; height:auto; max-height:calc(82svh - 80px); margin:auto; border-radius:4px }
 .rows { list-style:none; padding:0; margin-top:1.250rem; max-width:640px }
 .rows li { display:grid; grid-template-columns:1fr 48px; gap:0 12px; padding:.8rem 0; border-top:1px solid var(--line) }
 .rows li:has(time:empty) { border-top:0; padding-top:0 }
@@ -111,22 +117,17 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
 /* --sky and --low: behind the scene, top and horizon */
 .t-night { --sky:#111A3E; --low:#3A4A86 } .t-gold { --sky:#5C9ADC; --low:#FFDDB0 } .t-day { --sky:#6FBAEE; --low:#D6EEFA } .t-day2 { --sky:#7DBCEA; --low:#FFE3BC }
 .t-dusk { --sky:#171A48; --low:#6A4FA0 } .t-night2 { --sky:#0F1740; --low:#3E4F94 }
-.t-day3 { --sky:#6CB4EA; --low:#D6EEFA } .t-day3b { --sky:#76BEEF; --low:#DDF2E4 } .t-day3c { --sky:#72BDEE; --low:#FFF0CF } .t-day3d { --sky:#74BDEC; --low:#DDF1F8 } .t-eve { --sky:#93B7E2; --low:#FFD3A8 }
+.t-day3 { --sky:#6CB4EA; --low:#D6EEFA } .t-day3b { --sky:#76BEEF; --low:#DDF2E4 } .t-day3c { --sky:#72BDEE; --low:#FFF0CF } .t-day3d { --sky:#74BDEC; --low:#DDF1F8 } .t-album { --sky:#8DB8E4; --low:#FFDDB0 } .t-eve { --sky:#93B7E2; --low:#FFD3A8 }
 .t-night,.t-dusk,.t-night2 { --ink:#fff; --sub:#D5DCF2; color:#fff }
 
-.end { text-align:center; padding:72px 0 14px; background:linear-gradient(#FFC9A3,#FFF0D6 60%,#fff) }
+.end { text-align:center; padding:72px 0 14px; background:linear-gradient(#FFC9A3,#FFE3BC 60%) }
 .end h2 { font-size:clamp(1.6rem,7.4vw,3.4rem) }
 .end .view { margin:.6rem 0 } .city { position:relative; margin:auto; aspect-ratio:720/1040; width:min(100cqw,100cqh*720/1040); background:linear-gradient(#5BA9E6,#FFE3BC 73%) }
 .city video,.city img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }          /* the picture is the first one of the clip, for as long as it is not there */
 .city canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; pointer-events:none; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; transition:opacity .25s } .city canvas:active { cursor:grabbing }
 .city.free canvas { opacity:1; pointer-events:auto } .city.free video,.city.free img { visibility:hidden; transition:visibility 0s .25s }
 .drag { position:absolute; left:50%; bottom:14px; translate:-50% 0; padding:.35rem .9rem; border-radius:4px; background:#14233A; color:#fff; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .3s } .city.free:not(.seen) .drag { opacity:1 }
-.end .say,.album .say { text-wrap:balance; margin:0 auto; padding:0 20px }
-.album { background:#fff; min-height:100%; padding:84px 20px 3rem; text-align:center }
-.album ul { list-style:none; padding:0; margin:1.500rem auto; max-width:620px; display:grid; grid-template-columns:1fr 1fr; gap:14px }
-.js .album li { transform:translateY(-100vh) } .js .album.on li { transform:none; transition:transform .7s calc(var(--k)*.18s) var(--snap) } .album { overflow:clip }
-.album li { rotate:-2deg } .album li:nth-child(2n) { rotate:1.8deg } .album li:nth-child(3) { rotate:1.2deg } .album li:last-child { grid-column:1/-1; rotate:-.8deg }
-.album img { width:100%; height:auto; border:8px solid #fff; border-bottom-width:26px; border-radius:3px; box-shadow:0 1px 3px rgba(10,20,40,.3),0 10px 24px rgba(10,20,40,.18) }
+.end .say { text-wrap:balance; margin:0 auto; padding:0 20px }
 .facts { word-break:keep-all; background:#7DB35A; min-height:100%; padding:84px 20px 5rem; --line:rgba(20,35,58,.35) }
 .facts > * { max-width:760px; margin-inline:auto }
 .facts dl div { display:grid; grid-template-columns:5.500rem 1fr; gap:12px; padding:.9rem 0; border-top:1px solid var(--line) }
@@ -137,24 +138,22 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
 .toast.on { opacity:1 }
 
 /* a short phone: the words give way so the picture keeps its place */
-@media (max-height:640px) and (max-aspect-ratio:6/5) { nav { top:10px; height:42px } .day,.cap { padding-top:60px } .day + .cap { padding-top:0 } .day span { display:none } .day h2 { font-size:1.9rem } .cap h3 { margin-top:0 } .cap .say { font-size:1rem; line-height:1.4; margin:0 } .hero h1 { padding-top:72px } }
+@media (max-height:640px) and (max-aspect-ratio:6/5) { nav { top:10px; height:42px } .day,.cap { padding-top:60px } .day + .cap { padding-top:0 } .day span { display:none } .day h2 { font-size:1.9rem } .cap h3,.cap h2 { margin-top:0 } .cap .say { font-size:1rem; line-height:1.4; margin:0 } .hero h1 { padding-top:72px } }
 /* wide pictures: the sky and the ground fill the screen, the subject stands right of the middle and the words left */
 @media (min-aspect-ratio:6/5) {
   .hero { align-items:start; text-align:left; --side:max(24px,calc(50vw - 540px)) } .hero h1,.hero > p { padding-inline:var(--side) } .hero .go { margin-left:var(--side) }
   .view .stage { display:none } .hero > picture { display:block; position:absolute; inset:0 } .hero > picture img { width:100%; height:100%; object-fit:cover; object-position:50% 100% }
   .scene .view { display:none } .scene .wide { display:block; aspect-ratio:16/9; width:max(100%,calc(100svh*16/9)); left:auto; right:0; translate:var(--slide) 0; --slide:calc((max(100vw,100svh*16/9) - 100vw)*.85) }
   .cap,.day { width:min(40vw,600px); margin-left:max(24px,calc(50vw - 860px)); padding:0 } .cap { display:block; padding-top:22svh } .cap .plan { margin-top:.9rem }
-  .cap h3 { font-size:clamp(1.5rem,min(4vw,9svh),3.6rem) }
+  .cap h3,.cap h2 { font-size:clamp(1.5rem,min(4vw,9svh),3.6rem) }
   .day { padding-top:max(72px,12svh) } .day h2 { font-size:clamp(1.8rem,8svh,3.2rem) } .day + .cap { padding-top:4svh }
   dialog { inset:0; margin:auto; border-radius:10px; height:max-content }
 }
 @media (min-aspect-ratio:6/5) and (min-height:560px) {
   html { font-size:clamp(16px,1.6vw,20px) } nav { height:52px } .end { padding-top:84px }
-  .album ul { max-width:1120px; grid-template-columns:repeat(4,1fr) 1.6fr; align-items:center; gap:18px }
-  .album li:last-child { grid-column:auto }
 }
 /* a phone on its side */
-@media (min-aspect-ratio:6/5) and (max-height:559px) { nav { top:9px; height:40px } .hero h1 { font-size:2rem } .day { padding-top:56px } .day span { display:none } .cap { padding-top:64px } .day + .cap { padding-top:0 } .cap h3 { font-size:1.35rem } .cap .say { font-size:1rem; line-height:1.4 } .cap .plan { margin-top:.4rem } .end { padding:52px 0 6px } .end h2 { font-size:1.2rem } .end .view { margin:.2rem 0 } .end > .say { font-size:1rem } }
+@media (min-aspect-ratio:6/5) and (max-height:559px) { nav { top:9px; height:40px } .hero h1 { font-size:2rem } .day { padding-top:56px } .day span { display:none } .cap { padding-top:64px } .day + .cap { padding-top:0 } .cap h3,.cap h2 { font-size:1.35rem } .cap .say { font-size:1rem; line-height:1.4 } .cap .plan { margin-top:.4rem } .end { padding:52px 0 6px } .end h2 { font-size:1.2rem } .end .view { margin:.2rem 0 } .end > .say { font-size:1rem } }
 /* a tablet held upright */
 @media (min-width:600px) and (max-aspect-ratio:6/5) {
   html { font-size:20px }
@@ -566,9 +565,41 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   <div class="view"><div class="city"><picture><source type="image/avif" srcset="assets/brick-city.avif"><img src="assets/brick-city.webp" width="720" height="1040" loading="lazy" decoding="async" alt=""></picture><video src="assets/brick-city.mp4" width="720" height="1040" muted playsinline preload="none" aria-label="ฉากตัวต่อ: ทุกสถานที่ในทริปต่อรวมกันเป็นเมืองเดียว กล้องลดลงมาหาเราสองคนที่ยืนโบกมืออยู่ข้างหน้า"></video><canvas aria-hidden="true"></canvas><p class="drag">ลากซ้ายขวาเพื่อมองรอบๆ</p></div></div>
   <p class="say">วางทุกฐานต่อกัน ก็ได้สิงคโปร์ของเรา</p>
 </section>
-<section class="album" aria-label="รูปในมือถือ">
-  <h2>รูปในมือถือ</h2>
-  <ul><li style="--k:0"><picture><source type="image/avif" srcset="assets/photo-merlion.avif"><img src="assets/photo-merlion.webp" width="600" height="750" loading="lazy" decoding="async" alt="หน้าเมอร์ไลออน"></picture></li><li style="--k:1"><picture><source type="image/avif" srcset="assets/photo-rice.avif"><img src="assets/photo-rice.webp" width="600" height="750" loading="lazy" decoding="async" alt="ข้าวมันไก่"></picture></li><li style="--k:2"><picture><source type="image/avif" srcset="assets/photo-supertree.avif"><img src="assets/photo-supertree.webp" width="600" height="750" loading="lazy" decoding="async" alt="หน้า Supertree"></picture></li><li style="--k:3"><picture><source type="image/avif" srcset="assets/photo-coffee.avif"><img src="assets/photo-coffee.webp" width="600" height="750" loading="lazy" decoding="async" alt="กาแฟหน้ามัสยิดสุลต่าน"></picture></li><li style="--k:4"><picture><source type="image/avif" srcset="assets/photo-both.avif"><img src="assets/photo-both.webp" width="600" height="750" loading="lazy" decoding="async" alt="เราสองคนหน้าน้ำพุ"></picture></li></ul>
+<section class="scene t-album" id="album" style="--top:0.117">
+  <div class="cap">
+    <h2>รูปในมือถือ</h2>
+    <p class="say">แตะรูปเพื่อดูใหญ่</p>
+  </div>
+  <div class="view"><div class="stage" role="group" aria-label="ฉากตัวต่อ: มือถือยักษ์ตั้งอยู่บนฐานสีเขียว บนจอมีรูปห้ารูปจากทริป เราสองคนยืนอยู่ข้างหน้า">
+      <!--stage album-->
+      <picture><source type="image/avif" srcset="assets/brick-album-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.864%;width:100.000%;height:46.136%" src="assets/brick-album-place.webp" width="1320" height="609" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-album-shade.avif"><img class="l fade" style="--i:2;left:1.288%;top:54.394%;width:98.712%;height:45.606%" src="assets/brick-album-shade.webp" width="1303" height="602" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-album-whole.avif"><img class="l" style="--i:1;left:23.409%;top:11.667%;width:53.182%;height:63.864%" src="assets/brick-album-whole.webp" width="702" height="843" loading="lazy" decoding="sync" alt=""></picture>
+      <button class="l photo" type="button" data-photo="merlion" aria-label="หน้าเมอร์ไลออน" style="--i:2;--k:1;left:31.667%;top:33.561%;width:18.182%;height:17.879%"><picture><source type="image/avif" srcset="assets/brick-album-p1.avif"><img src="assets/brick-album-p1.webp" width="240" height="236" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="rice" aria-label="ข้าวมันไก่" style="--i:2;--k:2;left:50.152%;top:33.561%;width:18.182%;height:17.879%"><picture><source type="image/avif" srcset="assets/brick-album-p2.avif"><img src="assets/brick-album-p2.webp" width="240" height="236" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="supertree" aria-label="หน้า Supertree" style="--i:2;--k:3;left:31.667%;top:51.591%;width:18.182%;height:17.803%"><picture><source type="image/avif" srcset="assets/brick-album-p3.avif"><img src="assets/brick-album-p3.webp" width="240" height="235" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="coffee" aria-label="กาแฟหน้ามัสยิดสุลต่าน" style="--i:2;--k:4;left:50.152%;top:51.591%;width:18.182%;height:17.803%"><picture><source type="image/avif" srcset="assets/brick-album-p4.avif"><img src="assets/brick-album-p4.webp" width="240" height="235" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="both" aria-label="เราสองคนหน้าน้ำพุ" style="--i:2;--k:5;left:31.591%;top:14.318%;width:36.818%;height:19.091%"><picture><source type="image/avif" srcset="assets/brick-album-p5.avif"><img src="assets/brick-album-p5.webp" width="486" height="252" loading="lazy" decoding="sync" alt=""></picture></button>
+      <picture><source type="image/avif" srcset="assets/brick-album-us.avif"><img class="l" style="--i:2;left:35.303%;top:77.576%;width:29.394%;height:21.742%" src="assets/brick-album-us.webp" width="388" height="287" loading="lazy" decoding="sync" alt=""></picture>
+      <!--/stage-->
+  </div></div>
+  <div class="stage wide" role="group" aria-label="ฉากตัวต่อ: มือถือยักษ์ตั้งอยู่บนฐานสีเขียว บนจอมีรูปห้ารูปจากทริป เราสองคนยืนอยู่ข้างหน้า">
+      <!--stage wide-album-->
+      <picture><source type="image/avif" srcset="assets/brick-wide-album-place.avif"><img class="l base" style="--i:0;left:0.000%;top:53.889%;width:100.000%;height:46.111%" src="assets/brick-wide-album-place.webp" width="1600" height="415" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-album-shade.avif"><img class="l fade" style="--i:2;left:2.875%;top:54.556%;width:97.125%;height:45.444%" src="assets/brick-wide-album-shade.webp" width="1554" height="409" loading="lazy" decoding="sync" alt=""></picture>
+      <picture><source type="image/avif" srcset="assets/brick-wide-album-whole.avif"><img class="l" style="--i:1;left:45.188%;top:11.667%;width:29.938%;height:63.889%" src="assets/brick-wide-album-whole.webp" width="479" height="575" loading="lazy" decoding="sync" alt=""></picture>
+      <button class="l photo" type="button" data-photo="merlion" aria-label="หน้าเมอร์ไลออน" style="--i:2;--k:1;left:49.750%;top:33.556%;width:10.312%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p1.avif"><img src="assets/brick-wide-album-p1.webp" width="165" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="rice" aria-label="ข้าวมันไก่" style="--i:2;--k:2;left:60.125%;top:33.556%;width:10.313%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p2.avif"><img src="assets/brick-wide-album-p2.webp" width="165" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="supertree" aria-label="หน้า Supertree" style="--i:2;--k:3;left:49.750%;top:51.556%;width:10.250%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p3.avif"><img src="assets/brick-wide-album-p3.webp" width="164" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="coffee" aria-label="กาแฟหน้ามัสยิดสุลต่าน" style="--i:2;--k:4;left:60.125%;top:51.556%;width:10.250%;height:17.889%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p4.avif"><img src="assets/brick-wide-album-p4.webp" width="164" height="161" loading="lazy" decoding="sync" alt=""></picture></button>
+      <button class="l photo" type="button" data-photo="both" aria-label="เราสองคนหน้าน้ำพุ" style="--i:2;--k:5;left:49.750%;top:14.333%;width:20.687%;height:19.111%"><picture><source type="image/avif" srcset="assets/brick-wide-album-p5.avif"><img src="assets/brick-wide-album-p5.webp" width="331" height="172" loading="lazy" decoding="sync" alt=""></picture></button>
+      <picture><source type="image/avif" srcset="assets/brick-wide-album-us.avif"><img class="l" style="--i:2;left:49.625%;top:77.556%;width:16.562%;height:21.778%" src="assets/brick-wide-album-us.webp" width="265" height="196" loading="lazy" decoding="sync" alt=""></picture>
+      <!--/stage-->
+  </div>
+  <dialog class="shot" id="shot" aria-label="รูปจากทริป">
+    <form method="dialog"><button aria-label="ปิด"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <picture><source type="image/avif"><img width="600" height="750" alt=""></picture>
+  </dialog>
 </section>
 <section class="facts" id="facts">
   <h2>ข้อมูลทริป</h2>
@@ -600,7 +631,6 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
     watch(scenes, { threshold: .55 }, (s, most) => most && build(s));
     addEventListener('resize', () => scenes.forEach(s => s.querySelector('.stage.on') && build(s, true)));
   }
-  watch([document.querySelector('.album')], { rootMargin: '0px 0px -40%' }, (a, seen) => seen && a.classList.add('on'));
   // A mouse wheel moves far less than a screen, so the browser would snap it back every time: one notch, or one push on a trackpad, is one place. Inside a place taller than the screen the wheel is left alone.
   const places = [...document.querySelectorAll('section')]; let goal = -1, began = 0, heard = 0, force = 0;
   main.addEventListener('wheel', e => {
@@ -633,6 +663,7 @@ svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; s
   const toast = document.querySelector('.toast'); let t;
   document.addEventListener('click', async e => {
     const plan = e.target.closest('[data-plan]'); if (plan) return document.getElementById(plan.dataset.plan).showModal();
+    const pic = e.target.closest('[data-photo]'); if (pic) { const d = document.querySelector('#shot'), [s, i] = d.querySelectorAll('source,img'), f = 'assets/photo-' + pic.dataset.photo; if (!i.src.includes(f)) { i.removeAttribute('src'); s.srcset = f + '.avif'; i.src = f + '.webp'; i.alt = pic.getAttribute('aria-label'); } return d.showModal(); }
     if (e.target.matches('dialog')) return e.target.close();
     const b = e.target.closest('[data-copy]'); if (!b) return;
     let ok = true; try { await navigator.clipboard.writeText(b.dataset.copy); } catch { ok = false; }
