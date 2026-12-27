@@ -230,6 +230,7 @@ body {
   display: grid;
   isolation: isolate;
   --space: clamp(1rem, 2.8vw, 3.25rem);
+  inline-size: 100%;
   min-block-size: auto;
   max-inline-size: 1480px;
   margin-inline: auto;
@@ -756,6 +757,7 @@ body {
    QUIET TIME SCRUBBER BAND (stage-aligned ticks synced 1:1 with map & clock)
    ========================================================= */
 .time-rail {
+  inline-size: 100%;
   max-inline-size: 1480px;
   margin-inline: auto;
   padding: 0.25rem clamp(1rem, 2.8vw, 3.25rem) clamp(1.75rem, 3.5vw, 3rem);
@@ -974,6 +976,7 @@ input[type="range"].time-slider:focus-visible {
    ("Lift one part to life size. Show it working. Return it changed.")
    ========================================================= */
 .horizon-band {
+  inline-size: 100%;
   max-inline-size: 1480px;
   margin-inline: auto;
   padding: 0 clamp(1rem, 2.8vw, 3.25rem) clamp(2.5rem, 5vw, 4.5rem);
