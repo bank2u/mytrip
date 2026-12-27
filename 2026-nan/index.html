@@ -239,7 +239,7 @@ body {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto auto auto auto;
   grid-template-areas:
-    "menu menu"
+    "brand tabs"
     "title title"
     "context action"
     "work work";
@@ -255,23 +255,15 @@ body {
 }
 
 /* Top edge: quiet navigation + camera zoom selection */
-.ts-model-table > .menu {
-  grid-area: menu;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem 1.4rem;
-  font-weight: 500;
-  letter-spacing: normal;
-  font-size: 1rem;
-  line-height: 1.25;
-}
 .brand-group {
+  grid-area: brand;
+  align-self: center;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.45rem 1rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 .brand-home {
   font-family: var(--font-display);
@@ -302,6 +294,9 @@ body {
 }
 
 .view-tabs {
+  grid-area: tabs;
+  justify-self: end;
+  align-self: center;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -983,7 +978,12 @@ input[type="range"].time-slider:focus-visible {
   margin-inline: auto;
   padding: 0 clamp(1rem, 2.8vw, 3.25rem) clamp(2.5rem, 5vw, 4.5rem);
 }
+.play-short,
+.reset-short {
+  display: none;
+}
 .vignette-trigger {
+  position: relative;
   appearance: none;
   display: block;
   inline-size: 100%;
@@ -995,6 +995,9 @@ input[type="range"].time-slider:focus-visible {
   border-radius: 2px;
   overflow: hidden;
   box-shadow: inset 0 0 0 1px var(--line);
+}
+.hor-km-mobile {
+  display: none;
 }
 .horizon-svg {
   inline-size: 100%;
@@ -1095,68 +1098,182 @@ input[type="range"].time-slider:focus-visible {
 }
 
 /* =========================================================
-   RESPONSIVE: Phone & Tablet ("turn the plan upright")
+   RESPONSIVE: Mobile Highlight Stack (Desktop > 760px untouched)
+   Countdown -> Map -> Character Distance above the fold
    ========================================================= */
 @media (max-width: 760px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  .horizon-band {
+    display: contents;
+  }
   .ts-model-table {
-    grid-template-columns: minmax(0, 1fr);
+    order: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto auto auto auto;
     grid-template-areas:
-      "menu"
-      "title"
-      "context"
-      "action"
-      "work";
-    padding: 0.7rem 0.95rem 0.85rem;
-    gap: 0.55rem;
+      "brand action"
+      "title title"
+      "context context"
+      "tabs tabs"
+      "work work";
+    padding: 0.45rem 0.85rem 0.5rem;
+    gap: 0.28rem 0.5rem;
+    align-items: center;
   }
-  .ts-model-table > .menu {
-    gap: 0.2rem 0.9rem;
+  .brand-group {
+    gap: 0.2rem 0.55rem;
+  }
+  .brand-home {
+    font-size: 1.0625rem;
+  }
+  .live-status {
+    font-size: 0.8125rem;
+    gap: 0.3rem;
+  }
+  .ts-model-table > .action {
+    justify-self: end;
+    align-self: center;
+    padding-block-end: 0;
+    gap: 0.35rem 0.6rem;
+    flex-wrap: nowrap;
+  }
+  .play-full,
+  .reset-full {
+    display: none;
+  }
+  .play-short,
+  .reset-short {
+    display: inline;
+  }
+  .ts-btn-face {
+    min-block-size: 2.35rem;
+    padding: 0.42em 0.85em;
+    font-size: 0.875rem;
+    gap: 0.35rem;
+    clip-path: polygon(.45em 0, 100% 0, 100% calc(100% - .45em), calc(100% - .45em) 100%, 0 100%, 0 .45em);
+  }
+  .reset-link {
+    font-size: 0.8125rem;
+    min-block-size: 36px;
+    white-space: nowrap;
+  }
+  .ts-model-table > .title {
+    padding-block: 0.1rem 0;
+  }
+  .cd-digits {
+    font-size: clamp(2.35rem, 12.2vw, 3.6rem);
+    gap: clamp(0.38rem, 2.8vw, 0.95rem);
+  }
+  .cd-u {
+    font-size: 0.78125rem;
+  }
+  .ts-model-table > .context {
+    padding-block-end: 0.05rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+  .context-km {
+    font-weight: 500;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  #context-line {
+    display: none;
   }
   .view-tabs {
     inline-size: 100%;
+    justify-self: stretch;
     justify-content: space-between;
-    gap: 0.1rem 0.5rem;
+    gap: 0.1rem 0.4rem;
     border-block-start: 1px solid var(--line);
-    padding-block-start: 0.15rem;
+    margin-block-end: -0.28rem;
   }
   .view-tab {
-    font-size: 0.9375rem;
-  }
-  .cd-digits {
-    font-size: clamp(2.5rem, 12.6vw, 4.2rem);
-    gap: clamp(0.45rem, 3.2vw, 1.1rem);
-  }
-  .cd-u {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
+    min-block-size: 38px;
+    padding: 0.3rem 0.1rem;
   }
   .ts-model-table > .work {
-    block-size: clamp(320px, 46svh, 440px);
-  }
-  .ts-model-table > .action {
-    justify-self: start;
-    justify-content: flex-start;
-    padding-block-end: 0.15rem;
-    gap: 0.65rem 1.2rem;
+    block-size: clamp(248px, 39.5svh, 330px);
   }
   .map-note-br,
   .map-note-tr {
     display: none;
   }
   .map-note-tl {
-    inset-block-start: 0.65rem;
-    inset-inline-start: 0.75rem;
+    inset-block-start: 0.55rem;
+    inset-inline-start: 0.65rem;
     max-inline-size: 44%;
   }
   .map-clock {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .hud-preview-tag {
+    display: none;
   }
   .map-where {
-    font-size: 0.8125rem;
+    font-size: 0.78125rem;
   }
-  .time-rail,
-  .horizon-band {
-    padding-inline: 0.95rem;
+  .map-note-bl {
+    inset-block-end: 0.55rem;
+    inset-inline-start: 0.65rem;
+  }
+  .horizon-stage {
+    order: 2;
+    padding: 0 0.85rem 0.45rem;
+  }
+  #hor-km-text {
+    display: none;
+  }
+  .hor-km-mobile {
+    display: inline-block;
+    position: absolute;
+    inset-block-start: 0.36rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    max-inline-size: calc(100% - 1rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0.14rem 0.68rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--floor) 80%, transparent);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .time-rail {
+    order: 3;
+    padding: 0.2rem 0.85rem 1.25rem;
+  }
+  .rail-inner {
+    padding-block-start: 0.75rem;
+    gap: 0.25rem;
+  }
+  .horizon-meta {
+    order: 4;
+    padding: 0 0.85rem 2.25rem;
+  }
+  .horizon-foot {
+    margin-top: 0;
+    gap: 0.35rem 1rem;
+  }
+  .horizon-story {
+    font-size: 1.125rem;
+  }
+  .horizon-hint {
+    font-size: 0.875rem;
+  }
+  .route-details {
+    margin-top: 1rem;
   }
   .milestones {
     position: static;
@@ -1198,20 +1315,18 @@ input[type="range"].time-slider:focus-visible {
 <main>
   <!-- OPENING: model-table ("Look straight down. Keep notes at the near edge.") -->
   <section class="ts-model-table" aria-label="แผนที่เดินทางและเวลานับถอยหลัง กรุงเทพฯ สู่น่าน">
-    <nav class="menu" aria-label="มุมมองแผนที่">
-      <div class="brand-group">
-        <a class="brand-home" rel="home" href="#top" id="top">กรุงเทพฯ – น่าน</a>
-        <span class="live-status" id="live-status" data-mode="live">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="status-mode-text">เวลาจริง</span>
-        </span>
-      </div>
-      <div class="view-tabs" role="tablist" aria-label="มุมกล้องแผนที่">
-        <button type="button" class="view-tab" role="tab" id="tab-auto" data-view="auto" aria-selected="true" aria-controls="map-stage">อัตโนมัติ</button>
-        <button type="button" class="view-tab" role="tab" id="tab-all" data-view="all" aria-selected="false" aria-controls="map-stage">ทั้งเส้นทาง</button>
-        <button type="button" class="view-tab" role="tab" id="tab-bkk" data-view="bkk" aria-selected="false" aria-controls="map-stage">กรุงเทพฯ</button>
-        <button type="button" class="view-tab" role="tab" id="tab-nan" data-view="nan" aria-selected="false" aria-controls="map-stage">น่าน</button>
-      </div>
+    <div class="brand-group">
+      <a class="brand-home" rel="home" href="#top" id="top">กรุงเทพฯ – น่าน</a>
+      <span class="live-status" id="live-status" data-mode="live">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-mode-text">เวลาจริง</span>
+      </span>
+    </div>
+    <nav class="view-tabs" role="tablist" aria-label="มุมกล้องแผนที่">
+      <button type="button" class="view-tab" role="tab" id="tab-auto" data-view="auto" aria-selected="true" aria-controls="map-stage">อัตโนมัติ</button>
+      <button type="button" class="view-tab" role="tab" id="tab-all" data-view="all" aria-selected="false" aria-controls="map-stage">ทั้งเส้นทาง</button>
+      <button type="button" class="view-tab" role="tab" id="tab-bkk" data-view="bkk" aria-selected="false" aria-controls="map-stage">กรุงเทพฯ</button>
+      <button type="button" class="view-tab" role="tab" id="tab-nan" data-view="nan" aria-selected="false" aria-controls="map-stage">น่าน</button>
     </nav>
 
     <!-- Key Hero Row: Monumental Countdown (.title) + Context (.context) + Action (.action) -->
@@ -1228,10 +1343,10 @@ input[type="range"].time-slider:focus-visible {
       <button type="button" class="ts-button" id="btn-play">
         <span class="ts-btn-face">
           <svg viewBox="0 0 16 16" aria-hidden="true" id="icon-play"><path d="M4.2 2.8L13 8L4.2 13.2Z" fill="currentColor"/></svg>
-          <span id="play-label">เล่นเดินทางจำลอง</span>
+          <span id="play-label"><span class="play-full">เล่นเดินทางจำลอง</span><span class="play-short">จำลอง</span></span>
         </span>
       </button>
-      <button type="button" class="reset-link" id="btn-live" hidden>กลับสู่เวลาจริง</button>
+      <button type="button" class="reset-link" id="btn-live" hidden><span class="reset-full">กลับสู่เวลาจริง</span><span class="reset-short">เวลาจริง</span></button>
     </div>
 
     <div class="work" id="map-stage">
@@ -1447,8 +1562,10 @@ input[type="range"].time-slider:focus-visible {
 
   <!-- SECOND BAND: Life-size Duo Horizon ("Lift one part to life size") -->
   <section class="horizon-band" aria-label="ภาพตัวละครสองคนและระยะทางที่ค่อยๆ ใกล้เข้ามา">
-    <button type="button" class="vignette-trigger" id="vignette-btn" aria-label="แตะเพื่อสลับสีหน้ายิ้มหรือหัวเราะของตัวละครทั้งสองคน">
-      <svg class="horizon-svg" viewBox="0 0 960 270" role="img" aria-label="ตัวละครฝั่งเดินทางกำลังเคลื่อนเข้าหาตัวละครฝั่งเมืองน่านท่ามกลางขุนเขาและหมอกเช้า">
+    <div class="horizon-stage">
+      <button type="button" class="vignette-trigger" id="vignette-btn" aria-label="แตะเพื่อสลับสีหน้ายิ้มหรือหัวเราะของตัวละครทั้งสองคน">
+        <span class="hor-km-mobile" id="hor-km-mobile" aria-hidden="true">เหลืออีก 679.7 กม.</span>
+        <svg class="horizon-svg" id="horizon-svg" viewBox="0 0 960 270" role="img" aria-label="ตัวละครฝั่งเดินทางกำลังเคลื่อนเข้าหาตัวละครฝั่งเมืองน่านท่ามกลางขุนเขาและหมอกเช้า">
         <defs>
           <linearGradient id="hor-sky" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--horizon-top)"/>
@@ -1516,23 +1633,26 @@ input[type="range"].time-slider:focus-visible {
           <rect x="0" y="264" width="960" height="6" fill="var(--ink)" opacity="0.16"/>
         </g>
       </svg>
-    </button>
-
-    <div class="horizon-foot">
-      <p class="horizon-story" id="horizon-story">พักผ่อนเก็บแรงที่สวนพลู</p>
-      <p class="horizon-hint" id="horizon-hint">แตะภาพเพื่อสลับรอยยิ้ม · เส้นทางจริง 679.7 กม. สู่ อ.ภูเพียง จ.น่าน</p>
+      </button>
     </div>
 
-    <!-- Quiet collapsible route reference (closed by default so atmosphere leads) -->
-    <details class="route-details">
-      <summary><span class="details-caret" aria-hidden="true">▸</span> รายละเอียดเส้นทางและจุดผ่านสมบัติทัวร์สาย 910</summary>
-      <div class="details-body">
-        <p class="details-line">
-          <strong>แนวถนนจริง (679.7 กม.):</strong> กรุงเทพฯ (สวนพลู → รัชโยธิน → หมอชิต 2 · 21.7 กม.) · รถทัวร์สมบัติทัวร์สาย 910 ออก 20:40 น. วิ่งสายเอเชีย ทล.32 → อินทร์บุรี → ทล.11 ผ่านพิษณุโลก (แวะพักรถประมาณ 01:45–02:05 น.) – อุตรดิตถ์ – เด่นชัย – แพร่ – ร้องกวาง → ทล.101 เวียงสา → บขส.น่าน 06:30 น. (655.1 กม.) → ข้ามแม่น้ำน่านสู่ อ.ภูเพียง 07:00 น. (3.0 กม.)
-        </p>
-        <div class="check-row" id="bus-checks" aria-label="ข้ามไปดูตำแหน่งตามจังหวัดทางผ่าน"></div>
+    <div class="horizon-meta">
+      <div class="horizon-foot">
+        <p class="horizon-story" id="horizon-story">พักผ่อนเก็บแรงที่สวนพลู</p>
+        <p class="horizon-hint" id="horizon-hint">แตะภาพเพื่อสลับรอยยิ้ม · เส้นทางจริง 679.7 กม. สู่ อ.ภูเพียง จ.น่าน</p>
       </div>
-    </details>
+
+      <!-- Quiet collapsible route reference (closed by default so atmosphere leads) -->
+      <details class="route-details">
+        <summary><span class="details-caret" aria-hidden="true">▸</span> รายละเอียดเส้นทางและจุดผ่านสมบัติทัวร์สาย 910</summary>
+        <div class="details-body">
+          <p class="details-line">
+            <strong>แนวถนนจริง (679.7 กม.):</strong> กรุงเทพฯ (สวนพลู → รัชโยธิน → หมอชิต 2 · 21.7 กม.) · รถทัวร์สมบัติทัวร์สาย 910 ออก 20:40 น. วิ่งสายเอเชีย ทล.32 → อินทร์บุรี → ทล.11 ผ่านพิษณุโลก (แวะพักรถประมาณ 01:45–02:05 น.) – อุตรดิตถ์ – เด่นชัย – แพร่ – ร้องกวาง → ทล.101 เวียงสา → บขส.น่าน 06:30 น. (655.1 กม.) → ข้ามแม่น้ำน่านสู่ อ.ภูเพียง 07:00 น. (3.0 กม.)
+          </p>
+          <div class="check-row" id="bus-checks" aria-label="ข้ามไปดูตำแหน่งตามจังหวัดทางผ่าน"></div>
+        </div>
+      </details>
+    </div>
   </section>
 </main>
 
@@ -1889,7 +2009,8 @@ input[type="range"].time-slider:focus-visible {
   const slider = document.getElementById('time-slider');
   const scrubberReadout = document.getElementById('scrubber-readout');
   const btnPlay = document.getElementById('btn-play');
-  const playLabel = document.getElementById('play-label');
+  const playFull = document.querySelector('#play-label .play-full');
+  const playShort = document.querySelector('#play-label .play-short');
   const iconPlay = document.getElementById('icon-play');
   const btnLive = document.getElementById('btn-live');
   const tabs = [...document.querySelectorAll('.view-tab')];
@@ -1899,8 +2020,10 @@ input[type="range"].time-slider:focus-visible {
 
   // Horizon life-size duo refs
   const vigBtn = document.getElementById('vignette-btn');
+  const horSvg = document.getElementById('horizon-svg');
   const horTrackFill = document.getElementById('hor-track-fill');
   const horKmText = document.getElementById('hor-km-text');
+  const horKmMobile = document.getElementById('hor-km-mobile');
   const horP1Wrap = document.getElementById('hor-p1-wrap');
   const horP1Smile = document.getElementById('hor-p1-smile');
   const horP1Laugh = document.getElementById('hor-p1-laugh');
@@ -2105,6 +2228,10 @@ input[type="range"].time-slider:focus-visible {
     cdReadout.innerHTML = parts.join('');
   }
 
+  function syncHorizonViewBox() {
+    horSvg.setAttribute('viewBox', window.innerWidth <= 760 ? '78 18 814 252' : '0 0 960 270');
+  }
+
   function renderHorizon(st) {
     const p1X = 158 + st.progress * 524; // 158 -> 682 beside p2 at 804 (122 units clean separation)
     horP1Wrap.setAttribute('transform', `translate(${p1X.toFixed(1)} 352) scale(0.96)`);
@@ -2112,6 +2239,9 @@ input[type="range"].time-slider:focus-visible {
     horKmText.textContent = st.arrived
       ? '0 กม. · เจอกันที่ อ.ภูเพียง จ.น่าน'
       : `เหลืออีก ${st.kmLeft.toFixed(1)} กม. · ${st.locText}`;
+    horKmMobile.textContent = st.arrived
+      ? '0 กม. · ได้เจอกันที่ อ.ภูเพียง!'
+      : `เหลืออีก ${st.kmLeft.toFixed(1)} กม.`;
 
     const joyful = st.arrived || laughBoost;
     setVis(horP1Laugh, joyful);
@@ -2166,7 +2296,7 @@ input[type="range"].time-slider:focus-visible {
 
     // Map corner notes
     const clockStr = fmtThaiClock(ms);
-    hudTime.textContent = isLive ? clockStr : `${clockStr} · ตัวอย่าง`;
+    hudTime.innerHTML = isLive ? clockStr : `${clockStr}<span class="hud-preview-tag"> · ตัวอย่าง</span>`;
     hudLoc.textContent = st.locText;
     hudSky.textContent = st.skyLabel;
     const geo = unproj(st.pt.x, st.pt.y);
@@ -2215,7 +2345,8 @@ input[type="range"].time-slider:focus-visible {
     playing = false;
     if (playRaf) cancelAnimationFrame(playRaf);
     playRaf = 0;
-    playLabel.textContent = 'เล่นเดินทางจำลอง';
+    playFull.textContent = 'เล่นเดินทางจำลอง';
+    playShort.textContent = 'จำลอง';
     iconPlay.innerHTML = '<path d="M4.2 2.8L13 8L4.2 13.2Z" fill="currentColor"/>';
   }
 
@@ -2226,7 +2357,8 @@ input[type="range"].time-slider:focus-visible {
     if (simPos >= MAX_POS - 5 || simMs < T_START) simPos = 0;
     simMs = sliderToMs(simPos);
     playing = true;
-    playLabel.textContent = 'หยุดจำลอง';
+    playFull.textContent = 'หยุดจำลอง';
+    playShort.textContent = 'หยุด';
     iconPlay.innerHTML = '<rect x="3.5" y="2.8" width="3.2" height="10.4" rx="0.6" fill="currentColor"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="0.6" fill="currentColor"/>';
     lastPlayTs = performance.now();
 
@@ -2287,12 +2419,14 @@ input[type="range"].time-slider:focus-visible {
   });
 
   window.addEventListener('resize', () => {
+    syncHorizonViewBox();
     const st = getState(isLive ? Date.now() : simMs);
     const resolvedView = viewMode === 'auto' ? st.autoView : viewMode;
     setTargetCamera(resolvedView, true);
   });
 
   // Initial render
+  syncHorizonViewBox();
   const initialMs = isLive ? Date.now() : simMs;
   const initSt = getState(initialMs);
   curCam = { ...getViews()[initSt.autoView] };
