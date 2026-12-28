@@ -33,6 +33,7 @@ const T_WORK_IN = Date.parse('2026-12-28T09:00:00+07:00');
 const T_WORK_OUT = Date.parse('2026-12-28T18:00:00+07:00');
 const T_MOCHIT_IN = Date.parse('2026-12-28T19:00:00+07:00');
 const T_BUS_GO = Date.parse('2026-12-28T20:40:00+07:00');
+const T_BUS_ZOOM = Date.parse('2026-12-28T23:00:00+07:00');
 const T_REST_IN = Date.parse('2026-12-29T01:45:00+07:00');
 const T_REST_OUT = Date.parse('2026-12-29T02:05:00+07:00');
 const T_NAN_IN = Date.parse('2026-12-29T06:30:00+07:00');
@@ -476,6 +477,21 @@ applyCamera(curCam);
 }
 }).observe(svgEl);
 }
+let curBusDir = 1;
+function syncBusOrient(vbH) {
+const zoomT = Math.max(0, Math.min(1, (420 - vbH) / 240));
+const busScale = 1 + zoomT * 0.32;
+busOrient.setAttribute('transform', `scale(${(curBusDir * busScale).toFixed(3)} ${busScale.toFixed(3)})`);
+}
+function computeBusFollowCam(pt) {
+const portrait = window.innerWidth <= 680;
+const aspect = (svgW || 900) / (svgH || 520);
+const h = portrait ? 150 : 140;
+const w = h * aspect;
+const cx = pt.x;
+const cy = pt.y - h * 0.1;
+return { x: cx - w / 2, y: cy - h / 2, w, h };
+}
 function computeApproachCam(pt) {
 const minBox = getViews().nan;
 const aspect = (svgW || 900) / (svgH || 520);
@@ -491,8 +507,13 @@ const cy = (pt.y + p2.y) / 2 - h * 0.06;
 return { x: cx - w / 2, y: cy - h / 2, w, h };
 }
 function resolveCamera(st) {
-if (viewMode === 'auto' && st.stage === 5 && st.busFrac >= 0.79) {
+if (viewMode === 'auto' && st.stage === 5) {
+if (st.busFrac >= 0.79) {
 return { key: 'approach', box: computeApproachCam(st.pt) };
+}
+if (st.ms >= T_BUS_ZOOM) {
+return { key: 'follow', box: computeBusFollowCam(st.pt) };
+}
 }
 const key = viewMode === 'auto' ? st.autoView : viewMode;
 return { key, box: getViews()[key] };
@@ -502,6 +523,7 @@ svgEl.setAttribute('viewBox', `${vb.x.toFixed(3)} ${vb.y.toFixed(3)} ${vb.w.toFi
 const kmPerPx = Math.max(vb.w / (svgW || 900), vb.h / (svgH || 520));
 pinP1Scale.setAttribute('transform', `scale(${kmPerPx.toFixed(4)})`);
 pinP2Scale.setAttribute('transform', `scale(${kmPerPx.toFixed(4)})`);
+syncBusOrient(vb.h);
 if (lastArrived) {
 const offset = vb.w * 0.028;
 pinP1.setAttribute('transform', `translate(${(STOPS.phu_phiang.x - offset).toFixed(3)} ${STOPS.phu_phiang.y.toFixed(3)})`);
@@ -509,7 +531,7 @@ pinP2.setAttribute('transform', `translate(${(STOPS.phu_phiang.x + offset).toFix
 }
 const showChecks = vb.h > 35;
 layerChecks.style.display = showChecks ? '' : 'none';
-layerNightLights.style.display = vb.h > 220 ? '' : 'none';
+layerNightLights.style.display = vb.h > 85 ? '' : 'none';
 if (showChecks) {
 for (const item of checkNodes) item.inner.setAttribute('transform', `scale(${kmPerPx.toFixed(4)})`);
 }
@@ -643,7 +665,8 @@ setVis(pinP1Person, !st.onBus);
 setVis(pinP1Bus, st.onBus);
 setVis(pinZzz, st.resting && !st.onBus && !st.arrived);
 if (st.onBus) {
-busOrient.setAttribute('transform', st.pt.dx < -0.15 ? 'scale(-1 1)' : '');
+curBusDir = st.pt.dx < -0.15 ? -1 : 1;
+syncBusOrient(curCam.h);
 }
 const joyful = st.arrived || laughBoost;
 pinP1Face.setAttribute('href', joyful ? '#avatar-p1-laugh' : '#avatar-p1-smile');
@@ -689,7 +712,7 @@ b.classList.toggle('is-near', st.stage === 5 && Math.abs(st.busFrac - c.frac) <=
 });
 renderHorizon(st);
 const cam = resolveCamera(st);
-if (cam.key === 'approach' || cam.key !== lastView || immediateCam) {
+if (cam.key === 'approach' || cam.key === 'follow' || cam.key !== lastView || immediateCam) {
 lastView = cam.key;
 setTargetCamera(cam.box, immediateCam);
 }
